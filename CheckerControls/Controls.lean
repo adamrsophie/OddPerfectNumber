@@ -22,6 +22,7 @@ import OddPerfect.DefectTreeCode
 import OddPerfect.CommonIndexPrivateParts
 import OddPerfect.EqualExponentFreeSupport
 import OddPerfect.AbundancyAllowedData
+import OddPerfect.EqualExponentSupport
 
 /-!
 # Checker controls
@@ -1271,3 +1272,78 @@ example : chainOK 3 421 1 (allowed419 ++ [421]) = true := by decide +kernel
 example : allowedB 3 421 (allowed419 ++ [421]) = false := by decide +kernel
 
 end CheckerControls.AllowedListControls
+
+namespace CheckerControls.SupportControls
+
+open OddPerfect OddPerfect.EqSupport
+
+/-! ## The support checker (`OddPerfect.EqSupport.supportCheck`, `srcsOK`, `piecesOK`) -/
+
+-- Rows of length 3: 13 (source 3), 183 = 3 * 61 (13), 3783 = 3 * 13 * 97 (61). A source
+-- `(s, p)` is an odd prime `s` up to the bound that divides the row of an earlier source `p`
+-- (the length 3 is the first source); a piece `(s, M, w)` has `M` dividing the row of the
+-- source `s`.
+example : supportCheck 3 100 3 [(13, 3), (61, 13)]
+    [(3, 13, 0), (13, 61, 0), (61, 97, 0)] = true := by decide +kernel
+-- Sources. Malformed: a source that refers to a later source (a future parent); an initial
+-- source with an unjustified parent; a source that does not divide the row of its parent; a
+-- composite source (39 = 3 * 13 divides the row of 61); a source above the bound; a bound
+-- below the length.
+example : supportCheck 3 100 3 [(61, 13), (13, 3)]
+    [(3, 13, 0), (13, 61, 0), (61, 97, 0)] = false := by decide +kernel
+example : supportCheck 3 100 1 [(31, 5)] [(3, 13, 0)] = false := by decide +kernel
+example : supportCheck 3 100 1 [(31, 3)] [(3, 13, 0)] = false := by decide +kernel
+example : supportCheck 3 100 3 [(13, 3), (61, 13), (39, 61)]
+    [(3, 13, 0), (13, 61, 0), (61, 97, 0)] = false := by decide +kernel
+example : supportCheck 3 60 3 [(13, 3), (61, 13)]
+    [(3, 13, 0), (13, 61, 0), (61, 97, 0)] = false := by decide +kernel
+example : supportCheck 3 61 3 [(13, 3), (61, 13)]
+    [(3, 13, 0), (13, 61, 0), (61, 97, 0)] = true := by decide +kernel
+example : supportCheck 3 2 1 [] [(3, 13, 0)] = false := by decide +kernel
+example : supportCheck 3 3 1 [] [(3, 13, 0)] = true := by decide +kernel
+-- Pieces. Malformed: a repeated piece; a unit piece; a piece that does not divide the row; a
+-- piece whose source is not listed; two pieces with the common factor 13; a count short of
+-- the target.
+example : supportCheck 3 100 3 [(13, 3), (61, 13)]
+    [(3, 13, 0), (3, 13, 0), (13, 61, 0)] = false := by decide +kernel
+example : supportCheck 3 100 1 [(13, 3), (61, 13)] [(3, 1, 0)] = false := by decide +kernel
+example : supportCheck 3 100 1 [(13, 3), (61, 13)] [(3, 7, 0)] = false := by decide +kernel
+example : supportCheck 3 100 1 [(13, 3), (61, 13)] [(5, 31, 0)] = false := by decide +kernel
+example : supportCheck 3 100 2 [(13, 3), (61, 13)] [(3, 13, 0), (61, 1261, 0)] = false := by
+  decide +kernel
+example : supportCheck 3 100 4 [(13, 3), (61, 13)]
+    [(3, 13, 0), (13, 61, 0), (61, 97, 0)] = false := by decide +kernel
+-- Witnesses, length 5: the row of 5 is 781 = 11 * 71 and the row of 71 is
+-- 5 * 11 * 211 * 2221. The piece 468631 = 211 * 2221 passes with the witness 2 and counts
+-- twice. Malformed: a forged witness on the prime 211 and on the prime 13 (length 3); a
+-- witness that is not below the piece; a count short of the target. The test is sufficient
+-- only: 781 and 1261 = 13 * 97 have two prime factors, and the witness 2 fails.
+example : supportCheck 5 100 2 [(71, 5)] [(71, 468631, 2)] = true := by decide +kernel
+example : supportCheck 5 100 1 [(71, 5)] [(71, 468631, 0)] = true := by decide +kernel
+example : supportCheck 5 100 2 [(71, 5)] [(71, 468631, 0)] = false := by decide +kernel
+example : supportCheck 5 100 3 [(71, 5)] [(71, 468631, 2)] = false := by decide +kernel
+example : supportCheck 5 100 1 [(71, 5)] [(71, 211, 2)] = false := by decide +kernel
+example : supportCheck 5 100 1 [(71, 5)] [(71, 468631, 468631)] = false := by decide +kernel
+example : supportCheck 5 100 1 [(71, 5)] [(5, 781, 2)] = false := by decide +kernel
+example : supportCheck 3 100 1 [(13, 3), (61, 13)] [(3, 13, 2)] = false := by decide +kernel
+example : supportCheck 3 100 1 [(13, 3), (61, 13)] [(61, 1261, 2)] = false := by decide +kernel
+example : supportCheck 3 100 1 [(13, 3), (61, 13)] [(61, 1261, 0)] = true := by decide +kernel
+-- A composite piece is not enough for weight 2: 121 = 11 ^ 2 divides the row of 3 of length
+-- 5, and no witness passes for a prime power (source list given directly).
+example : piecesOK 5 1 [3] 1 0 [(3, 121, 0)] = true := by decide +kernel
+example : piecesOK 5 1 [3] 1 0 [(3, 121, 2)] = false := by decide +kernel
+example : piecesOK 5 1 [3] 1 0 [(3, 121, 3)] = false := by decide +kernel
+example : piecesOK 5 2 [3] 1 0 [(3, 121, 0)] = false := by decide +kernel
+-- The primality test of the sources.
+example : sPrime 0 = false := by decide +kernel
+example : sPrime 1 = false := by decide +kernel
+example : sPrime 2 = true := by decide +kernel
+example : sPrime 3 = true := by decide +kernel
+example : sPrime 9 = false := by decide +kernel
+example : sPrime 13 = true := by decide +kernel
+example : sPrime 39 = false := by decide +kernel
+example : sPrime 61 = true := by decide +kernel
+example : sPrime 91 = false := by decide +kernel
+example : sPrime 97 = true := by decide +kernel
+
+end CheckerControls.SupportControls
