@@ -28,6 +28,8 @@
 67 The two exception checker engine (`OddPerfect.TwoExcEngine.go`, `check`, `checkV`)
 35 The defect tree checker (`OddPerfect.DefectTree.check`, `tabOK`, `leafB`)
 51 The private parts checker (`OddPerfect.PrivParts.walk`, `coverOK`, `capOK`)
+36 The free support checker (`OddPerfect.FreeSupport.stepOK`, `freeCheck`, `satCheck`)
+21 The allowed prime list checker (`OddPerfect.allowedB`, `chainOK`, `gapOK`)
 27 Paired with engine.py: Trial division (`TwoExcEngine.findDiv`, `smallPrime`)
 13 Paired with engine.py: The prime table (`TwoExcEngine.primeB`, `PMASK`)
 31 Paired with engine.py: Orders (`TwoExcEngine.powModE`, `pfacs`, `ordOK`)

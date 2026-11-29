@@ -20,6 +20,8 @@ import OddPerfect.MixedIndexThreePrimes
 import OddPerfect.TwoExcEngineCode
 import OddPerfect.DefectTreeCode
 import OddPerfect.CommonIndexPrivateParts
+import OddPerfect.EqualExponentFreeSupport
+import OddPerfect.AbundancyAllowedData
 
 /-!
 # Checker controls
@@ -1152,3 +1154,120 @@ example : capOK 12 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (11 / 10) 
   decide +kernel
 
 end CheckerControls.PrivatePartsControls
+
+namespace CheckerControls.FreeSupportControls
+
+open OddPerfect OddPerfect.FreeSupport
+
+/-! ## The free support checker (`OddPerfect.FreeSupport.stepOK`, `freeCheck`, `satCheck`) -/
+
+-- Rows of length 3: 13 (source 3), 31 (5), 57 = 3 * 19 (7), 133 = 7 * 19 (11), 183 = 3 * 61
+-- (13), 307 (17), 871 = 13 * 67 (29). A piece `(s, M, w)`: `M` divides the row of `s`.
+-- One step: well formed; then a unit piece, a zero piece, a piece above the bound (the bound
+-- stands for the bound on the special prime), a piece divisible by the length, a piece that
+-- does not divide the row of its source (an invented source), and a piece that meets the
+-- product of the earlier pieces.
+example : stepOK 3 1000 1 3 13 0 = true := by decide +kernel
+example : stepOK 3 1000 1 3 1 0 = false := by decide +kernel
+example : stepOK 3 1000 1 3 0 0 = false := by decide +kernel
+example : stepOK 3 12 1 3 13 0 = false := by decide +kernel
+example : stepOK 3 1000 1 7 57 0 = false := by decide +kernel
+example : stepOK 3 1000 1 5 13 0 = false := by decide +kernel
+example : stepOK 3 1000 13 3 13 0 = false := by decide +kernel
+example : stepOK 3 1000 19 11 133 0 = false := by decide +kernel
+example : stepOK 3 1000 19 11 7 0 = true := by decide +kernel
+-- Witnesses: 871 = 13 * 67 passes with the witness 2 and counts twice; the prime 13 admits no
+-- witness; a composite piece is not enough: 121 = 11 ^ 2 divides the row of 3 of length 5,
+-- and 49 = 7 ^ 2 divides the row 343 of 18, and no witness passes for a prime power.
+example : stepOK 3 1000 1 29 871 2 = true := by decide +kernel
+example : stepOK 3 1000 1 3 13 2 = false := by decide +kernel
+example : stepOK 5 1000 1 3 121 2 = false := by decide +kernel
+example : stepOK 5 1000 1 3 121 3 = false := by decide +kernel
+example : stepOK 5 1000 1 3 121 0 = true := by decide +kernel
+example : stepOK 3 1000 1 18 49 2 = false := by decide +kernel
+example : stepOK 3 1000 1 18 49 3 = false := by decide +kernel
+-- The certificate test needs a total count of at least 5. Five pieces of weight 1 pass; so
+-- do four pieces when one carries a witness. Malformed: four pieces of weight 1 (the count
+-- is short); a repeated piece; a fake witness; a bound below one piece.
+example : freeCheck 3 1000 [(3, 13, 0), (5, 31, 0), (7, 19, 0), (13, 61, 0), (17, 307, 0)] = true :=
+    by
+  decide +kernel
+example : freeCheck 3 1000 [(29, 871, 2), (5, 31, 0), (7, 19, 0), (17, 307, 0)] = true := by
+  decide +kernel
+example : freeCheck 3 1000 [(3, 13, 0), (5, 31, 0), (7, 19, 0), (13, 61, 0)] = false := by
+  decide +kernel
+example : freeCheck 3 1000 [(3, 13, 0), (5, 31, 0), (7, 19, 0), (13, 61, 0), (3, 13, 0)] = false :=
+    by
+  decide +kernel
+example : freeCheck 3 1000 [(3, 13, 2), (5, 31, 0), (7, 19, 0), (13, 61, 0)] = false := by
+  decide +kernel
+example : freeCheck 3 300 [(3, 13, 0), (5, 31, 0), (7, 19, 0), (13, 61, 0), (17, 307, 0)] = false :=
+    by
+  decide +kernel
+example : freeCheck 3 870 [(29, 871, 2), (5, 31, 0), (7, 19, 0), (17, 307, 0)] = false := by
+  decide +kernel
+example : freeWalk 3 1000 1 0 [(29, 871, 2), (5, 31, 0)] = some (27001, 3) := by decide +kernel
+example : freeWalk 3 1000 1 0 [(29, 871, 2), (29, 871, 2)] = none := by decide +kernel
+-- Saturation: the prefix reaches the count 4 and every `n` below the limit is the source, the
+-- length, has a small divisor, or has a piece coprime to the prefix. With the source 5 the
+-- limit 17 passes. Malformed: the limit 18 (17 is in the prefix and is not the source); the
+-- source 7 (then 5 fails); a prefix of count 3 (the score does not fill the support); a bound
+-- below a piece of the prefix; a bound below the piece 183 / 3 = 61 of the candidate 13.
+example : satCheck 3 5 1000 17 [(29, 871, 2), (5, 31, 0), (17, 307, 0)] = true := by decide +kernel
+example : satCheck 3 5 1000 18 [(29, 871, 2), (5, 31, 0), (17, 307, 0)] = false := by decide +kernel
+example : satCheck 3 7 1000 17 [(29, 871, 2), (5, 31, 0), (17, 307, 0)] = false := by decide +kernel
+example : satCheck 3 5 1000 17 [(5, 31, 0), (17, 307, 0), (3, 13, 0)] = false := by decide +kernel
+example : satCheck 3 5 800 17 [(29, 871, 2), (5, 31, 0), (17, 307, 0)] = false := by decide +kernel
+example : satCheck 3 5 1000 13 [(29, 871, 2), (5, 31, 0), (17, 307, 0)] = true := by decide +kernel
+example : satCheck 3 5 1000 7 [(29, 871, 2), (5, 31, 0), (7, 19, 0)] = true := by decide +kernel
+example : satCheck 3 5 1000 8 [(29, 871, 2), (5, 31, 0), (7, 19, 0)] = false := by decide +kernel
+example : satOK 3 5 60 27001 13 = false := by decide +kernel
+example : satOK 3 5 61 27001 13 = true := by decide +kernel
+example : satOK 3 5 1000 403 29 = false := by decide +kernel
+
+end CheckerControls.FreeSupportControls
+
+namespace CheckerControls.AllowedListControls
+
+open OddPerfect
+
+/-! ## The allowed prime list checker (`OddPerfect.allowedB`, `chainOK`, `gapOK`) -/
+
+-- Index prime 3: allowed are the numbers other than 3 and 7 that are 3 modulo 4 or 1 modulo
+-- 12. The list must hold every allowed prime up to the bound, in increasing order.
+-- Malformed: an omitted prime (13); a repeated entry; a wrong order; a bound below the last
+-- entry; a bound that reaches the next allowed prime 23 (omitted in the last gap).
+example : allowedB 3 20 [11, 13, 19] = true := by decide +kernel
+example : allowedB 3 22 [11, 13, 19] = true := by decide +kernel
+example : allowedB 3 20 [11, 19] = false := by decide +kernel
+example : allowedB 3 20 [11, 11, 13, 19] = false := by decide +kernel
+example : allowedB 3 20 [13, 11, 19] = false := by decide +kernel
+example : allowedB 3 18 [11, 13, 19] = false := by decide +kernel
+example : allowedB 3 23 [11, 13, 19] = false := by decide +kernel
+example : allowedB 3 23 [11, 13, 19, 23] = true := by decide +kernel
+example : allowedB 3 10 [] = true := by decide +kernel
+example : allowedB 3 11 [] = false := by decide +kernel
+-- Residues: 3 and 7 are not allowed; 13 is allowed as 1 modulo 12; 5 and 17 are not.
+example : okAllowedB 3 3 = false := by decide +kernel
+example : okAllowedB 3 7 = false := by decide +kernel
+example : okAllowedB 3 11 = true := by decide +kernel
+example : okAllowedB 3 13 = true := by decide +kernel
+example : okAllowedB 3 5 = false := by decide +kernel
+example : okAllowedB 3 17 = false := by decide +kernel
+example : okAllowedB 3 23 = true := by decide +kernel
+-- The rational inequality: with the factor 100 / 99 the product of `p / (p - 1)` over the
+-- list stays below 2. The 57 allowed primes up to 419 pass; with the next allowed prime 421
+-- the list is complete and the product reaches 2, so the test fails by the inequality alone.
+
+/-- The allowed primes for the index prime 3 up to 419. -/
+def allowed419 : List ℕ := [
+  11, 13, 19, 23, 31, 37, 43, 47, 59, 61, 67, 71, 73, 79, 83, 97, 103, 107, 109, 127, 131, 139,
+  151, 157, 163, 167, 179, 181, 191, 193, 199, 211, 223, 227, 229, 239, 241, 251, 263, 271, 277,
+  283, 307, 311, 313, 331, 337, 347, 349, 359, 367, 373, 379, 383, 397, 409, 419]
+
+example : allowed419.length = 57 := by decide +kernel
+example : allowedB 3 420 allowed419 = true := by decide +kernel
+example : chainOK 3 421 1 (allowed419 ++ [421]) = true := by decide +kernel
+example : allowedB 3 421 (allowed419 ++ [421]) = false := by decide +kernel
+
+end CheckerControls.AllowedListControls
