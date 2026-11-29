@@ -704,3 +704,5 @@ import OddPerfect.EqualExponentFreeSupportData
 import OddPerfect.EqualExponentSpecialTwoTwentyOne
 import OddPerfect.CommonIndexReceivers
 import OddPerfect.CommonIndexRoles
+import OddPerfect.CommonIndexPrivateParts
+import OddPerfect.CommonIndexClosure
