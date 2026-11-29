@@ -687,3 +687,4 @@ import OddPerfect.EqualExponentSupportEvery
 import OddPerfect.EqualExponentSupportSplit
 import OddPerfect.EqualExponentSupportSplitData
 import OddPerfect.EqualExponentSupportAll
+import OddPerfect.ComponentNormalized
