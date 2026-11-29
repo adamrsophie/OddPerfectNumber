@@ -690,3 +690,5 @@ import OddPerfect.EqualExponentSupportAll
 import OddPerfect.ComponentNormalized
 import OddPerfect.EulerIndexRowCount
 import OddPerfect.EulerIndexDivisorDemand
+import OddPerfect.CommonIndexSupport
+import OddPerfect.CommonIndexSupportAll
