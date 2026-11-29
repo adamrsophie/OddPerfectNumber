@@ -19,6 +19,7 @@ import OddPerfect.MixedIndexData
 import OddPerfect.MixedIndexThreePrimes
 import OddPerfect.TwoExcEngineCode
 import OddPerfect.DefectTreeCode
+import OddPerfect.CommonIndexPrivateParts
 
 /-!
 # Checker controls
@@ -1048,3 +1049,106 @@ example : leafB { pL with K := 5, u := 5 } [] ⟨[(5, 2, true)], 0⟩ (.ledger [
   decide +kernel
 
 end CheckerControls.DefectTreeControls
+
+namespace CheckerControls.PrivatePartsControls
+
+open OddPerfect OddPerfect.PrivParts
+
+/-! ## The private parts checker (`OddPerfect.PrivParts.walk`, `coverOK`, `capOK`) -/
+
+-- Rows of length 3: `1 + 3 + 9 = 13`, `1 + 5 + 25 = 31`, `1 + 7 + 49 = 57 = 3 * 19` (the factor
+-- 3 is removed since 7 is 1 modulo 3), `1 + 11 + 121 = 133 = 7 * 19`, `1 + 23 + 529 = 7 * 79`.
+-- A well formed walk, without and with a shared part (the shared part 7 may repeat).
+example : walk 3 1 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0)] = true := by decide +kernel
+example : walk 3 1 1 [(3, 1, 0), (11, 7, 0), (23, 7, 0)] = true := by decide +kernel
+-- Malformed: a repeated row; a unit private part; a shared part 0; a shared part that does
+-- not divide the row; a shared part divisible by the length; two private parts with the
+-- common factor 19; a shared part 19 that is also a private part.
+example : walk 3 1 1 [(3, 1, 0), (3, 1, 0)] = false := by decide +kernel
+example : walk 3 1 1 [(11, 133, 0)] = false := by decide +kernel
+example : walk 3 1 1 [(3, 0, 0)] = false := by decide +kernel
+example : walk 3 1 1 [(3, 2, 0)] = false := by decide +kernel
+example : walk 3 1 1 [(7, 3, 0)] = false := by decide +kernel
+example : walk 3 1 1 [(7, 1, 0), (11, 1, 0)] = false := by decide +kernel
+example : walk 3 1 1 [(7, 1, 0), (11, 19, 0)] = false := by decide +kernel
+-- Witnesses. `1 + 29 + 841 = 871 = 13 * 67` has two prime factors and the witness 2 passes;
+-- the prime 13 admits no witness; a witness must be below the private part. The test is
+-- sufficient only: 133 = 7 * 19 has two prime factors, and the witnesses 2 and 3 fail.
+example : walk 3 1 1 [(29, 1, 2)] = true := by decide +kernel
+example : walk 3 1 1 [(29, 1, 0)] = true := by decide +kernel
+example : walk 3 1 1 [(3, 1, 2)] = false := by decide +kernel
+example : walk 3 1 1 [(3, 1, 3)] = false := by decide +kernel
+example : walk 3 1 1 [(29, 1, 871)] = false := by decide +kernel
+example : walk 3 1 1 [(11, 1, 2)] = false := by decide +kernel
+example : walk 3 1 1 [(11, 1, 3)] = false := by decide +kernel
+-- A composite private part is not enough for weight 2: `1 + 3 + 9 + 27 + 81 = 121 = 11 ^ 2`
+-- is a prime power, and no witness passes; without a witness the row counts once.
+example : walk 5 1 1 [(3, 1, 0)] = true := by decide +kernel
+example : walk 5 1 1 [(3, 1, 2)] = false := by decide +kernel
+example : walk 5 1 1 [(3, 1, 3)] = false := by decide +kernel
+example : walk 5 1 1 [(3, 1, 12)] = false := by decide +kernel
+-- The final test fails when the start values are not coprime to the parts.
+example : walk 3 13 1 [(5, 1, 0)] = true := by decide +kernel
+example : walk 3 1 31 [(5, 1, 0)] = false := by decide +kernel
+example : walk 3 13 1 [(3, 1, 0)] = false := by decide +kernel
+
+-- The cover test: every odd prime from 3 to the bound is listed, in increasing order.
+-- Malformed: an omitted prime; a repeated entry; a bound above the list.
+example : coverOK 12 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] = true := by decide +kernel
+example : coverOK 12 [(3, 1, 0), (5, 1, 0), (11, 7, 0)] = false := by decide +kernel
+example : coverOK 12 [(3, 1, 0), (3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] = false := by
+  decide +kernel
+example : coverOK 12 [(5, 1, 0), (3, 1, 0), (7, 1, 0), (11, 7, 0)] = false := by decide +kernel
+example : coverOK 13 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] = false := by decide +kernel
+example : coverOK 10 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] = true := by decide +kernel
+
+-- The table bound: the largest product of `p / (p - 1)` over rows of total weight at most
+-- the budget; a row with a shared part above 1 needs the shared slot (one more unit, paid
+-- once; the last argument says that it is already paid).
+example : dpBound [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] 1 false = (3 / 2 : ℚ) := by
+  decide +kernel
+example : dpBound [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] 1 true = (3 / 2 : ℚ) := by
+  decide +kernel
+example : dpBound [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] 2 false = (15 / 8 : ℚ) := by
+  decide +kernel
+example : dpBound [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] 2 true = (15 / 8 : ℚ) := by
+  decide +kernel
+example : dpBound [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] 0 false = (1 : ℚ) := by
+  decide +kernel
+example : dpBound [(11, 7, 0)] 1 false = (1 : ℚ) := by decide +kernel
+example : dpBound [(11, 7, 0)] 2 false = (11 / 10 : ℚ) := by decide +kernel
+example : dpBound [(11, 7, 0)] 1 true = (11 / 10 : ℚ) := by decide +kernel
+example : dpBound [(3, 1, 2)] 1 false = (1 : ℚ) := by decide +kernel
+example : dpBound [(3, 1, 2)] 2 false = (3 / 2 : ℚ) := by decide +kernel
+example : dpBound [(11, 7, 0), (23, 7, 0)] 3 false = (23 / 20 : ℚ) := by decide +kernel
+
+-- The cap test compares the bound on the special prime, the mandatory rows, the table bound
+-- and the tail factor with 2. Bound 12, rows of 3, 5, 7, 11: budget 1 passes (11 / 6) and
+-- budget 2 fails; a bound 5 / 4 on the special prime with the mandatory row 3 fails; the
+-- test is vacuous when the mandatory rows exceed the budget (documented raw behavior: the
+-- soundness theorem `false_of_private_parts` then gets its contradiction from
+-- `wsum_add_shared_le`); a mandatory row with a shared part uses the shared slot.
+example : capOK 12 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (1) = true := by
+  decide +kernel
+example : capOK 12 2 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (1) = false := by
+  decide +kernel
+example : capOK 12 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [3] (1) = true := by
+  decide +kernel
+example : capOK 12 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [3] (5 / 4) = false := by
+  decide +kernel
+example : capOK 12 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [3, 5] (5 / 4) = true := by
+  decide +kernel
+example : capOK 12 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [11] (1) = true := by
+  decide +kernel
+example : capOK 12 2 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [11] (1) = true := by
+  decide +kernel
+example : capOK 12 3 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [11] (1) = false := by
+  decide +kernel
+example : capOK 12 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (13 / 12) = true := by
+  decide +kernel
+example : capOK 12 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (12 / 11) = true := by
+  decide +kernel
+example : capOK 12 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (11 / 10) = false := by
+  decide +kernel
+
+end CheckerControls.PrivatePartsControls
