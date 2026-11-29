@@ -694,3 +694,11 @@ import OddPerfect.CommonIndexSupport
 import OddPerfect.CommonIndexSupportAll
 import OddPerfect.MixedRowsThirteen
 import OddPerfect.ShellCapacity
+import OddPerfect.EqualExponentOrderedMass
+import OddPerfect.EqualExponentReceiverSign
+import OddPerfect.EqualExponentFullRows
+import OddPerfect.AbundancyAllowed
+import OddPerfect.AbundancyAllowedData
+import OddPerfect.EqualExponentFreeSupport
+import OddPerfect.EqualExponentFreeSupportData
+import OddPerfect.EqualExponentSpecialTwoTwentyOne
