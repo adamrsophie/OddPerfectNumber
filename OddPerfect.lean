@@ -711,3 +711,4 @@ import OddPerfect.CommonIndexPrivateData223
 import OddPerfect.CommonIndexPrivateData263
 import OddPerfect.CommonIndexPrivateData271
 import OddPerfect.CommonIndexSupportRange
+import OddPerfect.EqualExponentIndexRange
