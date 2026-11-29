@@ -702,3 +702,5 @@ import OddPerfect.AbundancyAllowedData
 import OddPerfect.EqualExponentFreeSupport
 import OddPerfect.EqualExponentFreeSupportData
 import OddPerfect.EqualExponentSpecialTwoTwentyOne
+import OddPerfect.CommonIndexReceivers
+import OddPerfect.CommonIndexRoles
