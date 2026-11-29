@@ -693,3 +693,4 @@ import OddPerfect.EulerIndexDivisorDemand
 import OddPerfect.CommonIndexSupport
 import OddPerfect.CommonIndexSupportAll
 import OddPerfect.MixedRowsThirteen
+import OddPerfect.ShellCapacity
