@@ -31,6 +31,8 @@
 36 The free support checker (`OddPerfect.FreeSupport.stepOK`, `freeCheck`, `satCheck`)
 21 The allowed prime list checker (`OddPerfect.allowedB`, `chainOK`, `gapOK`)
 39 The support checker (`OddPerfect.EqSupport.supportCheck`, `srcsOK`, `piecesOK`)
+20 The cap test with a tail parameter (`OddPerfect.PrivParts.capOKT`)
+22 The support checker with sources 3 modulo 4 (`OddPerfect.EqSupport.supportCheckFour`)
 27 Paired with engine.py: Trial division (`TwoExcEngine.findDiv`, `smallPrime`)
 13 Paired with engine.py: The prime table (`TwoExcEngine.primeB`, `PMASK`)
 31 Paired with engine.py: Orders (`TwoExcEngine.powModE`, `pfacs`, `ordOK`)

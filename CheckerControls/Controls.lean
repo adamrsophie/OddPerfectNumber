@@ -23,6 +23,7 @@ import OddPerfect.CommonIndexPrivateParts
 import OddPerfect.EqualExponentFreeSupport
 import OddPerfect.AbundancyAllowedData
 import OddPerfect.EqualExponentSupport
+import OddPerfect.EqualExponentSupportModFour
 
 /-!
 # Checker controls
@@ -1347,3 +1348,114 @@ example : sPrime 91 = false := by decide +kernel
 example : sPrime 97 = true := by decide +kernel
 
 end CheckerControls.SupportControls
+
+namespace CheckerControls.TailCapControls
+
+open OddPerfect OddPerfect.PrivParts
+
+/-! ## The cap test with a tail parameter (`OddPerfect.PrivParts.capOKT`) -/
+
+-- The tail factor is `1 / (1 - w t / (B - 1))`. Bound 12, rows of 3, 5, 7, 11, budget 1: the
+-- head bound is 3 / 2, so the test passes for the tail parameter 1 (33 / 20) and 2 (11 / 6)
+-- and fails for 3 (33 / 16). A bound 13 / 12 on the special prime passes for the parameter 1
+-- and 2; 6 / 5 passes for 1 only.
+example : capOKT 12 1 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (1) = true := by
+  decide +kernel
+example : capOKT 12 1 2 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (1) = true := by
+  decide +kernel
+example : capOKT 12 1 3 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (1) = false := by
+  decide +kernel
+example : capOKT 12 1 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (13 / 12) = true := by
+  decide +kernel
+example : capOKT 12 1 2 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (13 / 12) = true := by
+  decide +kernel
+example : capOKT 12 1 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (6 / 5) = true := by
+  decide +kernel
+example : capOKT 12 1 2 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (6 / 5) = false := by
+  decide +kernel
+-- With the parameter 2 the test is the landed cap test.
+example : capOKT 12 1 2 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (1) =
+    capOK 12 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (1) := by decide +kernel
+example : capOKT 12 2 2 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (1) =
+    capOK 12 2 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (1) := by decide +kernel
+example : capOKT 12 1 2 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [3] (5 / 4) =
+    capOK 12 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [3] (5 / 4) := by decide +kernel
+example : capOKT 12 3 2 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [11] (1) =
+    capOK 12 3 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [11] (1) := by decide +kernel
+-- Mandatory rows: the row of 3 is charged first; the test is vacuous when the mandatory rows
+-- exceed the budget (the soundness theorem then gets its contradiction from the count).
+example : capOKT 12 1 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [3] (1) = true := by
+  decide +kernel
+example : capOKT 12 1 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [3] (5 / 4) = false := by
+  decide +kernel
+example : capOKT 12 2 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [3] (1) = false := by
+  decide +kernel
+example : capOKT 12 1 3 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [3, 5] (5 / 4) = true := by
+  decide +kernel
+-- Documented raw behavior: the test does not check `w t < B - 1`. When `w t = B - 1` the
+-- tail factor is `1 / 0 = 0`, and when `w t > B - 1` it is negative, so the test passes; the
+-- soundness theorem `false_of_private_parts_of_tail` has the hypothesis `w * t < B - 1`.
+example : capOKT 12 1 10 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (1) = false := by
+  decide +kernel
+example : capOKT 12 1 11 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (1) = true := by
+  decide +kernel
+example : capOKT 12 1 12 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (1) = true := by
+  decide +kernel
+example : capOKT 12 3 4 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (1) = true := by
+  decide +kernel
+example : capOKT 12 3 3 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (1) = false := by
+  decide +kernel
+
+end CheckerControls.TailCapControls
+
+namespace CheckerControls.SupportFourControls
+
+open OddPerfect OddPerfect.EqSupport
+
+/-! ## The support checker with sources 3 modulo 4 (`OddPerfect.EqSupport.supportCheckFour`) -/
+
+-- Rows of length 5: 781 = 11 * 71 (source 5), 16105 = 5 * 3221 (source 11),
+-- 5 * 11 * 211 * 2221 (source 71). A source `(s, p)` is a prime `s` that is 3 modulo 4 and
+-- divides the row of an earlier source `p`; there is no bound on the sources.
+example : supportCheckFour 5 2 [(11, 5), (71, 5), (211, 71)]
+    [(5, 781, 0), (71, 2221, 0)] = true := by decide +kernel
+example : supportCheckFour 5 3 [(11, 5), (71, 5), (211, 71)]
+    [(5, 781, 0), (71, 468631, 2)] = true := by decide +kernel
+-- Sources. Malformed: a source that is 1 modulo 4 (3221 divides the row of 11, 2221 the row
+-- of 71); a source that refers to a later source; a source that does not divide the row of
+-- its parent; a composite source (24431 = 11 * 2221 is 3 modulo 4 and divides the row of 71);
+-- an unjustified first source.
+example : supportCheckFour 5 1 [(11, 5), (3221, 11)] [(5, 781, 0)] = false := by decide +kernel
+example : supportCheckFour 5 1 [(71, 5), (2221, 71)] [(5, 781, 0)] = false := by decide +kernel
+example : supportCheckFour 5 1 [(211, 71), (71, 5)] [(5, 781, 0)] = false := by decide +kernel
+example : supportCheckFour 5 1 [(11, 5), (211, 11)] [(5, 781, 0)] = false := by decide +kernel
+example : supportCheckFour 5 1 [(71, 5), (24431, 71)] [(5, 781, 0)] = false := by decide +kernel
+example : supportCheckFour 5 1 [(211, 71)] [(5, 781, 0)] = false := by decide +kernel
+example : supportCheckFour 5 1 [] [(5, 781, 0)] = true := by decide +kernel
+-- Pieces. Malformed: a piece whose source is not listed; a repeated piece; a unit piece; a
+-- piece that does not divide the row; two pieces with the common factor 2221; a forged
+-- witness on the prime 2221; a count short of the target.
+example : supportCheckFour 5 1 [(11, 5)] [(71, 2221, 0)] = false := by decide +kernel
+example : supportCheckFour 5 2 [(11, 5), (71, 5), (211, 71)]
+    [(5, 781, 0), (5, 781, 0)] = false := by decide +kernel
+example : supportCheckFour 5 1 [(11, 5), (71, 5), (211, 71)] [(5, 1, 0)] = false := by
+  decide +kernel
+example : supportCheckFour 5 1 [(11, 5), (71, 5), (211, 71)] [(5, 2221, 0)] = false := by
+  decide +kernel
+example : supportCheckFour 5 2 [(11, 5), (71, 5), (211, 71)]
+    [(71, 2221, 0), (71, 468631, 2)] = false := by decide +kernel
+example : supportCheckFour 5 1 [(11, 5), (71, 5), (211, 71)] [(71, 2221, 2)] = false := by
+  decide +kernel
+example : supportCheckFour 5 3 [(11, 5), (71, 5), (211, 71)]
+    [(5, 781, 0), (71, 2221, 0)] = false := by decide +kernel
+example : supportCheckFour 5 4 [(11, 5), (71, 5), (211, 71)]
+    [(5, 781, 0), (71, 468631, 2)] = false := by decide +kernel
+-- The source test alone.
+example : srcsOKFour 5 [5] [(11, 5), (71, 5), (211, 71)] = true := by decide +kernel
+example : srcsOKFour 5 [5] [(71, 5), (11, 5)] = true := by decide +kernel
+example : srcsOKFour 5 [5] [(11, 71)] = false := by decide +kernel
+example : srcsOKFour 5 [5, 71] [(11, 71)] = true := by decide +kernel
+example : srcsOKFour 5 [5] [(11, 5), (11, 5)] = true := by decide +kernel
+-- (A repeated source is accepted: it adds nothing to the list of sources.)
+
+end CheckerControls.SupportFourControls
