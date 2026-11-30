@@ -725,3 +725,5 @@ import OddPerfect.CommonIndexPrivateData239
 import OddPerfect.CommonIndexPrivateData251
 import OddPerfect.CommonIndexPrivateData283
 import OddPerfect.CommonIndexSupportSeven
+import OddPerfect.CommonIndexSpecialIndex
+import OddPerfect.CommonIndexClosureTail

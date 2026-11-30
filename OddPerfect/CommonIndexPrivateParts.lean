@@ -694,8 +694,145 @@ theorem false_of_private_parts {N q a m l w B : ℕ} {rows : List (ℕ × ℕ ×
   have hupper := mul_le_mul hnear htail hT0 (mul_nonneg (mul_nonneg hq0 hM0) (hD0.trans hdp))
   exact (not_lt_of_ge (hupper.trans hc)) (by simpa only [mul_assoc] using hab)
 
+/-- The cap test with a tail parameter `t`: with the mandatory primes `mand` charged first,
+the bound with the tail factor `1 / (1 - w t / (B - 1))` is at most `2`. -/
+def capOKT (B w t : ℕ) (rows : List (ℕ × ℕ × ℕ)) (mand : List ℕ) (hq' : ℚ) : Bool :=
+  let used := mandWeight rows mand + (if mandShared rows mand then 1 else 0)
+  decide (w < used) ||
+    decide (hq' * (mand.map H).prod *
+      dpBound (rows.filter fun r => !mand.contains r.1) (w - used) (mandShared rows mand) *
+      (1 / (1 - ((w * t : ℕ) : ℚ) / ((B : ℚ) - 1))) ≤ 2)
+
+/-- A passing private parts cap with tail parameters `D` and `t` excludes an odd perfect
+number with the stated support.
+Restricted result; no published source was checked; novelty not verified. -/
+theorem false_of_private_parts_of_tail {N q a m l w B D t : ℕ} {rows : List (ℕ × ℕ × ℕ)}
+    {mand : List ℕ} {hq' : ℚ} (h : OddPerfect N) (hq : q.Prime) (hN : N = q ^ a * m ^ 2)
+    (hqm : ¬ q ∣ m) (hl : l.Prime) (hl2 : l ≠ 2)
+    (R : Finset ℕ) (hR : ∀ r ∈ R, r.Prime ∧ r ≠ l) (hRw : R.card ≤ w) (hw1 : 1 ≤ w)
+    (hD1 : 1 ≤ D) (hD : 2 * D * w ≤ l - 2) (ht : l < (t + 1 + D).choose D)
+    (hB : l ≤ B) (hwB : w * t < B - 1)
+    (hsupp : ∀ p ∈ N.primeFactors, p ≠ q → ∀ s : ℕ, s.Prime →
+      s ∣ ∑ i ∈ Finset.range l, p ^ i → s = l ∨ s ∈ R)
+    (hwalk : walk l 1 1 rows = true) (hcover : coverOK B rows = true)
+    (hmand : ∀ p ∈ mand, p ∈ N.primeFactors ∧ p ≠ q ∧ p ≤ B) (hmnd : mand.Nodup)
+    (hqb : (q : ℚ) / ((q : ℚ) - 1) ≤ hq')
+    (hcap : capOKT B w t rows mand hq' = true) : False := by
+  let A := N.primeFactors.filter (fun p => p ≠ q ∧ p ≤ B)
+  let T := N.primeFactors.filter (fun p => p ≠ q ∧ B < p)
+  let M := mand.toFinset
+  let U := A \ M
+  let rest := rows.filter fun r => !mand.contains r.1
+  let used := wsum rows M + (if shared rows M = true then 1 else 0)
+  let bound := dpBound rest (w - used) (shared rows M)
+  let tail := 1 / (1 - ((w * t : ℕ) : ℚ) / ((B : ℚ) - 1))
+  have ha : a ≠ 0 := by
+    obtain ⟨k, hk⟩ := (EqSupport.euler_frame h hq hN hqm).2.2.1
+    omega
+  have hqin : q ∈ N.primeFactors := by
+    refine Nat.mem_primeFactors.mpr ⟨hq, ?_, h.ne_zero⟩
+    rw [hN]
+    exact dvd_mul_of_dvd_left (dvd_pow_self q ha) _
+  have hA {p : ℕ} (hp : p ∈ A) : p ∈ N.primeFactors ∧ p ≠ q ∧ p ≤ B :=
+    Finset.mem_filter.mp hp
+  have hT {p : ℕ} (hp : p ∈ T) : p ∈ N.primeFactors ∧ p ≠ q ∧ B < p :=
+    Finset.mem_filter.mp hp
+  have hMA : M ⊆ A := by
+    intro p hp
+    exact Finset.mem_filter.mpr (hmand p (List.mem_toFinset.mp hp))
+  have hU {p : ℕ} (hp : p ∈ U) : p ∈ A ∧ p ∉ mand := by
+    obtain ⟨hpA, hpM⟩ := Finset.mem_sdiff.mp hp
+    exact ⟨hpA, fun hm => hpM (List.mem_toFinset.mpr hm)⟩
+  obtain ⟨hnd, hcover'⟩ := coverOK_sound hcover
+  have hentry {p : ℕ} (hp : p ∈ A) : p ∈ rows.map Prod.fst :=
+    hcover' p (Nat.prime_of_mem_primeFactors (hA hp).1)
+      (three_le_of_mem h (hA hp).1) (hA hp).2.2
+  have hbudget := (wsum_add_shared_le hwalk R A fun p hp =>
+    ⟨Nat.prime_of_mem_primeFactors (hA hp).1, hsupp p (hA hp).1 (hA hp).2.1⟩).trans hRw
+  obtain ⟨hweights, hshared⟩ := costs_split rows hMA
+  change wsum rows A = wsum rows M + wsum rows U at hweights
+  change shared rows A = (shared rows M || shared rows U) at hshared
+  rw [hweights, hshared] at hbudget
+  have hcost : used +
+      (wsum rows U + (if shared rows M = false ∧ shared rows U = true then 1 else 0)) ≤ w := by
+    cases hm : shared rows M <;> cases hd : shared rows U <;>
+      simp [used, hm, hd] at hbudget ⊢ <;> omega
+  have hused : used ≤ w := by omega
+  have hs : sel rest U = sel rows U := sel_without_mand rows mand U fun p hp => (hU hp).2
+  have hwsRest : wsum rest U = wsum rows U := by simp only [wsum, hs]
+  have hshRest : shared rest U = shared rows U := by simp only [shared, hs]
+  have hrestcost :
+      wsum rest U + (if shared rows M = false ∧ shared rest U = true then 1 else 0) ≤
+        w - used := by
+    let fee (s : Bool) : ℕ := if shared rows M = false ∧ s = true then 1 else 0
+    change wsum rest U + fee (shared rest U) ≤ w - used
+    have hfeeCost : used + (wsum rows U + fee (shared rows U)) ≤ w := hcost
+    rw [hwsRest, hshRest]
+    omega
+  have hrestentry : ∀ p ∈ U, 2 ≤ p ∧ p ∈ rest.map fun r => r.1 := by
+    intro p hp
+    obtain ⟨hpA, hpm⟩ := hU hp
+    obtain ⟨r, hr, hrp⟩ := List.mem_map.mp (hentry hpA)
+    refine ⟨(Nat.prime_of_mem_primeFactors (hA hpA).1).two_le, ?_⟩
+    apply List.mem_map.mpr
+    refine ⟨r, List.mem_filter.mpr ⟨hr, ?_⟩, hrp⟩
+    have hfalse : mand.contains p = false := by
+      cases hc : mand.contains p with
+      | false => rfl
+      | true => exact (hpm (List.contains_iff_mem.mp hc)).elim
+    rw [hrp, hfalse]; rfl
+  have hdp : ∏ p ∈ U, H p ≤ bound :=
+    prod_le_dpBound (map_filter_nodup Prod.fst _ rows hnd) U hrestentry hrestcost
+  have htail : ∏ p ∈ T, H p ≤ tail :=
+    prod_div_pred_le_of_supported (D := D) (t := t) hl hl2 R T hR hRw hw1 hD1 hD ht hB
+      (fun p hp => ⟨Nat.prime_of_mem_primeFactors (hT hp).1, (hT hp).2.2,
+        hsupp p (hT hp).1 (hT hp).2.1⟩) hwB
+  have he : A ∪ T = N.primeFactors.erase q := by
+    ext p
+    simp only [A, T, Finset.mem_union, Finset.mem_filter, Finset.mem_erase]
+    constructor
+    · rintro (⟨hp, hne, _⟩ | ⟨hp, hne, _⟩) <;> exact ⟨hne, hp⟩
+    · rintro ⟨hne, hp⟩
+      rcases le_or_gt p B with hle | hlt
+      · exact Or.inl ⟨hp, hne, hle⟩
+      · exact Or.inr ⟨hp, hne, hlt⟩
+  have hdis : Disjoint A T := by
+    apply Finset.disjoint_left.mpr
+    intro p hp ht
+    exact (not_lt_of_ge (hA hp).2.2) (hT ht).2.2
+  have hordinary : ∏ p ∈ N.primeFactors.erase q, H p =
+      (∏ p ∈ A, H p) * ∏ p ∈ T, H p := by
+    rw [← he, Finset.prod_union hdis]
+  have hmprod : ∏ p ∈ M, H p = (mand.map H).prod := by
+    exact List.prod_toFinset _ hmnd
+  have hhead : ∏ p ∈ A, H p = (mand.map H).prod * ∏ p ∈ U, H p := by
+    simpa only [hmprod] using split_prod hMA
+  have hab : (2 : ℚ) < ∏ p ∈ N.primeFactors, H p := two_lt_prod_primeFactors_div h
+  rw [← Finset.mul_prod_erase N.primeFactors H hqin, hordinary, hhead] at hab
+  have hM0 : 0 ≤ (mand.map H).prod := by
+    rw [← hmprod]
+    exact Finset.prod_nonneg fun p hp =>
+      zero_le_one.trans (two_le_H (Nat.prime_of_mem_primeFactors (hA (hMA hp)).1).two_le)
+  have hU0 : 0 ≤ ∏ p ∈ U, H p :=
+    Finset.prod_nonneg fun p hp => zero_le_one.trans (two_le_H (hrestentry p hp).1)
+  have hT0 : 0 ≤ ∏ p ∈ T, H p :=
+    Finset.prod_nonneg fun p hp =>
+      zero_le_one.trans (two_le_H (Nat.prime_of_mem_primeFactors (hT hp).1).two_le)
+  have hq0 : 0 ≤ hq' := (zero_le_one.trans (two_le_H hq.two_le)).trans hqb
+  have hnear : H q * (mand.map H).prod * (∏ p ∈ U, H p) ≤
+      hq' * (mand.map H).prod * bound :=
+    mul_le_mul (mul_le_mul_of_nonneg_right hqb hM0) hdp hU0 (mul_nonneg hq0 hM0)
+  have hc : hq' * (mand.map H).prod * bound * tail ≤ 2 := by
+    simp only [capOKT, mandWeight_eq, mandShared_eq, Bool.or_eq_true, decide_eq_true_eq] at hcap
+    change w < used ∨ hq' * (mand.map H).prod * bound * tail ≤ 2 at hcap
+    exact hcap.resolve_left (not_lt_of_ge hused)
+  have hupper := mul_le_mul hnear htail hT0 (mul_nonneg (mul_nonneg hq0 hM0) (hU0.trans hdp))
+  exact (not_lt_of_ge (hupper.trans hc)) (by simpa only [mul_assoc] using hab)
+
 end OddPerfect.PrivParts
 
 #print axioms OddPerfect.PrivParts.wsum_add_shared_le
 #print axioms OddPerfect.PrivParts.prod_le_dpBound
 #print axioms OddPerfect.PrivParts.false_of_private_parts
+#print axioms OddPerfect.PrivParts.capOKT
+#print axioms OddPerfect.PrivParts.false_of_private_parts_of_tail
