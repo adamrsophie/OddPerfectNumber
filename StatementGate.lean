@@ -4977,6 +4977,61 @@ theorem StatementGate.lt_complement_cube_of_square_pair :
     (Nat.factorization N) q * p ^ (Nat.factorization N) p)) ^ 3 :=
   @OddPerfect.lt_complement_cube_of_square_pair
 
+/-! ## Three prime Euler index, common index summaries from the count, ordinary cut -/
+
+theorem StatementGate.not_two_rows_supported_of_mod_four :
+    ∀ {x y z ex ey : ℕ}, _root_.Nat.Prime x → _root_.Nat.Prime y → _root_.Nat.Prime z → x ≠ y → x
+    % 4 = 3 → y % 4 = 3 → z % 4 = 3 → Even ex → ex ≠ 0 → Even ey → ey ≠ 0 → (∀ (r : ℕ),
+    _root_.Nat.Prime r → r ∣ (ArithmeticFunction.sigma 1) (x ^ ex) → r = x ∨ r = y ∨ r = z) → (∀
+    (r : ℕ), _root_.Nat.Prime r → r ∣ (ArithmeticFunction.sigma 1) (y ^ ey) → r = x ∨ r = y ∨ r =
+    z) → False :=
+  @OddPerfect.not_two_rows_supported_of_mod_four
+
+theorem StatementGate.five_le_special_exponent_of_three_primeFactors_mod_four :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    Finset.card (Nat.primeFactors ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a))) = 3 → (∀ p ∈
+    Nat.primeFactors ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)), p % 4 = 3) → 5 ≤ a :=
+  @OddPerfect.five_le_special_exponent_of_three_primeFactors_mod_four
+
+theorem StatementGate.exists_mod_four_eq_one_of_three_primeFactors :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    Finset.card (Nat.primeFactors ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a))) = 3 → a < 5 → ∃
+    p ∈ Nat.primeFactors ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)), p % 4 = 1 :=
+  @OddPerfect.exists_mod_four_eq_one_of_three_primeFactors
+
+theorem StatementGate.seven_le_card_primeFactors_eulerIndex_of_common_index_of_ge_37_of_count :
+    ∀ {N q a m l : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime l → 37 ≤ l → l ≤ 331 → l ∉ [53, 97, 149, 211, 293] → (∀ p ∈ Nat.primeFactors
+    N, p ≠ q → l ∣ (Nat.factorization N) p + 1) → 7 ≤ Finset.card (Nat.primeFactors
+    ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a))) :=
+  @OddPerfect.seven_le_card_primeFactors_eulerIndex_of_common_index_of_ge_37_of_count
+
+theorem StatementGate.seven_le_card_primeFactors_eulerIndex_of_common_index_of_ge_29_of_ne_of_count
+    : ∀ {N q a m l : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime l → 29 ≤ l → l ≤ 331 → l ∉ [31, 211] → l ≠ q → (∀ p ∈ Nat.primeFactors N, p ≠
+    q → l ∣ (Nat.factorization N) p + 1) → 7 ≤ Finset.card (Nat.primeFactors
+    ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a))) :=
+  @OddPerfect.seven_le_card_primeFactors_eulerIndex_of_common_index_of_ge_29_of_ne_of_count
+
+theorem StatementGate.eight_le_card_primeFactors_eulerIndex_of_common_index_of_mem_count :
+    ∀ {N q a m l : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m → l ∈
+    [67, 71, 73, 79, 83, 103, 107, 127, 131, 151, 167, 173, 179, 191, 239, 251, 263, 271, 277,
+    281, 307, 311, 331] → (∀ p ∈ Nat.primeFactors N, p ≠ q → l ∣ (Nat.factorization N) p + 1) → 8
+    ≤ Finset.card (Nat.primeFactors ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a))) :=
+  @OddPerfect.eight_le_card_primeFactors_eulerIndex_of_common_index_of_mem_count
+
+theorem StatementGate.pow_le_of_common_index_of_count_of_ne :
+    ∀ {N q a m l : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m → l ∈
+    [61, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131] → l ≠ q → (∀ p ∈
+    Nat.primeFactors N, p ≠ q → l ∣ (Nat.factorization N) p + 1) →
+    (2 * l + 1) ^ (l * (l - 1)) ≤ N :=
+  @OddPerfect.pow_le_of_common_index_of_count_of_ne
+
+theorem StatementGate.not_coprime_sigma_of_special_five_one :
+    ∀ {N m U V : ℕ}, _root_.OddPerfect N → N = 5 ^ 1 * m ^ 2 → ¬5 ∣ m → m ^ 2 = U * V →
+    Nat.Coprime U V → 1 < U → 1 < V → ¬Nat.Coprime U ((ArithmeticFunction.sigma 1) V) :=
+  @OddPerfect.not_coprime_sigma_of_special_five_one
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -6354,6 +6409,22 @@ def expected : List (Name × Name) :=
       ``OddPerfect.lt_fifty_four_mul_pow_five_of_even_pair),
     (`StatementGate.lt_complement_cube_of_square_pair,
       ``OddPerfect.lt_complement_cube_of_square_pair),
+    (`StatementGate.not_two_rows_supported_of_mod_four,
+      ``OddPerfect.not_two_rows_supported_of_mod_four),
+    (`StatementGate.five_le_special_exponent_of_three_primeFactors_mod_four,
+      ``OddPerfect.five_le_special_exponent_of_three_primeFactors_mod_four),
+    (`StatementGate.exists_mod_four_eq_one_of_three_primeFactors,
+      ``OddPerfect.exists_mod_four_eq_one_of_three_primeFactors),
+    (`StatementGate.seven_le_card_primeFactors_eulerIndex_of_common_index_of_ge_37_of_count,
+      ``OddPerfect.seven_le_card_primeFactors_eulerIndex_of_common_index_of_ge_37_of_count),
+    (`StatementGate.seven_le_card_primeFactors_eulerIndex_of_common_index_of_ge_29_of_ne_of_count,
+      ``OddPerfect.seven_le_card_primeFactors_eulerIndex_of_common_index_of_ge_29_of_ne_of_count),
+    (`StatementGate.eight_le_card_primeFactors_eulerIndex_of_common_index_of_mem_count,
+      ``OddPerfect.eight_le_card_primeFactors_eulerIndex_of_common_index_of_mem_count),
+    (`StatementGate.pow_le_of_common_index_of_count_of_ne,
+      ``OddPerfect.pow_le_of_common_index_of_count_of_ne),
+    (`StatementGate.not_coprime_sigma_of_special_five_one,
+      ``OddPerfect.not_coprime_sigma_of_special_five_one),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
