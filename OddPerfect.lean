@@ -797,3 +797,12 @@ import OddPerfect.CommonIndexForcedHigh
 import OddPerfect.CommonIndexSevenAll
 import OddPerfect.EulerIndexMissingRoot
 import OddPerfect.CommonIndexCountSteps
+import OddPerfect.CommonIndexCountRootsData61
+import OddPerfect.CommonIndexCountRootsData73
+import OddPerfect.CommonIndexCountRootsData89
+import OddPerfect.CommonIndexCountRootsData97
+import OddPerfect.CommonIndexCountRootsData101
+import OddPerfect.CommonIndexCountRootsData109
+import OddPerfect.CommonIndexCountRootsData113
+import OddPerfect.CommonIndexCountRootsData149
+import OddPerfect.CommonIndexCountRoots
