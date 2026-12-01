@@ -35,6 +35,8 @@
 22 The support checker with sources 3 modulo 4 (`OddPerfect.EqSupport.supportCheckFour`)
 21 The cap test with excluded primes (`OddPerfect.PrivParts.capOKTX`)
 4 The landed rows of 71 and 149 without exclusion (`OddPerfect.PrivParts.capOKTX`)
+18 Forced mandatory primes (`OddPerfect.PrivParts.forcedOK`)
+3 The rows of 211 and 293 without forcing or exclusion (`OddPerfect.PrivParts.capOKTX`)
 27 Paired with engine.py: Trial division (`TwoExcEngine.findDiv`, `smallPrime`)
 13 Paired with engine.py: The prime table (`TwoExcEngine.primeB`, `PMASK`)
 31 Paired with engine.py: Orders (`TwoExcEngine.powModE`, `pfacs`, `ordOK`)

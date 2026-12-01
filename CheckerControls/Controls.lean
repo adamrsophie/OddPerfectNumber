@@ -25,6 +25,7 @@ import OddPerfect.AbundancyAllowedData
 import OddPerfect.EqualExponentSupport
 import OddPerfect.EqualExponentSupportModFour
 import OddPerfect.CommonIndexSupportSix
+import OddPerfect.CommonIndexForcedHigh
 
 /-!
 # Checker controls
@@ -1542,3 +1543,63 @@ example : capOKT 1200 5 2 rows149 [3, 5]
     (((149 : ℕ) : ℚ) / (((149 : ℕ) : ℚ) - 1)) = false := by decide +kernel
 
 end CheckerControls.SurvivorCapControls
+
+namespace CheckerControls.ForcedControls
+
+open OddPerfect OddPerfect.PrivParts
+
+/-! ## Forced mandatory primes (`OddPerfect.PrivParts.forcedOK`) -/
+
+-- Index prime 3. The row of 3 is 13, the row of 13 is 3 * 61, the row of 61 is 3 * 13 * 97,
+-- the row of 11 is 7 * 19, the row of 7 is 3 * 19.
+example : forcedOK 3 [3] [] = true := by decide +kernel
+example : forcedOK 3 [3] [(3, 13)] = true := by decide +kernel
+example : forcedOK 3 [3] [(3, 13), (13, 61), (61, 97)] = true := by decide +kernel
+example : forcedOK 3 [11] [(11, 7), (11, 19)] = true := by decide +kernel
+example : forcedList [3] [(3, 13), (13, 61)] = [3, 13, 61] := by decide +kernel
+-- A child that does not divide the row of its parent (3 ^ 3 is 27 modulo 31).
+example : forcedOK 3 [3] [(3, 31)] = false := by decide +kernel
+-- A parent that is not known.
+example : forcedOK 3 [3] [(13, 61)] = false := by decide +kernel
+-- A parent used before the edge that makes it known.
+example : forcedOK 3 [3] [(13, 61), (3, 13)] = false := by decide +kernel
+-- A composite child: 133 = 7 * 19 is the row of 11 and is 1 modulo 3. Index prime 5: 121 is
+-- the row of 3 and is 1 modulo 5.
+example : forcedOK 3 [11] [(11, 133)] = false := by decide +kernel
+example : forcedOK 5 [3] [(3, 121)] = false := by decide +kernel
+example : forcedOK 5 [3] [(3, 11)] = true := by decide +kernel
+-- Primality of a child is tested by trial division: children above the bounds of the landed
+-- row lists are evaluated too (the row of 7 at index 5 is 2801; the row of 11 is 5 * 3221).
+example : forcedOK 5 [7] [(7, 2801)] = true := by decide +kernel
+example : forcedOK 5 [3] [(3, 11), (11, 3221)] = true := by decide +kernel
+-- The index prime as a child: 3 divides the row of 7, but it is not 1 modulo 3.
+example : forcedOK 3 [7] [(7, 3)] = false := by decide +kernel
+-- A child that divides p - 1: 7 divides 29 ^ 3 - 1 through 29 - 1, not through the row.
+example : forcedOK 3 [29] [(29, 7)] = false := by decide +kernel
+-- Documented raw behavior: a repeated child is accepted; the closure theorems ask separately
+-- that the forced list has no duplicate, that its entries are at most the bound, and, when the
+-- special prime is 1 modulo the index prime, that every child is 3 modulo 4 (13 is not).
+example : forcedOK 3 [3] [(3, 13), (3, 13)] = true := by decide +kernel
+example : (forcedList [3] [(3, 13), (3, 13)]).Nodup = False := by decide +kernel
+example : (∀ e ∈ [((11 : ℕ), (7 : ℕ)), (3, 13)], e.2 % 4 = 3) = False := by decide +kernel
+
+end CheckerControls.ForcedControls
+
+namespace CheckerControls.ForcedCapControls
+
+open OddPerfect OddPerfect.PrivParts
+
+/-! ## The rows of 211 and 293 without forcing or exclusion (`OddPerfect.PrivParts.capOKTX`) -/
+
+-- The row list of 293 when the special prime is 1 modulo 293 (budget 8): with the mandatory
+-- list 293 alone the cap test is false; the landed theorem adds the forced prime 587. With 587
+-- and budget 9 it is false.
+example : capOKTX 600 8 2 rows293 [293] []
+    (((2 * 293 + 1 : ℕ) : ℚ) / ((2 * 293 : ℕ) : ℚ)) = false := by decide +kernel
+example : capOKTX 600 9 2 rows293 (forcedList [293] [(293, 587)]) []
+    (((2 * 293 + 1 : ℕ) : ℚ) / ((2 * 293 : ℕ) : ℚ)) = false := by decide +kernel
+-- The row list of 211 in the role q = 5 (budget 5, mandatory 3 and 211): with no excluded
+-- prime the cap test is false. The landed theorem excludes 7.
+example : capOKTX 600 (6 - 1) 1 rows211 [3, 211] [] (5 / 4) = false := by decide +kernel
+
+end CheckerControls.ForcedCapControls
