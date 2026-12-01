@@ -1459,3 +1459,66 @@ example : srcsOKFour 5 [5] [(11, 5), (11, 5)] = true := by decide +kernel
 -- (A repeated source is accepted: it adds nothing to the list of sources.)
 
 end CheckerControls.SupportFourControls
+
+namespace CheckerControls.ExcludedCapControls
+
+open OddPerfect OddPerfect.PrivParts
+
+/-! ## The cap test with excluded primes (`OddPerfect.PrivParts.capOKTX`) -/
+
+-- Bound 12, rows of 3, 5, 7, 11, budget 1, tail parameter 3 (tail factor 11 / 8). Without
+-- exclusion the head is 3 / 2 and the test fails (33 / 16). With 3 excluded the head is 5 / 4
+-- and it passes (55 / 32). With the bound 3 / 2 on the special prime it fails with 3, or 3
+-- and 5, excluded; the bound 6 / 5 passes with 3 and 5 excluded (77 / 40).
+example : capOKTX 12 1 3 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [] [] (1) = false := by decide +kernel
+example : capOKTX 12 1 3 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [] [3] (1) = true := by decide +kernel
+example : capOKTX 12 1 3 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [] [3] (3 / 2) = false := by decide +kernel
+example : capOKTX 12 1 3 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [] [3, 5] (3 / 2) = false := by decide +kernel
+example : capOKTX 12 1 3 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [] [3, 5] (6 / 5) = true := by decide +kernel
+example : capOKTX 12 1 3 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [] [3, 5, 7, 11] (13 / 9) = true := by decide +kernel
+example : capOKTX 12 1 3 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [] [3, 5, 7, 11] (3 / 2) = false := by decide +kernel
+-- Budget 2, tail parameter 1 (tail factor 11 / 9): 3 and 5 give 55 / 24; without 3 the best
+-- pair is 5 and 7 (385 / 216).
+example : capOKTX 12 2 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [] [] (1) = false := by decide +kernel
+example : capOKTX 12 2 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [] [3] (1) = true := by decide +kernel
+example : capOKTX 12 2 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [] [5] (1) = false := by decide +kernel
+-- An empty list of excluded primes gives the test without exclusion.
+example : capOKTX 12 1 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] [] (1) =
+    capOKT 12 1 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (1) := by decide +kernel
+example : capOKTX 12 1 3 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] [] (1) =
+    capOKT 12 1 3 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [] (1) := by decide +kernel
+example : capOKTX 12 2 2 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [3] [] (5 / 4) =
+    capOKT 12 2 2 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [3] (5 / 4) := by decide +kernel
+example : capOKTX 12 3 2 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [11] [] (1) =
+    capOKT 12 3 2 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)] [11] (1) := by decide +kernel
+-- An excluded prime with no row changes nothing.
+example : capOKTX 12 1 3 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [] [13] (1) = false := by decide +kernel
+example : capOKTX 12 1 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [] [13] (1) = true := by decide +kernel
+-- Documented raw behavior: a prime that is both mandatory and excluded is still charged as
+-- mandatory (the exclusion acts on the optional table only); the soundness theorem then has
+-- contradictory hypotheses. The test checks neither `w t < B - 1` nor the absence of the
+-- excluded primes: both are hypotheses of `false_of_private_parts_of_tail_of_excluded`.
+example : capOKTX 12 1 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [3] [3] (1) = true := by decide +kernel
+example : capOKTX 12 1 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [3] [3] (5 / 4) = false := by decide +kernel
+example : capOKTX 12 1 1 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [3] [] (5 / 4) = false := by decide +kernel
+example : capOKTX 12 1 11 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [] [3] (1) = true := by decide +kernel
+example : capOKTX 12 1 10 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
+    [] [3] (1) = false := by decide +kernel
+
+end CheckerControls.ExcludedCapControls
