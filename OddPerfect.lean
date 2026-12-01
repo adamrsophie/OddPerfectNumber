@@ -774,3 +774,4 @@ import OddPerfect.CommonIndexSupportTail
 import OddPerfect.ComponentBoundEven
 import OddPerfect.EulerIndexSupportTransfer
 import OddPerfect.CommonIndexClosureExcluded
+import OddPerfect.CommonIndexSupportSix
