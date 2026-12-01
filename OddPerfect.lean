@@ -781,3 +781,5 @@ import OddPerfect.EulerIndexTripleEscape
 import OddPerfect.CommonIndexSupportCount
 import OddPerfect.CommonIndexCountSize
 import OddPerfect.OrdinaryCutFive
+import OddPerfect.EulerIndexSupportOdd
+import OddPerfect.EulerIndexDebit
