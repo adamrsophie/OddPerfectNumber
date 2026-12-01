@@ -783,3 +783,4 @@ import OddPerfect.CommonIndexCountSize
 import OddPerfect.OrdinaryCutFive
 import OddPerfect.EulerIndexSupportOdd
 import OddPerfect.EulerIndexDebit
+import OddPerfect.ShellCapacityGeneral
