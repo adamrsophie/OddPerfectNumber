@@ -24,6 +24,7 @@ import OddPerfect.EqualExponentFreeSupport
 import OddPerfect.AbundancyAllowedData
 import OddPerfect.EqualExponentSupport
 import OddPerfect.EqualExponentSupportModFour
+import OddPerfect.CommonIndexSupportSix
 
 /-!
 # Checker controls
@@ -1522,3 +1523,22 @@ example : capOKTX 12 1 10 [(3, 1, 0), (5, 1, 0), (7, 1, 0), (11, 7, 0)]
     [] [3] (1) = false := by decide +kernel
 
 end CheckerControls.ExcludedCapControls
+
+namespace CheckerControls.SurvivorCapControls
+
+open OddPerfect OddPerfect.PrivParts
+
+/-! ## The landed rows of 71 and 149 without exclusion (`OddPerfect.PrivParts.capOKTX`) -/
+
+-- The row list of 71 in the role q = 5 (budget 4, mandatory 3 and 71, bound 5 / 4 on the
+-- special prime): with no excluded prime the cap test is false. The landed theorem excludes 17.
+example : capOKTX 600 (5 - 1) 2 rows71 [3, 71] [] (5 / 4) = false := by decide +kernel
+example : capOKT 600 (5 - 1) 2 rows71 [3, 71] (5 / 4) = false := by decide +kernel
+-- The row list of 149 in the role q = 149 (budget 5, mandatory 3 and 5): with no excluded
+-- prime the cap test is false. The landed theorem excludes 7.
+example : capOKTX 1200 5 2 rows149 [3, 5] []
+    (((149 : ℕ) : ℚ) / (((149 : ℕ) : ℚ) - 1)) = false := by decide +kernel
+example : capOKT 1200 5 2 rows149 [3, 5]
+    (((149 : ℕ) : ℚ) / (((149 : ℕ) : ℚ) - 1)) = false := by decide +kernel
+
+end CheckerControls.SurvivorCapControls
