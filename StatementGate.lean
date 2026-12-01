@@ -4856,6 +4856,127 @@ theorem StatementGate.component_lt_four_mul_pow_four_of_even_pair :
     p)) ^ 4 :=
   @OddPerfect.component_lt_four_mul_pow_four_of_even_pair
 
+/-! ## Support transfer, common index six without exception, receiver count, component cut -/
+
+theorem StatementGate.pow_factorization_dvd_half_sigma_special :
+    ∀ {N q a m p : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime p → p ∣ m → ¬p ∣ (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → p ^
+    (Nat.factorization N) p ∣ (ArithmeticFunction.sigma 1) (q ^ a) / 2 :=
+  @OddPerfect.pow_factorization_dvd_half_sigma_special
+
+theorem StatementGate.prod_pow_factorization_dvd_half_sigma_special :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m → ∏ p ∈
+    Nat.primeFactors m \ Nat.primeFactors ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)), p ^
+    (Nat.factorization N) p ∣ (ArithmeticFunction.sigma 1) (q ^ a) / 2 :=
+  @OddPerfect.prod_pow_factorization_dvd_half_sigma_special
+
+theorem StatementGate.card_primeFactors_le_eulerIndex_add_half_sigma :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    Finset.card (Nat.primeFactors N) ≤ 1 + Finset.card (Nat.primeFactors
+    ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a))) + Finset.card ({p ∈ Nat.primeFactors
+    ((ArithmeticFunction.sigma 1) (q ^ a) / 2) | Even ((Nat.factorization
+    ((ArithmeticFunction.sigma 1) (q ^ a) / 2)) p)}) :=
+  @OddPerfect.card_primeFactors_le_eulerIndex_add_half_sigma
+
+theorem StatementGate.primeFactors_eulerIndex_eq_of_half_sigma_lt :
+    ∀ {N q a m E : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m → (∀
+    p ∈ Nat.primeFactors N, p ≠ q → E ≤ (Nat.factorization N) p) → (ArithmeticFunction.sigma 1) (q
+    ^ a) / 2 < 3 ^ E → Nat.primeFactors ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)) =
+    Nat.primeFactors m :=
+  @OddPerfect.primeFactors_eulerIndex_eq_of_half_sigma_lt
+
+theorem StatementGate.six_le_card_primeFactors_eulerIndex_of_half_sigma_lt :
+    ∀ {N q a m E : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m → (∀
+    p ∈ Nat.primeFactors N, p ≠ q → E ≤ (Nat.factorization N) p) → (ArithmeticFunction.sigma 1) (q
+    ^ a) / 2 < 3 ^ E → 6 ≤ Finset.card (Nat.primeFactors ((ArithmeticFunction.sigma 1 (m ^ 2) / q
+    ^ a))) :=
+  @OddPerfect.six_le_card_primeFactors_eulerIndex_of_half_sigma_lt
+
+theorem StatementGate.primeFactors_eulerIndex_eq_of_special_five_one :
+    ∀ {N m : ℕ}, _root_.OddPerfect N → N = 5 ^ 1 * m ^ 2 → ¬5 ∣ m → Nat.primeFactors
+    ((ArithmeticFunction.sigma 1 (m ^ 2) / 5 ^ 1)) = Nat.primeFactors m :=
+  @OddPerfect.primeFactors_eulerIndex_eq_of_special_five_one
+
+theorem StatementGate.six_le_card_primeFactors_eulerIndex_of_special_five_one :
+    ∀ {N m : ℕ}, _root_.OddPerfect N → N = 5 ^ 1 * m ^ 2 → ¬5 ∣ m → 6 ≤ Finset.card
+    (Nat.primeFactors ((ArithmeticFunction.sigma 1 (m ^ 2) / 5 ^ 1))) :=
+  @OddPerfect.six_le_card_primeFactors_eulerIndex_of_special_five_one
+
+theorem StatementGate.six_le_card_primeFactors_eulerIndex_of_rows_thirteen :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m → 3 ∣
+    (Nat.factorization N) 13 + 1 → 5 ∣ (Nat.factorization N) 131 + 1 → 6 ≤ Finset.card
+    (Nat.primeFactors ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a))) :=
+  @OddPerfect.six_le_card_primeFactors_eulerIndex_of_rows_thirteen
+
+theorem StatementGate.seventeen_not_mem_primeFactors_of_common_index_71 :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 5 ^ a * m ^ 2 → ¬5 ∣ m → a ≠ 1 → (∀ p ∈
+    Nat.primeFactors N, p ≠ 5 → 71 ∣ (Nat.factorization N) p + 1) → 17 ∉ Nat.primeFactors N :=
+  @OddPerfect.seventeen_not_mem_primeFactors_of_common_index_71
+
+theorem StatementGate.six_le_card_primeFactors_eulerIndex_of_common_index_71 :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m → (∀ p
+    ∈ Nat.primeFactors N, p ≠ q → 71 ∣ (Nat.factorization N) p + 1) → 6 ≤ Finset.card
+    (Nat.primeFactors ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a))) :=
+  @OddPerfect.six_le_card_primeFactors_eulerIndex_of_common_index_71
+
+theorem StatementGate.six_le_card_primeFactors_eulerIndex_of_common_index_149_of_eq :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m → 149 =
+    q → (∀ p ∈ Nat.primeFactors N, p ≠ q → 149 ∣ (Nat.factorization N) p + 1) → 6 ≤ Finset.card
+    (Nat.primeFactors ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a))) :=
+  @OddPerfect.six_le_card_primeFactors_eulerIndex_of_common_index_149_of_eq
+
+theorem StatementGate.six_le_card_primeFactors_eulerIndex_of_common_index_149 :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m → (∀ p
+    ∈ Nat.primeFactors N, p ≠ q → 149 ∣ (Nat.factorization N) p + 1) → 6 ≤ Finset.card
+    (Nat.primeFactors ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a))) :=
+  @OddPerfect.six_le_card_primeFactors_eulerIndex_of_common_index_149
+
+theorem StatementGate.six_le_card_primeFactors_eulerIndex_of_common_index_of_ge_23_of_le_331 :
+    ∀ {N q a m l : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime l → 23 ≤ l → l ≤ 331 → (∀ p ∈ Nat.primeFactors N, p ≠ q → l ∣
+    (Nat.factorization N) p + 1) → 6 ≤ Finset.card (Nat.primeFactors ((ArithmeticFunction.sigma 1
+    (m ^ 2) / q ^ a))) :=
+  @OddPerfect.six_le_card_primeFactors_eulerIndex_of_common_index_of_ge_23_of_le_331
+
+theorem StatementGate.succ_le_card_primeFactors_eulerIndex_of_common_index_of_count_of_ne :
+    ∀ {N q a m l : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m → l ∈
+    [61, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131] → l ≠ q → (∀ p ∈
+    Nat.primeFactors N, p ≠ q → l ∣ (Nat.factorization N) p + 1) → l + 1 ≤ Finset.card
+    (Nat.primeFactors ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a))) :=
+  @OddPerfect.succ_le_card_primeFactors_eulerIndex_of_common_index_of_count_of_ne
+
+theorem StatementGate.succ_le_card_primeFactors_eulerIndex_of_common_index_of_count :
+    ∀ {N q a m l : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m → l ∈
+    [71, 79, 83, 103, 107, 127, 131] → (∀ p ∈ Nat.primeFactors N, p ≠ q → l ∣ (Nat.factorization
+    N) p + 1) → l + 1 ≤ Finset.card (Nat.primeFactors ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^
+    a))) :=
+  @OddPerfect.succ_le_card_primeFactors_eulerIndex_of_common_index_of_count
+
+theorem StatementGate.lt_cube_of_coprime_cut :
+    ∀ {N A X Y : ℕ}, _root_.OddPerfect N → N = A * (X * Y) → Nat.Coprime A (X * Y) → Nat.Coprime X
+    Y → 1 < X → 1 < Y → Even ((ArithmeticFunction.sigma 1) A) → Nat.Coprime X
+    ((ArithmeticFunction.sigma 1) X) → Nat.Coprime Y ((ArithmeticFunction.sigma 1) Y) →
+    Nat.Coprime X ((ArithmeticFunction.sigma 1) Y) → N < A ^ 3 :=
+  @OddPerfect.lt_cube_of_coprime_cut
+
+theorem StatementGate.lt_complement_cube_of_mod_four_eq_three_pair :
+    ∀ {N p r : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime p → _root_.Nat.Prime r → p ∣ N → r ∣ N →
+    p ≠ r → p % 4 = 3 → r % 4 = 3 → N < (N / (r ^ (Nat.factorization N) r * p ^ (Nat.factorization
+    N) p)) ^ 3 :=
+  @OddPerfect.lt_complement_cube_of_mod_four_eq_three_pair
+
+theorem StatementGate.lt_fifty_four_mul_pow_five_of_even_pair :
+    ∀ {N p q : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime p → _root_.Nat.Prime q → p ∣ N → q ∣ N →
+    p ≠ q → Even ((Nat.factorization N) p) → Even ((Nat.factorization N) q) → N < 54 * (N / (q ^
+    (Nat.factorization N) q * p ^ (Nat.factorization N) p)) ^ 5 :=
+  @OddPerfect.lt_fifty_four_mul_pow_five_of_even_pair
+
+theorem StatementGate.lt_complement_cube_of_square_pair :
+    ∀ {N p q : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime p → _root_.Nat.Prime q → p ∣ N → q ∣ N →
+    p ≠ q → (Nat.factorization N) p = 2 → (Nat.factorization N) q = 2 → N < (N / (q ^
+    (Nat.factorization N) q * p ^ (Nat.factorization N) p)) ^ 3 :=
+  @OddPerfect.lt_complement_cube_of_square_pair
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -6196,6 +6317,43 @@ def expected : List (Name × Name) :=
     (`StatementGate.component_lt_mul_of_even_pair, ``OddPerfect.component_lt_mul_of_even_pair),
     (`StatementGate.component_lt_four_mul_pow_four_of_even_pair,
       ``OddPerfect.component_lt_four_mul_pow_four_of_even_pair),
+    (`StatementGate.pow_factorization_dvd_half_sigma_special,
+      ``OddPerfect.pow_factorization_dvd_half_sigma_special),
+    (`StatementGate.prod_pow_factorization_dvd_half_sigma_special,
+      ``OddPerfect.prod_pow_factorization_dvd_half_sigma_special),
+    (`StatementGate.card_primeFactors_le_eulerIndex_add_half_sigma,
+      ``OddPerfect.card_primeFactors_le_eulerIndex_add_half_sigma),
+    (`StatementGate.primeFactors_eulerIndex_eq_of_half_sigma_lt,
+      ``OddPerfect.primeFactors_eulerIndex_eq_of_half_sigma_lt),
+    (`StatementGate.six_le_card_primeFactors_eulerIndex_of_half_sigma_lt,
+      ``OddPerfect.six_le_card_primeFactors_eulerIndex_of_half_sigma_lt),
+    (`StatementGate.primeFactors_eulerIndex_eq_of_special_five_one,
+      ``OddPerfect.primeFactors_eulerIndex_eq_of_special_five_one),
+    (`StatementGate.six_le_card_primeFactors_eulerIndex_of_special_five_one,
+      ``OddPerfect.six_le_card_primeFactors_eulerIndex_of_special_five_one),
+    (`StatementGate.six_le_card_primeFactors_eulerIndex_of_rows_thirteen,
+      ``OddPerfect.six_le_card_primeFactors_eulerIndex_of_rows_thirteen),
+    (`StatementGate.seventeen_not_mem_primeFactors_of_common_index_71,
+      ``OddPerfect.seventeen_not_mem_primeFactors_of_common_index_71),
+    (`StatementGate.six_le_card_primeFactors_eulerIndex_of_common_index_71,
+      ``OddPerfect.six_le_card_primeFactors_eulerIndex_of_common_index_71),
+    (`StatementGate.six_le_card_primeFactors_eulerIndex_of_common_index_149_of_eq,
+      ``OddPerfect.six_le_card_primeFactors_eulerIndex_of_common_index_149_of_eq),
+    (`StatementGate.six_le_card_primeFactors_eulerIndex_of_common_index_149,
+      ``OddPerfect.six_le_card_primeFactors_eulerIndex_of_common_index_149),
+    (`StatementGate.six_le_card_primeFactors_eulerIndex_of_common_index_of_ge_23_of_le_331,
+      ``OddPerfect.six_le_card_primeFactors_eulerIndex_of_common_index_of_ge_23_of_le_331),
+    (`StatementGate.succ_le_card_primeFactors_eulerIndex_of_common_index_of_count_of_ne,
+      ``OddPerfect.succ_le_card_primeFactors_eulerIndex_of_common_index_of_count_of_ne),
+    (`StatementGate.succ_le_card_primeFactors_eulerIndex_of_common_index_of_count,
+      ``OddPerfect.succ_le_card_primeFactors_eulerIndex_of_common_index_of_count),
+    (`StatementGate.lt_cube_of_coprime_cut, ``OddPerfect.lt_cube_of_coprime_cut),
+    (`StatementGate.lt_complement_cube_of_mod_four_eq_three_pair,
+      ``OddPerfect.lt_complement_cube_of_mod_four_eq_three_pair),
+    (`StatementGate.lt_fifty_four_mul_pow_five_of_even_pair,
+      ``OddPerfect.lt_fifty_four_mul_pow_five_of_even_pair),
+    (`StatementGate.lt_complement_cube_of_square_pair,
+      ``OddPerfect.lt_complement_cube_of_square_pair),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
