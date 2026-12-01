@@ -772,3 +772,5 @@ import OddPerfect.CommonIndexTailData317
 import OddPerfect.CommonIndexTailData331
 import OddPerfect.CommonIndexSupportTail
 import OddPerfect.ComponentBoundEven
+import OddPerfect.EulerIndexSupportTransfer
+import OddPerfect.CommonIndexClosureExcluded
