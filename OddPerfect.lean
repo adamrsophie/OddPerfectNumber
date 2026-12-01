@@ -789,3 +789,4 @@ import OddPerfect.CommonIndexUniformFour
 import OddPerfect.CommonIndexHeadCount
 import OddPerfect.CommonIndexUniformSix
 import OddPerfect.CommonIndexUniformSixSpecial
+import OddPerfect.CommonIndexSixAll
