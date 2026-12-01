@@ -26,6 +26,7 @@ import OddPerfect.EqualExponentSupport
 import OddPerfect.EqualExponentSupportModFour
 import OddPerfect.CommonIndexSupportSix
 import OddPerfect.CommonIndexForcedHigh
+import OddPerfect.CommonIndexCountSteps
 
 /-!
 # Checker controls
@@ -1603,3 +1604,52 @@ example : capOKTX 600 9 2 rows293 (forcedList [293] [(293, 587)]) []
 example : capOKTX 600 (6 - 1) 1 rows211 [3, 211] [] (5 / 4) = false := by decide +kernel
 
 end CheckerControls.ForcedCapControls
+
+namespace CheckerControls.CountStepsControls
+
+open OddPerfect OddPerfect.EqCount
+
+/-! ## Steps of a counting certificate (`OddPerfect.EqCount.steps`) and the root constant -/
+
+-- Index prime 3 on toy data. The row of 7 is 3 * 19, the row of 3 is 13, the row of 5 is 31,
+-- the row of 19 is 3 * 127, the row of 29 is 13 * 67.
+-- An accepted step: parent 7 divides 13 + 1, piece 19 of the row of 7.
+example : steps 3 [] (some 13) [] false 1 [(7, 19, 0)] = true := by
+  decide +kernel
+-- The parent shortcut p = l is refused with the flag off.
+example : steps 3 [] (some 13) [] false 1 [(3, 13, 0)] = false := by
+  decide +kernel
+-- The same step is accepted with the flag on.
+example : steps 3 [] (some 13) [] true 1 [(3, 13, 0)] = true := by
+  decide +kernel
+-- A parent that divides neither q + 1 nor an earlier piece is refused.
+example : steps 3 [] (some 13) [] false 1 [(5, 31, 0)] = false := by
+  decide +kernel
+-- The special prime is refused as a parent.
+example : steps 3 [] (some 7) [] false 1 [(7, 19, 0)] = false := by
+  decide +kernel
+-- A repeated piece is refused (not coprime to the earlier product).
+example : steps 3 [] (some 13) [] false 1 [(7, 19, 0), (7, 19, 0)] = false := by
+  decide +kernel
+-- A piece divisible by l is refused.
+example : steps 3 [] (some 13) [] false 1 [(7, 57, 0)] = false := by
+  decide +kernel
+-- A false weight witness is refused (19 is prime).
+example : steps 3 [] (some 13) [] false 1 [(7, 19, 2)] = false := by
+  decide +kernel
+-- A piece with a valid weight witness: 871 = 13 * 67 in the row of 29.
+example : steps 3 [] (some 57) [] false 1 [(29, 871, 2)] = true := by
+  decide +kernel
+-- A parent from an earlier piece: 19 after the piece 19.
+example : steps 3 [] (some 13) [] false 1 [(7, 19, 0), (19, 127, 0)] = true := by
+  decide +kernel
+-- A parent from an earlier piece is refused before that piece.
+example : steps 3 [] (some 13) [] false 1 [(19, 127, 0), (7, 19, 0)] = false := by
+  decide +kernel
+-- The weight of a certificate is the sum of the step weights.
+example : weightOf [(7, 19, 0), (29, 871, 2)] = 3 := by decide +kernel
+-- The valuation constant of the root 3 at q = 17 is 2, not 1: for a = 1 the number
+-- (1 + 17) / 2 = 9 holds the whole even power of 3 at no cost.
+example : 3 ^ 2 ∣ 17 + 1 ∧ ¬ 3 ^ 3 ∣ 17 + 1 := by decide
+
+end CheckerControls.CountStepsControls
