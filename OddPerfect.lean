@@ -786,3 +786,6 @@ import OddPerfect.EulerIndexDebit
 import OddPerfect.ShellCapacityGeneral
 import OddPerfect.CommonIndexUniform
 import OddPerfect.CommonIndexUniformFour
+import OddPerfect.CommonIndexHeadCount
+import OddPerfect.CommonIndexUniformSix
+import OddPerfect.CommonIndexUniformSixSpecial
