@@ -27,6 +27,7 @@ import OddPerfect.EqualExponentSupportModFour
 import OddPerfect.CommonIndexSupportSix
 import OddPerfect.CommonIndexForcedHigh
 import OddPerfect.CommonIndexCountSteps
+import OddPerfect.CommonIndexSixTables
 
 /-!
 # Checker controls
@@ -1653,3 +1654,121 @@ example : weightOf [(7, 19, 0), (29, 871, 2)] = 3 := by decide +kernel
 example : 3 ^ 2 ∣ 17 + 1 ∧ ¬ 3 ^ 3 ∣ 17 + 1 := by decide
 
 end CheckerControls.CountStepsControls
+
+namespace CheckerControls.SixTablesControls
+
+open OddPerfect OddPerfect.IntervalSearch OddPerfect.RowEngine
+
+/-! ## Interval search, head test, row test and cover test of the bound six -/
+
+-- The interval search finds the set {3, 5, 17}: its product 255/128 lies in (19/10, 2].
+example : search 19 10 2 1 100 0 200 true 3 3 1 1 = false := by decide +kernel
+-- No two odd numbers have a product in (19/10, 2].
+example : search 19 10 2 1 100 0 50 true 2 3 1 1 = true := by decide +kernel
+-- Without fuel the search refuses.
+example : search 19 10 2 1 100 0 3 true 2 3 1 1 = false := by decide +kernel
+-- The gap near 2: with the lower end moved down to 2 - 2 ^ (-30) the search finds the set
+-- {3, 5, 17, 257, 65537}, whose product is 2 - 2 ^ (-31), and refuses.
+example : search 2147483647 1073741824 (2 * 2 ^ 540) ((2 ^ 90 - 1) ^ 6) (3 ^ 22) 0 5000 true
+    5 3 1 1 = false := by decide +kernel
+-- The skipped number and proper multiples of 3 are not admissible; the composite 121 is.
+example : adm 3 3 = false := by decide
+example : adm 0 9 = false := by decide
+example : adm 0 121 = true := by decide
+-- Head test: accepted at 6203; refused with a shell parameter that is too small, with a
+-- cutoff that is too large for the head count, and at 337 (a prime of the row tables).
+example : headCheck 6203 110 11 (2 ^ 50) = true := by decide +kernel
+example : headCheck 6203 109 11 (2 ^ 50) = false := by decide +kernel
+example : headCheck 6203 110 12 (2 ^ 50) = false := by decide +kernel
+example : headCheck 337 25 2 (10 ^ 8) = false := by decide +kernel
+-- Trial division: a prime near 10 ^ 8, a composite neighbor, a square of a prime, the prime 2
+-- (refused: the test is for odd numbers), and a prime with too little fuel.
+example : primeOK 94228129 = true := by decide +kernel
+example : primeOK 94228131 = false := by decide +kernel
+example : primeOK 9409 = false := by decide +kernel
+example : primeOK 2 = false := by decide +kernel
+example : noOddDiv 1000003 10 3 = false := by decide +kernel
+-- Edges at l = 439: 4391 divides the row of 13; 4393 does not; a forced prime must lie below
+-- the bound for the special prime; a forced prime is never l itself.
+example : edgeOK 439 (10 ^ 8) (13, 4391) = true := by decide +kernel
+example : edgeOK 439 (10 ^ 8) (13, 4393) = false := by decide +kernel
+example : edgeOK 439 4391 (13, 4391) = false := by decide +kernel
+example : edgeOK 4391 (10 ^ 8) (13, 4391) = false := by decide +kernel
+-- Cost: weights of the selected rows plus one for a shared part; children join the closure
+-- only through a selected parent.
+example : cost [(3, 1, 0), (5, 7, 2)] [5] = 3 := by decide
+example : cost [(3, 1, 0), (5, 7, 2)] [3] = 1 := by decide
+example : closure [(3, 7)] [3] = [3, 7] := by decide
+example : closure [(3, 7)] [5] = [5] := by decide
+-- Row test: empty data are refused.
+example : rowCheck3 101 (2 ^ 50) [] [] = false := by decide +kernel
+-- Row test at l = 439 with the witness of the row of 3 removed (weight 1 instead of 2): the
+-- set test finds a set of cost at most five and refuses. The accepted data are in
+-- `OddPerfect.SixData.rowTable01`.
+example : rowTableCheck (10 ^ 8)
+    [(439,
+      [
+      (3, 1, 0), (5, 1, 2), (7, 1, 2), (11, 1, 0), (13, 4391, 0), (17, 13171, 0),
+      (19, 508363, 0), (23, 4391, 0), (29, 357347, 0), (31, 1, 0), (37, 4391, 0), (41, 4391, 0),
+      (43, 341543, 0), (47, 18439, 0), (53, 1, 0), (59, 1, 0), (61, 158071609, 0), (67, 1, 0),
+      (71, 1, 0), (73, 28097, 0), (79, 13171, 0), (83, 1, 0), (89, 1, 0), (97, 545239, 0),
+      (439, 1, 0), (4391, 35999, 0), (13171, 1, 0), (18439, 1, 0), (28097, 1, 0), (341543, 1, 0),
+      (357347, 1, 0), (508363, 4391, 0), (545239, 1, 0)],
+      [
+      (13, 4391), (17, 13171), (19, 508363), (23, 4391), (29, 357347), (37, 4391), (41, 4391),
+      (43, 341543), (47, 18439), (61, 4391), (73, 28097), (79, 13171),
+      (97, 545239)])] = false := by decide +kernel
+-- The fast variants: windowed modular power (with enough and with too little fuel), the
+-- witness test on 35 = 5 * 7 and on the prime power 49, edges and rows with a single
+-- remainder, a repeated row (private parts not coprime), and empty data.
+example : powModW 1000 3 7 1234 1 = 849 := by decide +kernel
+example : powModW 1000 2 7 1234 1 = 249 := by decide +kernel
+example : witnessOKF 35 2 = true := by decide +kernel
+example : witnessOKF 49 2 = false := by decide +kernel
+example : edgeOKF 439 (10 ^ 8) (13, 4391) = true := by decide +kernel
+example : edgeOKF 439 (10 ^ 8) (13, 4393) = false := by decide +kernel
+example : edgeOKF 439 (10 ^ 8) (1, 4391) = false := by decide +kernel
+example : walkF 5 1 1 [(3, 1, 0)] = true := by decide +kernel
+example : walkF 5 1 1 [(3, 7, 0)] = false := by decide +kernel
+example : walkF 5 1 1 [(3, 1, 2)] = false := by decide +kernel
+example : walkF 5 1 1 [(3, 1, 0), (3, 1, 0)] = false := by decide +kernel
+example : rowCheck3F 101 (2 ^ 50) [] [] = false := by decide +kernel
+-- Cover test: composites pass, an unlisted prime is refused, a listed prime passes from
+-- either list.
+example : cover2 3 8 [] [] = true := by decide
+example : cover2 4 8 [] [] = false := by decide
+example : cover2 4 8 [11] [] = true := by decide
+example : cover2 4 8 [] [11] = true := by decide
+-- Limit of the trial bound 156: 24649 = 157 ^ 2 is refused (a completeness limit; the cover
+-- test is used up to 24091 only).
+example : cover2 1 24649 [] [] = false := by decide +kernel
+example : cover2 1 24025 [] [] = true := by decide +kernel
+
+-- The landed cover test of `OddPerfect.PrivParts` uses the trial bound 40: with every odd
+-- prime listed it accepts the cap 1680 and refuses the cap 1681 = 41 ^ 2 (a completeness
+-- limit; the caps in use are at most 1200). The cover test above uses the trial bound 156.
+private def oddPrimesTo1680 : List ℕ :=
+  [
+    3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97,
+    101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191,
+    193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283,
+    293, 307, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401,
+    409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503, 509,
+    521, 523, 541, 547, 557, 563, 569, 571, 577, 587, 593, 599, 601, 607, 613, 617, 619, 631,
+    641, 643, 647, 653, 659, 661, 673, 677, 683, 691, 701, 709, 719, 727, 733, 739, 743, 751,
+    757, 761, 769, 773, 787, 797, 809, 811, 821, 823, 827, 829, 839, 853, 857, 859, 863, 877,
+    881, 883, 887, 907, 911, 919, 929, 937, 941, 947, 953, 967, 971, 977, 983, 991, 997, 1009,
+    1013, 1019, 1021, 1031, 1033, 1039, 1049, 1051, 1061, 1063, 1069, 1087, 1091, 1093, 1097,
+    1103, 1109, 1117, 1123, 1129, 1151, 1153, 1163, 1171, 1181, 1187, 1193, 1201, 1213, 1217,
+    1223, 1229, 1231, 1237, 1249, 1259, 1277, 1279, 1283, 1289, 1291, 1297, 1301, 1303, 1307,
+    1319, 1321, 1327, 1361, 1367, 1373, 1381, 1399, 1409, 1423, 1427, 1429, 1433, 1439, 1447,
+    1451, 1453, 1459, 1471, 1481, 1483, 1487, 1489, 1493, 1499, 1511, 1523, 1531, 1543, 1549,
+    1553, 1559, 1567, 1571, 1579, 1583, 1597, 1601, 1607, 1609, 1613, 1619, 1621, 1627, 1637,
+    1657, 1663, 1667, 1669]
+
+example : OddPerfect.PrivParts.coverOK 1680 (oddPrimesTo1680.map fun p => (p, 1, 0)) = true := by
+  decide +kernel
+example : OddPerfect.PrivParts.coverOK 1681 (oddPrimesTo1680.map fun p => (p, 1, 0)) = false := by
+  decide +kernel
+
+end CheckerControls.SixTablesControls
