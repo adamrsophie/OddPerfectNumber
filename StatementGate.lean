@@ -5592,6 +5592,90 @@ theorem StatementGate.lt_pow_succ_length_of_coprime_layers :
     (List.length Bs + 1) :=
   @OddPerfect.lt_pow_succ_length_of_coprime_layers
 
+/-! ## Residual cuts; common index: six prime factors without a size condition -/
+
+theorem StatementGate.exists_residual_cut_scaled :
+    ∀ {N A U V g H Q b : ℕ}, _root_.OddPerfect N → N = A * U * V → A.Coprime U → A.Coprime V →
+    U.Coprime V → 1 < U → 1 < V → (ArithmeticFunction.sigma 1) A = g * H → 2 * A = g * Q → 0 < b →
+    U.gcd ((ArithmeticFunction.sigma 1) V) ∣ b → ∃ t, b * H < t ∧ t < b * Q ∧ b * H *
+    (ArithmeticFunction.sigma 1) U = t * U ∧ t * (ArithmeticFunction.sigma 1) V = b * Q * V :=
+  @OddPerfect.exists_residual_cut_scaled
+
+theorem StatementGate.exists_residual_cut_of_coprime :
+    ∀ {N A U V g H Q : ℕ}, _root_.OddPerfect N → N = A * U * V → A.Coprime U → A.Coprime V →
+    U.Coprime V → 1 < U → 1 < V → (ArithmeticFunction.sigma 1) A = g * H → 2 * A = g * Q →
+    U.Coprime ((ArithmeticFunction.sigma 1) V) → ∃ t, H < t ∧ t < Q ∧ H *
+    (ArithmeticFunction.sigma 1) U = t * U ∧ t * (ArithmeticFunction.sigma 1) V = Q * V ∧ ∀ (n :
+    ℕ), t.gcd ((2 * A) ^ n) ∣ Q :=
+  @OddPerfect.exists_residual_cut_of_coprime
+
+theorem StatementGate.not_coprime_sigma_of_exact_core_45 :
+    ∀ {N U V : ℕ}, _root_.OddPerfect N → N = 45 * U * V → Nat.Coprime 45 U → Nat.Coprime 45 V →
+    U.Coprime V → 1 < U → 1 < V → ¬U.Coprime ((ArithmeticFunction.sigma 1) V) :=
+  @OddPerfect.not_coprime_sigma_of_exact_core_45
+
+theorem StatementGate.not_coprime_sigma_of_exact_core_7605 :
+    ∀ {N U V : ℕ}, _root_.OddPerfect N → N = 7605 * U * V → Nat.Coprime 7605 U → Nat.Coprime 7605
+    V → U.Coprime V → 1 < U → 1 < V → ¬U.Coprime ((ArithmeticFunction.sigma 1) V) :=
+  @OddPerfect.not_coprime_sigma_of_exact_core_7605
+
+theorem StatementGate.gcd_sigma_eq_three_iff_of_special_five_one :
+    ∀ {N m U V : ℕ}, _root_.OddPerfect N → N = 5 ^ 1 * m ^ 2 → ¬5 ∣ m → m ^ 2 = U * V → U.Coprime
+    V → 1 < U → 1 < V → (U.gcd ((ArithmeticFunction.sigma 1) V) = 3 ↔ U = 9) :=
+  @OddPerfect.gcd_sigma_eq_three_iff_of_special_five_one
+
+theorem StatementGate.coprime_sigma_iff_of_special_seventeen_one :
+    ∀ {N m U V : ℕ}, _root_.OddPerfect N → N = 17 ^ 1 * m ^ 2 → ¬17 ∣ m → m ^ 2 = U * V →
+    U.Coprime V → 1 < U → 1 < V → (U.Coprime ((ArithmeticFunction.sigma 1) V) ↔ U = 9) :=
+  @OddPerfect.coprime_sigma_iff_of_special_seventeen_one
+
+theorem StatementGate.exists_receivers_of_common_index_of_card_le_five :
+    ∀ {N q a m l : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime l → 337 ≤ l → (∀ p ∈ N.primeFactors, p ≠ q → l ∣ N.factorization p + 1) →
+    ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)).primeFactors.card ≤ 5 →
+    ∃ R : Finset ℕ, R.card ≤ 5 ∧ (∀ r ∈ R, _root_.Nat.Prime r ∧ r ≠ l) ∧
+    l ∈ N.primeFactors.erase q ∧ 2 ∉ N.primeFactors.erase q ∧
+    (∀ p ∈ N.primeFactors.erase q, _root_.Nat.Prime p ∧ ∀ (s : ℕ), _root_.Nat.Prime s → s ∣ ∑ i ∈
+    Finset.range l, p ^ i → s = l ∨ s ∈ R) ∧ ∀ p ∈ N.primeFactors.erase q, ∀ (r : ℕ),
+    _root_.Nat.Prime r → r ≠ l → r < q → r ∣ ∑ i ∈ Finset.range l, p ^ i → r ∈
+    N.primeFactors.erase q :=
+  @OddPerfect.exists_receivers_of_common_index_of_card_le_five
+
+theorem StatementGate.lt_prod_head_of_common_index_of_card_le_five :
+    ∀ {N q a m l B D Qb : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣
+    m → _root_.Nat.Prime l → 337 ≤ l → (∀ p ∈ N.primeFactors, p ≠ q → l ∣ N.factorization p + 1) →
+    ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)).primeFactors.card ≤ 5 → 7 ≤ B → 1 ≤ D → 10 * D
+    ≤ l - 2 → l < (D + 2).choose D → 2 ≤ Qb → Qb ^ 78 ≤ 79 ^ (l - 6) →
+    ((2 * (B - 6) * (Qb - 1) : ℕ) : ℚ) / (((B - 1) * Qb : ℕ) : ℚ) <
+    ∏ p ∈ (N.primeFactors.erase q).filter (fun p => p ≤ B), ((p : ℚ) / ((p : ℚ) - 1)) :=
+  @OddPerfect.lt_prod_head_of_common_index_of_card_le_five
+
+theorem StatementGate.prod_div_pred_le_of_common_index_of_card_le_six :
+    ∀ {N q a m l : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime l → 337 ≤ l → (∀ p ∈ N.primeFactors, p ≠ q → l ∣ N.factorization p + 1) →
+    ∀ (T : Finset ℕ), T ⊆ N.primeFactors.erase q → T.card ≤ 6 →
+    ∏ p ∈ T, ((p : ℚ) / ((p : ℚ) - 1)) ≤ ((2 * 2 ^ 540 : ℕ) : ℚ) / (((2 ^ 90 - 1) ^ 6 : ℕ) : ℚ) :=
+  @OddPerfect.prod_div_pred_le_of_common_index_of_card_le_six
+
+theorem StatementGate.card_head_le_five_of_common_index_of_card_le_five :
+    ∀ {N q a m l B D : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime l → 337 ≤ l → (∀ p ∈ N.primeFactors, p ≠ q → l ∣ N.factorization p + 1) →
+    ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)).primeFactors.card ≤ 5 → 1 ≤ D → B ^ (5 * D) ≤ 3
+    ^ (l - 2) → l < (D + 2).choose D → {p ∈ N.primeFactors.erase q | p ≤ B}.card ≤ 5 :=
+  @OddPerfect.card_head_le_five_of_common_index_of_card_le_five
+
+theorem StatementGate.six_le_card_primeFactors_eulerIndex_of_common_index_of_ge_24092 :
+    ∀ {N q a m l : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime l → 24092 ≤ l → (∀ p ∈ N.primeFactors, p ≠ q → l ∣ N.factorization p + 1) → 6
+    ≤ ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)).primeFactors.card :=
+  @OddPerfect.six_le_card_primeFactors_eulerIndex_of_common_index_of_ge_24092
+
+theorem StatementGate.six_le_card_primeFactors_eulerIndex_of_common_index_unrestricted :
+    ∀ {N q a m l : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime l → 23 ≤ l → (∀ p ∈ N.primeFactors, p ≠ q → l ∣ N.factorization p + 1) → 6 ≤
+    ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)).primeFactors.card :=
+  @OddPerfect.six_le_card_primeFactors_eulerIndex_of_common_index_unrestricted
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -7143,6 +7227,28 @@ def expected : List (Name × Name) :=
     (`StatementGate.lt_of_coprime_layers, ``OddPerfect.lt_of_coprime_layers),
     (`StatementGate.lt_pow_succ_length_of_coprime_layers,
       ``OddPerfect.lt_pow_succ_length_of_coprime_layers),
+    (`StatementGate.exists_residual_cut_scaled, ``OddPerfect.exists_residual_cut_scaled),
+    (`StatementGate.exists_residual_cut_of_coprime, ``OddPerfect.exists_residual_cut_of_coprime),
+    (`StatementGate.not_coprime_sigma_of_exact_core_45,
+      ``OddPerfect.not_coprime_sigma_of_exact_core_45),
+    (`StatementGate.not_coprime_sigma_of_exact_core_7605,
+      ``OddPerfect.not_coprime_sigma_of_exact_core_7605),
+    (`StatementGate.gcd_sigma_eq_three_iff_of_special_five_one,
+      ``OddPerfect.gcd_sigma_eq_three_iff_of_special_five_one),
+    (`StatementGate.coprime_sigma_iff_of_special_seventeen_one,
+      ``OddPerfect.coprime_sigma_iff_of_special_seventeen_one),
+    (`StatementGate.exists_receivers_of_common_index_of_card_le_five,
+      ``OddPerfect.exists_receivers_of_common_index_of_card_le_five),
+    (`StatementGate.lt_prod_head_of_common_index_of_card_le_five,
+      ``OddPerfect.lt_prod_head_of_common_index_of_card_le_five),
+    (`StatementGate.prod_div_pred_le_of_common_index_of_card_le_six,
+      ``OddPerfect.prod_div_pred_le_of_common_index_of_card_le_six),
+    (`StatementGate.card_head_le_five_of_common_index_of_card_le_five,
+      ``OddPerfect.card_head_le_five_of_common_index_of_card_le_five),
+    (`StatementGate.six_le_card_primeFactors_eulerIndex_of_common_index_of_ge_24092,
+      ``OddPerfect.six_le_card_primeFactors_eulerIndex_of_common_index_of_ge_24092),
+    (`StatementGate.six_le_card_primeFactors_eulerIndex_of_common_index_unrestricted,
+      ``OddPerfect.six_le_card_primeFactors_eulerIndex_of_common_index_unrestricted),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
