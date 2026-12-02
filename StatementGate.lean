@@ -5676,6 +5676,61 @@ theorem StatementGate.six_le_card_primeFactors_eulerIndex_of_common_index_unrest
     ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)).primeFactors.card :=
   @OddPerfect.six_le_card_primeFactors_eulerIndex_of_common_index_unrestricted
 
+/-! ## Common index: seven prime factors from 8000 -/
+
+theorem StatementGate.exists_receivers_of_common_index_of_card_le_six :
+    ∀ {N q a m l : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime l → 37 ≤ l → (∀ p ∈ N.primeFactors, p ≠ q → l ∣ N.factorization p + 1) →
+    ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)).primeFactors.card ≤ 6 →
+    ∃ R : Finset ℕ, R.card ≤ 6 ∧ (∀ r ∈ R, _root_.Nat.Prime r ∧ l < r) ∧
+    (∀ p ∈ N.primeFactors.erase q, _root_.Nat.Prime p ∧ 3 ≤ p ∧ ∀ (s : ℕ), _root_.Nat.Prime s →
+    s ∣ ∑ i ∈ Finset.range l, p ^ i → s = l ∨ s ∈ R) ∧
+    ∀ (P : Finset ℕ), (∀ p ∈ P, p < l ∧ p ∣ ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a ∧
+    _root_.Nat.Prime p) → P.card + R.card ≤ 6 :=
+  @OddPerfect.exists_receivers_of_common_index_of_card_le_six
+
+theorem StatementGate.card_le_card_of_receiver_powers :
+    ∀ {l f G B : ℕ}, _root_.Nat.Prime l → l ≠ 2 → ∀ (R P : Finset ℕ),
+    (∀ r ∈ R, _root_.Nat.Prime r ∧ r ≠ l) → f * R.card ≤ l - 2 →
+    l < ∑ j ∈ Finset.range (f / G + 1), (f - G * j + 1) → B ≤ 3 ^ G →
+    (∀ p ∈ P, _root_.Nat.Prime p ∧ 3 ≤ p ∧ p ≤ B ∧ ∀ (s : ℕ), _root_.Nat.Prime s →
+    s ∣ ∑ i ∈ Finset.range l, p ^ i → s = l ∨ s ∈ R) → P.card ≤ R.card :=
+  @OddPerfect.card_le_card_of_receiver_powers
+
+theorem StatementGate.lt_special_mul_prod_head_of_supported :
+    ∀ {N q a m l w D B : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 →
+    ¬q ∣ m → _root_.Nat.Prime l → l ≠ 2 → ∀ (R : Finset ℕ),
+    (∀ r ∈ R, _root_.Nat.Prime r ∧ r ≠ l) → R.card ≤ w → 1 ≤ w → 1 ≤ D → 2 * D * w ≤ l - 2 →
+    l < (1 + 1 + D).choose D → w + 2 ≤ B →
+    (∀ p ∈ N.primeFactors.erase q, _root_.Nat.Prime p ∧ 3 ≤ p ∧ ∀ (s : ℕ), _root_.Nat.Prime s →
+    s ∣ ∑ i ∈ Finset.range l, p ^ i → s = l ∨ s ∈ R) →
+    ((2 * (B - 1 - w) : ℕ) : ℚ) / ((B - 1 : ℕ) : ℚ) <
+    ((ArithmeticFunction.sigma 1 (q ^ a) : ℕ) : ℚ) / ((q ^ a : ℕ) : ℚ) *
+    ∏ p ∈ (N.primeFactors.erase q).filter (fun p => p ≤ B), ((p : ℚ) / ((p : ℚ) - 1)) :=
+  @OddPerfect.lt_special_mul_prod_head_of_supported
+
+theorem StatementGate.special_mul_prod_div_pred_le_of_common_index :
+    ∀ {N q a m l : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime l → 337 ≤ l → (∀ p ∈ N.primeFactors, p ≠ q → l ∣ N.factorization p + 1) →
+    ∀ (T : Finset ℕ), T ⊆ N.primeFactors.erase q → T.card ≤ 6 →
+    ((ArithmeticFunction.sigma 1 (q ^ a) : ℕ) : ℚ) / ((q ^ a : ℕ) : ℚ) *
+    ∏ p ∈ T, ((p : ℚ) / ((p : ℚ) - 1)) ≤
+    ((2 * 2 ^ 540 : ℕ) : ℚ) / (((2 ^ 90 - 1) ^ 6 : ℕ) : ℚ) :=
+  @OddPerfect.special_mul_prod_div_pred_le_of_common_index
+
+theorem StatementGate.dvd_eulerIndex_of_common_index_of_le_1100 :
+    ∀ {N q a m l p : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime l → 8000 ≤ l → (∀ p ∈ N.primeFactors, p ≠ q → l ∣ N.factorization p + 1) →
+    ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)).primeFactors.card ≤ 6 → q ≤ 10 ^ 20 →
+    p ∈ N.primeFactors.erase q → p ≤ 1100 → p ∣ ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a :=
+  @OddPerfect.dvd_eulerIndex_of_common_index_of_le_1100
+
+theorem StatementGate.seven_le_card_primeFactors_eulerIndex_of_common_index_of_ge_8000 :
+    ∀ {N q a m l : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime l → 8000 ≤ l → (∀ p ∈ N.primeFactors, p ≠ q → l ∣ N.factorization p + 1) →
+    7 ≤ ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)).primeFactors.card :=
+  @OddPerfect.seven_le_card_primeFactors_eulerIndex_of_common_index_of_ge_8000
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -7249,6 +7304,17 @@ def expected : List (Name × Name) :=
       ``OddPerfect.six_le_card_primeFactors_eulerIndex_of_common_index_of_ge_24092),
     (`StatementGate.six_le_card_primeFactors_eulerIndex_of_common_index_unrestricted,
       ``OddPerfect.six_le_card_primeFactors_eulerIndex_of_common_index_unrestricted),
+    (`StatementGate.exists_receivers_of_common_index_of_card_le_six,
+      ``OddPerfect.exists_receivers_of_common_index_of_card_le_six),
+    (`StatementGate.card_le_card_of_receiver_powers, ``OddPerfect.card_le_card_of_receiver_powers),
+    (`StatementGate.lt_special_mul_prod_head_of_supported,
+      ``OddPerfect.lt_special_mul_prod_head_of_supported),
+    (`StatementGate.special_mul_prod_div_pred_le_of_common_index,
+      ``OddPerfect.special_mul_prod_div_pred_le_of_common_index),
+    (`StatementGate.dvd_eulerIndex_of_common_index_of_le_1100,
+      ``OddPerfect.dvd_eulerIndex_of_common_index_of_le_1100),
+    (`StatementGate.seven_le_card_primeFactors_eulerIndex_of_common_index_of_ge_8000,
+      ``OddPerfect.seven_le_card_primeFactors_eulerIndex_of_common_index_of_ge_8000),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
