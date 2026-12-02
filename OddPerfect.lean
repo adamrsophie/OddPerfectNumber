@@ -807,3 +807,4 @@ import OddPerfect.CommonIndexCountRootsData113
 import OddPerfect.CommonIndexCountRootsData149
 import OddPerfect.CommonIndexCountRoots
 import OddPerfect.ComponentCutLayers
+import OddPerfect.OrdinaryCutResidual
