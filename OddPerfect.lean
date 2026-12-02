@@ -845,3 +845,5 @@ import OddPerfect.CommonIndexSixRowData28
 import OddPerfect.CommonIndexSixRowData29
 import OddPerfect.CommonIndexSixRowData30
 import OddPerfect.CommonIndexSixUnrestricted
+import OddPerfect.IntervalSearchRange
+import OddPerfect.CommonIndexSevenGapData
