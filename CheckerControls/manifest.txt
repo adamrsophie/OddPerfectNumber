@@ -39,6 +39,7 @@
 3 The rows of 211 and 293 without forcing or exclusion (`OddPerfect.PrivParts.capOKTX`)
 13 Steps of a counting certificate (`OddPerfect.EqCount.steps`) and the root constant
 46 Interval search, head test, row test and cover test of the bound six
+13 Range scan, last slot and mixed gaps of the bound seven
 27 Paired with engine.py: Trial division (`TwoExcEngine.findDiv`, `smallPrime`)
 13 Paired with engine.py: The prime table (`TwoExcEngine.primeB`, `PMASK`)
 31 Paired with engine.py: Orders (`TwoExcEngine.powModE`, `pfacs`, `ordOK`)

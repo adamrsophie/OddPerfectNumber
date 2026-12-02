@@ -28,6 +28,7 @@ import OddPerfect.CommonIndexSupportSix
 import OddPerfect.CommonIndexForcedHigh
 import OddPerfect.CommonIndexCountSteps
 import OddPerfect.CommonIndexSixTables
+import OddPerfect.CommonIndexSevenGapData
 
 /-!
 # Checker controls
@@ -1772,3 +1773,39 @@ example : OddPerfect.PrivParts.coverOK 1681 (oddPrimesTo1680.map fun p => (p, 1,
   decide +kernel
 
 end CheckerControls.SixTablesControls
+
+namespace CheckerControls.SevenGapControls
+
+open OddPerfect.IntervalSearch OddPerfect.SevenData
+
+/-! ## Range scan, last slot and mixed gaps of the bound seven -/
+
+-- A scan over an empty range accepts; without fuel it refuses.
+example : scanTo 19 10 2 1 100 0 0 3 3 1 1 1 3 = true := by decide +kernel
+example : scanTo 19 10 2 1 100 0 0 3 3 1 1 0 3 = false := by decide +kernel
+-- Least element 3: the set {3, 5, 17} has product 255/128 in (19/10, 2]. The scan refuses
+-- with three slots and accepts with two.
+example : scanTo 19 10 2 1 100 0 200 3 5 1 1 5 3 = false := by decide +kernel
+example : scanTo 19 10 2 1 100 0 200 2 5 1 1 5 3 = true := by decide +kernel
+-- Least element from 5 to 99: no set of three; with too little fuel the scan refuses.
+example : scanTo 19 10 2 1 100 0 200 3 101 1 1 60 5 = true := by decide +kernel
+example : scanTo 19 10 2 1 100 0 200 3 101 1 1 40 5 = false := by decide +kernel
+-- The last slot after 3, 5, 17, 257, 65537: accepted in the window of the bound seven. With
+-- the lower end moved down to 2 - 2 ^ (-62) the search finds 2 ^ 32 + 1 (the product of the
+-- six factors is 2 - 2 ^ (-63)) and refuses.
+example : search gLn gLd gHn gHd gB 0 50 true 1 65539 4294967295 2147483648 = true := by
+  decide +kernel
+example : search (2 ^ 63 - 1) (2 ^ 62) gHn gHd gB 0 50 true 1 65539 4294967295 2147483648 =
+    false := by
+  decide +kernel
+-- Mixed gap, four receivers, special prime 5: accepted. With the lower end of five receivers
+-- (1094 in place of 1095) the set {3, 17} fits at the special exponent 5 and the test refuses.
+example : mixedOK (2 * 1095) 1099 1100 2 5 = true := by decide +kernel
+example : mixedOK (2 * 1094) 1099 1100 2 5 = false := by decide +kernel
+-- Mixed gap, at most three receivers, special prime 5: three head primes pass, four do not.
+example : mixedOK (2 * (3 ^ 14 - 4)) (3 ^ 14 - 1) (3 ^ 14) 3 5 = true := by decide +kernel
+example : mixedOK (2 * (3 ^ 14 - 4)) (3 ^ 14 - 1) (3 ^ 14) 4 5 = false := by decide +kernel
+-- The special prime is not admissible as a head prime.
+example : adm 5 5 = false := by decide
+
+end CheckerControls.SevenGapControls
