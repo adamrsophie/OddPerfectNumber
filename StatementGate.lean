@@ -6084,6 +6084,171 @@ theorem StatementGate.exists_row_four_mul_index_dvd_of_le_special_pow :
     ∃ p ∈ N.primeFactors, p ≠ q ∧ 4 * (N.factorization p + 1) ∣ q - 1 :=
   @OddPerfect.exists_row_four_mul_index_dvd_of_le_special_pow
 
+/-! ## Level primes, the core at 5, gaps around 2, the height bound -/
+
+theorem StatementGate.exists_prime_orderOf_factorization_eq_of_level :
+    ∀ {N q a m r i : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime r → r ≠ 2 → r % q ≠ 1 → r ∣ q ^ (a + 1) - 1 → 0 < i →
+    r ^ i ∣ (a + 1) / 2 →
+    ∃ s, _root_.Nat.Prime s ∧ s ≠ q ∧ s % q ≠ 1 ∧
+      s ∣
+        (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1)) *
+          ArithmeticFunction.sigma 1
+            (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1)) ∧
+      (orderOf (q : ZMod s)).factorization r = i ∧ 2 * r ^ i + 1 ≤ s :=
+  @OddPerfect.exists_prime_orderOf_factorization_eq_of_level
+
+theorem StatementGate.two_mul_prime_pow_lt_sigma_indexCore_of_dvd_pow_sub_one :
+    ∀ {N q a m r i : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime r → r ≠ 2 → r % q ≠ 1 → r ∣ q ^ (a + 1) - 1 →
+    r ^ i ∣ (a + 1) / 2 →
+    2 * r ^ i <
+      ArithmeticFunction.sigma 1
+        (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1)) :=
+  @OddPerfect.two_mul_prime_pow_lt_sigma_indexCore_of_dvd_pow_sub_one
+
+theorem StatementGate.prod_two_mul_prime_pow_add_one_sq_lt_indexCore :
+    ∀ {N q a m r t : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime r → r ≠ 2 → r % q ≠ 1 → r ∣ q ^ (a + 1) - 1 →
+    r ^ t ∣ (a + 1) / 2 →
+    (∏ j ∈ Finset.Icc 1 t, (2 * r ^ j + 1)) ^ 2 <
+      4 *
+        (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1)) ^ 3 :=
+  @OddPerfect.prod_two_mul_prime_pow_add_one_sq_lt_indexCore
+
+theorem StatementGate.visible_index_part_sq_lt_indexCore :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    (∏ r ∈ ((a + 1) / 2).primeFactors.filter
+        (fun r => r % q ≠ 1 ∧ r ∣ q ^ (a + 1) - 1),
+        r ^ ((a + 1) / 2).factorization r) ^ 2 <
+      4 *
+        (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1)) ^ 3 :=
+  @OddPerfect.visible_index_part_sq_lt_indexCore
+
+theorem StatementGate.three_dvd_sigma_indexCore_five :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 5 ^ a * m ^ 2 → ¬5 ∣ m →
+    3 ∣
+      ArithmeticFunction.sigma 1
+        (∏ p ∈ N.primeFactors.erase 5,
+      p ^ ((N.factorization p + 1) / 5 ^ (N.factorization p + 1).factorization 5 - 1)) :=
+  @OddPerfect.three_dvd_sigma_indexCore_five
+
+theorem StatementGate.two_le_card_primeFactors_indexCore_five :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 5 ^ a * m ^ 2 → ¬5 ∣ m →
+    2 ≤
+      (Nat.primeFactors
+        (∏ p ∈ N.primeFactors.erase 5,
+      p ^ ((N.factorization p + 1) / 5 ^ (N.factorization p + 1).factorization 5 - 1))).card :=
+  @OddPerfect.two_le_card_primeFactors_indexCore_five
+
+theorem StatementGate.sixty_one_or_dvd_indexCore_five :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 5 ^ a * m ^ 2 → ¬5 ∣ m →
+    3 ∣
+      (Nat.factorization
+        (∏ p ∈ N.primeFactors.erase 5,
+      p ^ ((N.factorization p + 1) / 5 ^ (N.factorization p + 1).factorization 5 - 1))) 13 + 1 →
+    61 ∣
+        (∏ p ∈ N.primeFactors.erase 5,
+      p ^ ((N.factorization p + 1) / 5 ^ (N.factorization p + 1).factorization 5 - 1)) ∨
+      131 ∣
+        (∏ p ∈ N.primeFactors.erase 5,
+      p ^ ((N.factorization p + 1) / 5 ^ (N.factorization p + 1).factorization 5 - 1)) :=
+  @OddPerfect.sixty_one_or_dvd_indexCore_five
+
+theorem StatementGate.prod_le_of_card_le_five :
+    ∀ {T : Finset ℕ},
+    (∀ t ∈ T, 3 ≤ t ∧ Odd t ∧
+      (t != 0 && (t == 3 || t % 3 != 0) && (t == 5 || t % 5 != 0) &&
+        (t == 7 || t % 7 != 0)) = true) →
+    T.card ≤ 5 →
+    ∏ t ∈ T, ((t : ℚ) / ((t : ℚ) - 1)) ≤
+      ((2 * 2 ^ 540 : ℕ) : ℚ) / (((2 ^ 90 - 1) ^ 6 : ℕ) : ℚ) →
+    ∏ t ∈ T, ((t : ℚ) / ((t : ℚ) - 1)) ≤ ((2 ^ 32 - 1 : ℕ) : ℚ) / ((2 ^ 31 : ℕ) : ℚ) :=
+  @OddPerfect.prod_le_of_card_le_five
+
+theorem StatementGate.prod_primes_le_of_card_le_five :
+    ∀ {T : Finset ℕ}, (∀ t ∈ T, _root_.Nat.Prime t ∧ t ≠ 2) → T.card ≤ 5 →
+    ∏ t ∈ T, ((t : ℚ) / ((t : ℚ) - 1)) ≤
+      ((2 * 2 ^ 540 : ℕ) : ℚ) / (((2 ^ 90 - 1) ^ 6 : ℕ) : ℚ) →
+    ∏ t ∈ T, ((t : ℚ) / ((t : ℚ) - 1)) ≤ ((2 ^ 32 - 1 : ℕ) : ℚ) / ((2 ^ 31 : ℕ) : ℚ) :=
+  @OddPerfect.prod_primes_le_of_card_le_five
+
+theorem StatementGate.prod_fermat_primes_eq :
+    ∏ t ∈ ({3, 5, 17, 257, 65537} : Finset ℕ), ((t : ℚ) / ((t : ℚ) - 1)) =
+      ((2 ^ 32 - 1 : ℕ) : ℚ) / ((2 ^ 31 : ℕ) : ℚ) :=
+  @OddPerfect.prod_fermat_primes_eq
+
+theorem StatementGate.prod_six_primes_mem_interval :
+    ((2 ^ 32 - 1 : ℕ) : ℚ) / ((2 ^ 31 : ℕ) : ℚ) <
+        ∏ t ∈ ({3, 5, 17, 257, 65537, 4294967311} : Finset ℕ), ((t : ℚ) / ((t : ℚ) - 1)) ∧
+      ∏ t ∈ ({3, 5, 17, 257, 65537, 4294967311} : Finset ℕ), ((t : ℚ) / ((t : ℚ) - 1)) ≤
+        ((2 * 2 ^ 540 : ℕ) : ℚ) / (((2 ^ 90 - 1) ^ 6 : ℕ) : ℚ) :=
+  @OddPerfect.prod_six_primes_mem_interval
+
+theorem StatementGate.inv_le_abs_two_sub_special_mul_prod :
+    ∀ {q a n : ℕ}, _root_.Nat.Prime q → q % 4 = 1 → a % 4 = 1 →
+    ∀ (T : Finset ℕ), (∀ t ∈ T, 3 ≤ t ∧ Odd t) → T.card + 2 ≤ n →
+    1 / (2 * (12 * (n : ℚ)) ^ (2 ^ n - 1)) ≤
+      |2 - ((ArithmeticFunction.sigma 1 (q ^ a) : ℕ) : ℚ) / ((q ^ a : ℕ) : ℚ) *
+        ∏ t ∈ T, ((t : ℚ) / ((t : ℚ) - 1))| :=
+  @OddPerfect.inv_le_abs_two_sub_special_mul_prod
+
+theorem StatementGate.inv_le_abs_two_sub_prod :
+    ∀ {n : ℕ} (T : Finset ℕ), (∀ t ∈ T, 3 ≤ t ∧ Odd t) → T.card ≤ n → 1 ≤ n →
+    1 / (2 * (12 * (n : ℚ)) ^ (2 ^ n - 1)) ≤
+      |2 - ∏ t ∈ T, ((t : ℚ) / ((t : ℚ) - 1))| :=
+  @OddPerfect.inv_le_abs_two_sub_prod
+
+theorem StatementGate.index_lt_of_common_index_of_gap :
+    ∀ {N q a m l k g : ℕ} {δ : ℚ}, _root_.OddPerfect N → _root_.Nat.Prime q →
+    N = q ^ a * m ^ 2 → ¬q ∣ m → _root_.Nat.Prime l → 37 ≤ l →
+    (∀ p ∈ N.primeFactors, p ≠ q → l ∣ N.factorization p + 1) →
+    (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a).primeFactors.card ≤ k → 1 ≤ k → 2 ≤ g →
+    (∀ T : Finset ℕ, T ⊆ N.primeFactors.erase q → T.card ≤ k →
+      δ ≤ |2 - ((ArithmeticFunction.sigma 1 (q ^ a) : ℕ) : ℚ) / ((q ^ a : ℕ) : ℚ) *
+        ∏ p ∈ T, ((p : ℚ) / ((p : ℚ) - 1))|) →
+    8 * (k : ℚ) < δ * (3 ^ g - 1) → l < 4 * k ^ 2 * g + 2 :=
+  @OddPerfect.index_lt_of_common_index_of_gap
+
+theorem StatementGate.index_lt_of_common_index_eulerIndex_height :
+    ∀ {N q a m l k g : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q →
+    N = q ^ a * m ^ 2 → ¬q ∣ m → _root_.Nat.Prime l → 37 ≤ l →
+    (∀ p ∈ N.primeFactors, p ≠ q → l ∣ N.factorization p + 1) →
+    (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a).primeFactors.card ≤ k → 1 ≤ k →
+    16 * k * (12 * (k + 2)) ^ (2 ^ (k + 2) - 1) < 3 ^ g - 1 → l < 4 * k ^ 2 * g + 2 :=
+  @OddPerfect.index_lt_of_common_index_eulerIndex_height
+
+theorem StatementGate.lt_sum_inv_pred_sdiff_of_selected_indices :
+    ∀ {N q a m b W g : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 →
+    ¬q ∣ m → 1 ≤ b → 1 ≤ W → ∀ (X T : Finset ℕ) (sel : ℕ → ℕ),
+    T ⊆ N.primeFactors.erase q →
+    (∀ p ∈ T, _root_.Nat.Prime (sel p) ∧ sel p ∣ N.factorization p + 1) →
+    (∀ p ∈ T, ∀ r, _root_.Nat.Prime r → r ∣ ∑ i ∈ Finset.range (sel p), p ^ i →
+      r = sel p ∨ r ∈ X) →
+    (∀ l ∈ T.image sel, (X.filter (fun r => r % l = 1)).card ≤ b) →
+    ∑ l ∈ T.image sel, (X.filter (fun r => r % l = 1)).card ≤ W →
+    16 * W * (12 * (W + 2)) ^ (2 ^ (W + 2) - 1) < 3 ^ g - 1 →
+    (∀ p ∈ T, 4 * b ^ 2 * g + 2 ≤ sel p) →
+    1 / (16 * (12 * ((W : ℚ) + 2)) ^ (2 ^ (W + 2) - 1)) <
+      ∑ p ∈ (N.primeFactors.erase q) \ T, 1 / ((p : ℚ) - 1) :=
+  @OddPerfect.lt_sum_inv_pred_sdiff_of_selected_indices
+
+theorem StatementGate.exists_selected_index_lt_of_eulerIndex_height :
+    ∀ {N q a m s b g : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 →
+    ¬q ∣ m → 1 ≤ s → ∀ (sel : ℕ → ℕ),
+    (∀ p ∈ N.primeFactors, p ≠ q →
+      _root_.Nat.Prime (sel p) ∧ sel p ∣ N.factorization p + 1) →
+    ((N.primeFactors.erase q).image sel).card ≤ s →
+    (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a).primeFactors.card + 1 ≤ b →
+    16 * (s * b) * (12 * (s * b + 2)) ^ (2 ^ (s * b + 2) - 1) < 3 ^ g - 1 →
+    ∃ p ∈ N.primeFactors, p ≠ q ∧ sel p < 4 * b ^ 2 * g + 2 :=
+  @OddPerfect.exists_selected_index_lt_of_eulerIndex_height
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -7740,6 +7905,32 @@ def expected : List (Name × Name) :=
       ``OddPerfect.exists_row_index_eq_orderOf_of_le_special_pow),
     (`StatementGate.exists_row_four_mul_index_dvd_of_le_special_pow,
       ``OddPerfect.exists_row_four_mul_index_dvd_of_le_special_pow),
+    (`StatementGate.exists_prime_orderOf_factorization_eq_of_level,
+      ``OddPerfect.exists_prime_orderOf_factorization_eq_of_level),
+    (`StatementGate.two_mul_prime_pow_lt_sigma_indexCore_of_dvd_pow_sub_one,
+      ``OddPerfect.two_mul_prime_pow_lt_sigma_indexCore_of_dvd_pow_sub_one),
+    (`StatementGate.prod_two_mul_prime_pow_add_one_sq_lt_indexCore,
+      ``OddPerfect.prod_two_mul_prime_pow_add_one_sq_lt_indexCore),
+    (`StatementGate.visible_index_part_sq_lt_indexCore,
+      ``OddPerfect.visible_index_part_sq_lt_indexCore),
+    (`StatementGate.three_dvd_sigma_indexCore_five, ``OddPerfect.three_dvd_sigma_indexCore_five),
+    (`StatementGate.two_le_card_primeFactors_indexCore_five,
+      ``OddPerfect.two_le_card_primeFactors_indexCore_five),
+    (`StatementGate.sixty_one_or_dvd_indexCore_five, ``OddPerfect.sixty_one_or_dvd_indexCore_five),
+    (`StatementGate.prod_le_of_card_le_five, ``OddPerfect.prod_le_of_card_le_five),
+    (`StatementGate.prod_primes_le_of_card_le_five, ``OddPerfect.prod_primes_le_of_card_le_five),
+    (`StatementGate.prod_fermat_primes_eq, ``OddPerfect.prod_fermat_primes_eq),
+    (`StatementGate.prod_six_primes_mem_interval, ``OddPerfect.prod_six_primes_mem_interval),
+    (`StatementGate.inv_le_abs_two_sub_special_mul_prod,
+      ``OddPerfect.inv_le_abs_two_sub_special_mul_prod),
+    (`StatementGate.inv_le_abs_two_sub_prod, ``OddPerfect.inv_le_abs_two_sub_prod),
+    (`StatementGate.index_lt_of_common_index_of_gap, ``OddPerfect.index_lt_of_common_index_of_gap),
+    (`StatementGate.index_lt_of_common_index_eulerIndex_height,
+      ``OddPerfect.index_lt_of_common_index_eulerIndex_height),
+    (`StatementGate.lt_sum_inv_pred_sdiff_of_selected_indices,
+      ``OddPerfect.lt_sum_inv_pred_sdiff_of_selected_indices),
+    (`StatementGate.exists_selected_index_lt_of_eulerIndex_height,
+      ``OddPerfect.exists_selected_index_lt_of_eulerIndex_height),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
