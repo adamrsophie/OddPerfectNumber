@@ -6249,6 +6249,192 @@ theorem StatementGate.exists_selected_index_lt_of_eulerIndex_height :
     ∃ p ∈ N.primeFactors, p ≠ q ∧ sel p < 4 * b ^ 2 * g + 2 :=
   @OddPerfect.exists_selected_index_lt_of_eulerIndex_height
 
+/-! ## Senders, the peel, the exponent menu -/
+
+theorem StatementGate.factorization_sigma_indexCore_eq_sum_senders :
+    ∀ {N q : ℕ}, _root_.Nat.Prime q → q ≠ 2 →
+    (ArithmeticFunction.sigma 1 (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1))
+      ).factorization q =
+      ∑ p ∈ (N.primeFactors.erase q).filter (fun p : ℕ => orderOf (p : ZMod q) ≠ 1 ∧
+          orderOf (p : ZMod q) ∣ N.factorization p + 1),
+        (p ^ orderOf (p : ZMod q) - 1).factorization q :=
+  @OddPerfect.factorization_sigma_indexCore_eq_sum_senders
+
+theorem StatementGate.thirteen_mul_lt_sum_senders_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    m ≤ q ^ a →
+    13 * a < 14 * ∑ p ∈ (N.primeFactors.erase q).filter (fun p : ℕ =>
+        orderOf (p : ZMod q) ≠ 1 ∧ orderOf (p : ZMod q) ∣ N.factorization p + 1),
+      (p ^ orderOf (p : ZMod q) - 1).factorization q :=
+  @OddPerfect.thirteen_mul_lt_sum_senders_of_le_special_pow
+
+theorem StatementGate.factorization_sigma_indexCore_thirteen :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 13 ^ a * m ^ 2 → ¬13 ∣ m →
+    (ArithmeticFunction.sigma 1 (∏ p ∈ N.primeFactors.erase 13,
+      p ^ ((N.factorization p + 1) / 13 ^ (N.factorization p + 1).factorization 13 - 1))
+      ).factorization 13 =
+      ∑ p ∈ (N.primeFactors.erase 13).filter (fun p => (p % 13 = 3 ∨ p % 13 = 9) ∧
+          3 ∣ N.factorization p + 1),
+        (p ^ 2 + p + 1).factorization 13 :=
+  @OddPerfect.factorization_sigma_indexCore_thirteen
+
+theorem StatementGate.thirteen_mul_lt_sum_senders_thirteen :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 13 ^ a * m ^ 2 → ¬13 ∣ m → m ≤ 13 ^ a →
+    13 * a < 14 * ∑ p ∈ (N.primeFactors.erase 13).filter (fun p =>
+        (p % 13 = 3 ∨ p % 13 = 9) ∧ 3 ∣ N.factorization p + 1),
+      (p ^ 2 + p + 1).factorization 13 :=
+  @OddPerfect.thirteen_mul_lt_sum_senders_thirteen
+
+theorem StatementGate.peel_dvd :
+    ∀ (q X : ℕ), X ≠ 0 →
+    (∏ p ∈ X.primeFactors,
+      p ^ ((X.factorization p + 1) / q ^ (X.factorization p + 1).factorization q - 1)) ∣ X :=
+  @OddPerfect.peel_dvd
+
+theorem StatementGate.factorization_sigma_peel :
+    ∀ {X q r : ℕ}, _root_.Nat.Prime q → _root_.Nat.Prime r → r ≠ q → ¬q ∣ r - 1 →
+    (ArithmeticFunction.sigma 1 (∏ p ∈ X.primeFactors,
+      p ^ ((X.factorization p + 1) / q ^ (X.factorization p + 1).factorization q - 1))
+      ).factorization r = (ArithmeticFunction.sigma 1 X).factorization r :=
+  @OddPerfect.factorization_sigma_peel
+
+theorem StatementGate.peel_mul_pow_le :
+    ∀ {X q : ℕ}, Odd X → _root_.Nat.Prime q → q ≠ 2 →
+    (∏ p ∈ X.primeFactors,
+      p ^ ((X.factorization p + 1) / q ^ (X.factorization p + 1).factorization q - 1)) *
+      (2 * q + 1) ^ ((q - 1) *
+        ((ArithmeticFunction.sigma 1 X).factorization q -
+          (ArithmeticFunction.sigma 1 (∏ p ∈ X.primeFactors,
+            p ^ ((X.factorization p + 1) / q ^ (X.factorization p + 1).factorization q - 1))
+            ).factorization q)) ≤ X :=
+  @OddPerfect.peel_mul_pow_le
+
+theorem StatementGate.peel_chain_mul_prod_le :
+    ∀ {k : ℕ} (q X : ℕ → ℕ), Odd (X 0) →
+    (∀ i < k, _root_.Nat.Prime (q i) ∧ q i ≠ 2) →
+    (∀ i j, i < j → j < k → q i ≠ q j ∧ ¬q i ∣ q j - 1) →
+    (∀ i < k, X (i + 1) = ∏ p ∈ (X i).primeFactors,
+      p ^ (((X i).factorization p + 1) /
+        q i ^ ((X i).factorization p + 1).factorization (q i) - 1)) →
+    X k * ∏ i ∈ Finset.range k, (2 * q i + 1) ^ ((q i - 1) *
+      ((ArithmeticFunction.sigma 1 (X 0)).factorization (q i) -
+        (ArithmeticFunction.sigma 1 (X (i + 1))).factorization (q i))) ≤ X 0 :=
+  @OddPerfect.peel_chain_mul_prod_le
+
+theorem StatementGate.peel_chain_mul_prod_le_of_oddPerfect :
+    ∀ {N k : ℕ}, _root_.OddPerfect N → ∀ (q X : ℕ → ℕ), X 0 = N →
+    (∀ i < k, _root_.Nat.Prime (q i) ∧ q i ≠ 2) →
+    (∀ i j, i < j → j < k → q j < q i) →
+    (∀ i < k, X (i + 1) = ∏ p ∈ (X i).primeFactors,
+      p ^ (((X i).factorization p + 1) /
+        q i ^ ((X i).factorization p + 1).factorization (q i) - 1)) →
+    X k * ∏ i ∈ Finset.range k, (2 * q i + 1) ^ ((q i - 1) *
+      (N.factorization (q i) -
+        (ArithmeticFunction.sigma 1 (X (i + 1))).factorization (q i))) ≤ N :=
+  @OddPerfect.peel_chain_mul_prod_le_of_oddPerfect
+
+theorem StatementGate.exists_odd_sq_eq_indexCore :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    ∃ x, Odd x ∧
+      (∏ r ∈ N.primeFactors.erase q,
+        r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q - 1)) = x ^ 2 :=
+  @OddPerfect.exists_odd_sq_eq_indexCore
+
+theorem StatementGate.sigma_indexCore_lt_two_mul :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+      (ArithmeticFunction.sigma 1
+        (∏ r ∈ N.primeFactors.erase q,
+          r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q - 1))) < 2 *
+      (∏ r ∈ N.primeFactors.erase q,
+        r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q - 1)) :=
+  @OddPerfect.sigma_indexCore_lt_two_mul
+
+theorem StatementGate.not_special_dvd_indexCore :
+    ∀ (N : ℕ) {q : ℕ}, _root_.Nat.Prime q → ¬q ∣
+      (∏ r ∈ N.primeFactors.erase q,
+        r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q - 1)) :=
+  @OddPerfect.not_special_dvd_indexCore
+
+theorem StatementGate.not_dvd_factorization_indexCore_succ :
+    ∀ (N : ℕ) {q : ℕ}, _root_.Nat.Prime q → ∀ (p : ℕ), ¬q ∣
+      (∏ r ∈ N.primeFactors.erase q,
+        r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q -
+          1)).factorization p + 1 :=
+  @OddPerfect.not_dvd_factorization_indexCore_succ
+
+theorem StatementGate.special_dvd_sigma_indexCore_or_dvd_sub :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    q ∣
+      (ArithmeticFunction.sigma 1
+        (∏ r ∈ N.primeFactors.erase q,
+          r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q - 1))) ∨ q ∣ 2
+          *
+      (∏ r ∈ N.primeFactors.erase q,
+        r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q - 1)) -
+      (ArithmeticFunction.sigma 1
+        (∏ r ∈ N.primeFactors.erase q,
+          r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q - 1))) :=
+  @OddPerfect.special_dvd_sigma_indexCore_or_dvd_sub
+
+theorem StatementGate.factorization_menu :
+    ∀ {N q a m p : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 →
+    ¬q ∣ m → _root_.Nat.Prime p → p ≠ 2 → p ≠ q → p % q ≠ 1 →
+    Even (N.factorization p) ∧
+      (∃ j, N.factorization p + 1 = (
+      (∏ r ∈ N.primeFactors.erase q,
+        r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q -
+          1)).factorization p + 1) * q ^ j) ∧
+      ((N.factorization p =
+      (ArithmeticFunction.sigma 1
+        (∏ r ∈ N.primeFactors.erase q,
+          r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q -
+          1))).factorization p ∧ q % p ≠ 1 ∧ q % p ≠ p - 1) ∨
+        ∃ w, N.factorization p =
+      (ArithmeticFunction.sigma 1
+        (∏ r ∈ N.primeFactors.erase q,
+          r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q -
+          1))).factorization p +
+            (if q % p = 1 then 0 else (q ^ (p - 1) - 1).factorization p) + w ∧
+          (w = 0 ∨ ∃ s, _root_.Nat.Prime s ∧ s ≠ q ∧ s % q ≠ 1 ∧
+            s ∣
+      (∏ r ∈ N.primeFactors.erase q,
+        r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q - 1)) *
+      (ArithmeticFunction.sigma 1
+        (∏ r ∈ N.primeFactors.erase q,
+          r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q - 1))) ∧ p ^ w
+          ∣ s - 1)) :=
+  @OddPerfect.factorization_menu
+
+theorem StatementGate.factorization_menu_of_cap :
+    ∀ {N q a m p f W : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 →
+    ¬q ∣ m → _root_.Nat.Prime p → p ≠ 2 → p ≠ q → p % q ≠ 1 → (q % p = 1 → f = 0) →
+    (q % p ≠ 1 → p ^ f ∣ q ^ (p - 1) - 1 ∧ ¬p ^ (f + 1) ∣ q ^ (p - 1) - 1) →
+    (∀ s, _root_.Nat.Prime s → s ∣
+      (∏ r ∈ N.primeFactors.erase q,
+        r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q - 1)) *
+      (ArithmeticFunction.sigma 1
+        (∏ r ∈ N.primeFactors.erase q,
+          r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q - 1))) → s ≠ q
+          → s % q ≠ 1 → ¬p ^ (W + 1) ∣ s - 1) →
+    Even (N.factorization p) ∧
+      (∃ j ≤ N.factorization p + 1,
+        N.factorization p + 1 = (
+      (∏ r ∈ N.primeFactors.erase q,
+        r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q -
+          1)).factorization p + 1) * q ^ j) ∧
+      ((N.factorization p =
+      (ArithmeticFunction.sigma 1
+        (∏ r ∈ N.primeFactors.erase q,
+          r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q -
+          1))).factorization p ∧ q % p ≠ 1 ∧ q % p ≠ p - 1) ∨
+        ∃ w ≤ W, N.factorization p =
+      (ArithmeticFunction.sigma 1
+        (∏ r ∈ N.primeFactors.erase q,
+          r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q -
+          1))).factorization p + f + w) :=
+  @OddPerfect.factorization_menu_of_cap
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -7931,6 +8117,29 @@ def expected : List (Name × Name) :=
       ``OddPerfect.lt_sum_inv_pred_sdiff_of_selected_indices),
     (`StatementGate.exists_selected_index_lt_of_eulerIndex_height,
       ``OddPerfect.exists_selected_index_lt_of_eulerIndex_height),
+    (`StatementGate.factorization_sigma_indexCore_eq_sum_senders,
+      ``OddPerfect.factorization_sigma_indexCore_eq_sum_senders),
+    (`StatementGate.thirteen_mul_lt_sum_senders_of_le_special_pow,
+      ``OddPerfect.thirteen_mul_lt_sum_senders_of_le_special_pow),
+    (`StatementGate.factorization_sigma_indexCore_thirteen,
+      ``OddPerfect.factorization_sigma_indexCore_thirteen),
+    (`StatementGate.thirteen_mul_lt_sum_senders_thirteen,
+      ``OddPerfect.thirteen_mul_lt_sum_senders_thirteen),
+    (`StatementGate.peel_dvd, ``OddPerfect.peel_dvd),
+    (`StatementGate.factorization_sigma_peel, ``OddPerfect.factorization_sigma_peel),
+    (`StatementGate.peel_mul_pow_le, ``OddPerfect.peel_mul_pow_le),
+    (`StatementGate.peel_chain_mul_prod_le, ``OddPerfect.peel_chain_mul_prod_le),
+    (`StatementGate.peel_chain_mul_prod_le_of_oddPerfect,
+      ``OddPerfect.peel_chain_mul_prod_le_of_oddPerfect),
+    (`StatementGate.exists_odd_sq_eq_indexCore, ``OddPerfect.exists_odd_sq_eq_indexCore),
+    (`StatementGate.sigma_indexCore_lt_two_mul, ``OddPerfect.sigma_indexCore_lt_two_mul),
+    (`StatementGate.not_special_dvd_indexCore, ``OddPerfect.not_special_dvd_indexCore),
+    (`StatementGate.not_dvd_factorization_indexCore_succ,
+      ``OddPerfect.not_dvd_factorization_indexCore_succ),
+    (`StatementGate.special_dvd_sigma_indexCore_or_dvd_sub,
+      ``OddPerfect.special_dvd_sigma_indexCore_or_dvd_sub),
+    (`StatementGate.factorization_menu, ``OddPerfect.factorization_menu),
+    (`StatementGate.factorization_menu_of_cap, ``OddPerfect.factorization_menu_of_cap),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
