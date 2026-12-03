@@ -1944,3 +1944,80 @@ example : ¬ 16 * 4 * (12 * (4 + 2)) ^ (2 ^ (4 + 2) - 1) < 3 ^ 249 - 1 := by dec
 example : 4 * 2 ^ 2 * 250 + 2 < 16 * 2 ^ 2 * 4 ^ (2 * 2) := by decide +kernel
 
 end CheckerControls.IndexCoreLevelsControls
+
+namespace CheckerControls.IndexCoreSendersControls
+
+/-! ## Boundary values: the senders of the special prime 13 -/
+
+-- The residues 3 and 9 have order 3 modulo 13; they are the roots of x ^ 2 + x + 1.
+example : 3 ^ 3 % 13 = 1 := by decide +kernel
+example : 9 ^ 3 % 13 = 1 := by decide +kernel
+example : (3 ^ 2 + 3 + 1) % 13 = 0 := by decide +kernel
+example : (9 ^ 2 + 9 + 1) % 13 = 0 := by decide +kernel
+-- No other residue from 2 to 12 is a root, so no other class sends.
+example : ∀ x ∈ Finset.range 13, (x ^ 2 + x + 1) % 13 = 0 → x = 3 ∨ x = 9 := by decide +kernel
+-- A sender of weight 1 and one of weight 2: 3 and 191 (191 is 9 modulo 13).
+example : 3 ^ 2 + 3 + 1 = 13 := by decide +kernel
+example : 191 % 13 = 9 := by decide +kernel
+example : 191 ^ 2 + 191 + 1 = 13 ^ 2 * 7 * 31 := by decide +kernel
+-- The weight of one sender is not bounded by its class: both classes lift modulo 13 ^ 3.
+example : (1036 ^ 2 + 1036 + 1) % 13 ^ 3 = 0 := by decide +kernel
+example : (1160 ^ 2 + 1160 + 1) % 13 ^ 3 = 0 := by decide +kernel
+example : 1036 % 13 = 9 := by decide +kernel
+example : 1160 % 13 = 3 := by decide +kernel
+-- A prime that is 1 modulo 13 sends nothing through its reduced row: 53 has t = 3 for the
+-- exponent 2, and 53 ^ 2 + 53 + 1 = 2863 is 3 modulo 13.
+example : 53 % 13 = 1 := by decide +kernel
+example : (53 ^ 2 + 53 + 1) % 13 = 3 := by decide +kernel
+-- The index must be divisible by 3: for the exponent 4 the row of 3 is 121, prime to 13.
+example : (3 ^ 5 - 1) / 2 = 121 := by decide +kernel
+example : 121 % 13 = 4 := by decide +kernel
+
+end CheckerControls.IndexCoreSendersControls
+
+namespace CheckerControls.PeelBudgetControls
+
+/-! ## Boundary values: the peel at several primes -/
+
+-- X = 7 ^ 2 * 11 ^ 4 with the primes 5, 3: σ(X) = 57 * 16105 = 3 * 19 * 5 * 3221, so each of
+-- 5 and 3 divides σ(X) once. The peel at 5 removes 11 ^ 4 (the index 5 becomes 1), the peel
+-- at 3 removes 7 ^ 2, and the two charges are (2 * 5 + 1) ^ 4 and (2 * 3 + 1) ^ 2: equality.
+example : (7 ^ 3 - 1) / 6 * ((11 ^ 5 - 1) / 10) = 3 * 19 * 5 * 3221 := by decide +kernel
+example : 1 * ((2 * 5 + 1) ^ ((5 - 1) * 1) * (2 * 3 + 1) ^ ((3 - 1) * 1)) = 7 ^ 2 * 11 ^ 4 := by
+  decide +kernel
+-- The order of the primes matters: X = 9 has σ(X) = 13, and 3 divides 13 − 1. With the primes
+-- 3, 13 in this order the peel at 3 gives 1, the drop at 13 is 1, and the charge
+-- (2 * 13 + 1) ^ 12 exceeds 9.
+example : (3 ^ 3 - 1) / 2 = 13 := by decide +kernel
+example : 3 ∣ 13 - 1 := by decide +kernel
+example : 9 < 1 * (2 * 13 + 1) ^ ((13 - 1) * 1) := by decide +kernel
+-- In the order 13, 3 the statement applies (13 does not divide 3 − 1) and both drops are 0.
+example : ¬ 13 ∣ 3 - 1 := by decide +kernel
+
+end CheckerControls.PeelBudgetControls
+
+namespace CheckerControls.IndexCoreMenuControls
+
+/-! ## Boundary values: the possible exponents of a prime -/
+
+-- D = 9, C = σ(9) = 13, 2D − C = 5: the prime 5 passes every condition on a special prime
+-- with index core 9 (5 < 9, 5 does not divide 9 or 2 * 1 + 1, 13 ≡ 18 modulo 5); 13 fails q < D.
+example : 13 < 2 * 9 := by decide +kernel
+example : 2 * 9 - 13 = 5 := by decide +kernel
+example : 13 % 5 = 2 * 9 % 5 := by decide +kernel
+example : ¬ 13 < 9 := by decide +kernel
+-- The menu at D = 9, q = 5, p = 3 does not reject: 5 is −1 modulo 3, 3 divides 5 ^ 2 − 1
+-- once, 3 does not divide C, and 3 divides 13 − 1, so the exponent 0 + 1 + 1 = 2 with
+-- 2 + 1 = 3 * 5 ^ 0 stays possible.
+example : 5 % 3 = 3 - 1 := by decide +kernel
+example : (5 ^ (3 - 1) - 1) % 3 = 0 ∧ (5 ^ (3 - 1) - 1) % 3 ^ 2 ≠ 0 := by decide +kernel
+example : (13 - 1) % 3 = 0 ∧ (13 - 1) % 3 ^ 2 ≠ 0 := by decide +kernel
+-- The menu at p = 13 rejects: 5 is not ±1 modulo 13, the exponent 1 of 13 in C is odd,
+-- 13 divides 5 ^ 12 − 1 once, 13 divides neither 3 − 1 nor 13 − 1, and the exponent
+-- 1 + 1 + 0 = 2 would need 3 = 1 * 5 ^ j.
+example : 5 % 13 ≠ 1 ∧ 5 % 13 ≠ 13 - 1 := by decide +kernel
+example : (5 ^ (13 - 1) - 1) % 13 = 0 ∧ (5 ^ (13 - 1) - 1) % 13 ^ 2 ≠ 0 := by decide +kernel
+example : (3 - 1) % 13 ≠ 0 ∧ (13 - 1) % 13 ≠ 0 := by decide +kernel
+example : ∀ j < 4, 2 + 1 ≠ 1 * 5 ^ j := by decide +kernel
+
+end CheckerControls.IndexCoreMenuControls

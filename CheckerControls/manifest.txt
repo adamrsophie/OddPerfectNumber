@@ -43,6 +43,9 @@
 16 Boundary values: terminal primes, the cut at 29, mixed indices, the index core
 16 Boundary values: relay primes, the core above q (q + 1), even orders, short rows
 30 Boundary values: level primes, the core at 5, search without a cutoff, height bounds
+16 Boundary values: the senders of the special prime 13
+6 Boundary values: the peel at several primes
+11 Boundary values: the possible exponents of a prime
 27 Paired with engine.py: Trial division (`TwoExcEngine.findDiv`, `smallPrime`)
 13 Paired with engine.py: The prime table (`TwoExcEngine.primeB`, `PMASK`)
 31 Paired with engine.py: Orders (`TwoExcEngine.powModE`, `pfacs`, `ordOK`)
