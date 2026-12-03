@@ -29,6 +29,7 @@ import OddPerfect.CommonIndexForcedHigh
 import OddPerfect.CommonIndexCountSteps
 import OddPerfect.CommonIndexSixTables
 import OddPerfect.CommonIndexSevenGapData
+import OddPerfect.IntervalSearchAll
 
 /-!
 # Checker controls
@@ -1880,3 +1881,66 @@ example : 13 ^ 2 < 3 ^ 8 := by decide +kernel
 example : ¬ 4 * 3 ∣ 31 - 1 := by decide +kernel
 
 end CheckerControls.IndexCoreRelayControls
+
+namespace CheckerControls.IndexCoreLevelsControls
+
+/-! ## Boundary values: level primes, the core at 5, search without a cutoff, height bounds -/
+
+open OddPerfect.IntervalSearch
+
+-- Special prime 13, L = 3, r = 3 (3 divides 13 ^ 6 − 1, level 1): the row
+-- (13 ^ 6 − 1) / (13 ^ 2 − 1).
+example : (13 ^ 6 - 1) / (13 ^ 2 - 1) = 3 * 61 * 157 := by decide +kernel
+-- 157 is 1 modulo 13, so it is not a level prime of the statement; 61 is: the order of 13
+-- modulo 61 is 3, and 2 * 3 + 1 ≤ 61.
+example : 157 % 13 = 1 := by decide +kernel
+example : 61 % 13 = 9 := by decide +kernel
+example : 13 ^ 3 % 61 = 1 := by decide +kernel
+example : 13 % 61 ≠ 1 := by decide +kernel
+-- The hypothesis r % q ≠ 1 excludes for example r = 53 at q = 13.
+example : 53 % 13 = 1 := by decide +kernel
+-- Special prime 5: the rows used by the statements on the index core.
+example : (11 ^ 5 - 1) / 10 = 5 * 3221 := by decide +kernel
+example : 13 ^ 2 + 13 + 1 = 3 * 61 := by decide +kernel
+example : (61 ^ 5 - 1) / 60 = 5 * 131 * 21491 := by decide +kernel
+-- 5 ^ 5 * 3 ^ 4 * 11 ^ 2 is abundant (σ is 3906 * 121 * 133); with 5 ^ 1 it is not, so the
+-- step to the exponent 5 is needed.
+example : 2 * (5 ^ 5 * 3 ^ 4 * 11 ^ 2) < 3906 * 121 * 133 := by decide +kernel
+example : 6 * 121 * 133 < 2 * (5 * 3 ^ 4 * 11 ^ 2) := by decide +kernel
+-- 5 ^ 5 * 3 ^ 2 * 13 ^ 2 * 61 ^ 2 * 131 ^ 2 is abundant, with excess 869838204456.
+example : 3906 * 13 * 183 * 3783 * 17293 =
+    2 * (5 ^ 5 * 3 ^ 2 * 13 ^ 2 * 61 ^ 2 * 131 ^ 2) + 869838204456 := by decide +kernel
+-- Search without a cutoff: small accepted and rejected runs. With two slots nothing lies in
+-- (19/10, 2] or in (15/8, 2]; with three slots 3, 5, 17 has product 255/128 in (15/8, 2].
+example : searchAll 19 10 2 1 0 50 true 2 3 1 1 = true := by decide +kernel
+example : searchAll 15 8 2 1 0 200 true 2 3 1 1 = true := by decide +kernel
+example : searchAll 15 8 2 1 0 200 true 3 3 1 1 = false := by decide +kernel
+-- Out of fuel is a rejection.
+example : searchAll 15 8 2 1 0 3 true 2 3 1 1 = false := by decide +kernel
+-- The five slot run needs fuel 136.
+example : searchAll (2 ^ 32 - 1) (2 ^ 31) (2 * 2 ^ 540) ((2 ^ 90 - 1) ^ 6) 0 136 true 5 3 1 1 =
+    true := by decide +kernel
+example : searchAll (2 ^ 32 - 1) (2 ^ 31) (2 * 2 ^ 540) ((2 ^ 90 - 1) ^ 6) 0 135 true 5 3 1 1 =
+    false := by decide +kernel
+-- A lower end below 2 − 2 ^ (−31) is rejected: 3, 5, 17, 257, 65537 lies in the interval.
+example : searchAll (2 ^ 41 - 2 ^ 9 - 1) (2 ^ 40) (2 * 2 ^ 540) ((2 ^ 90 - 1) ^ 6) 0 300 true 5 3
+    1 1 = false := by decide +kernel
+-- The height bound: for k = 1 the least height is 26 and the bound 4 * 26 + 2 = 106 is below
+-- the bound 1024 of the receiver squeeze. For k ≤ 6 the landed bound seven from l = 8000 is
+-- stronger. For k = 7 the least height is 2183 and the bound 427870 is below 67108864.
+example : 16 * 1 * (12 * (1 + 2)) ^ (2 ^ (1 + 2) - 1) < 3 ^ 26 - 1 := by decide +kernel
+example : ¬ 16 * 1 * (12 * (1 + 2)) ^ (2 ^ (1 + 2) - 1) < 3 ^ 25 - 1 := by decide +kernel
+example : 4 * 1 ^ 2 * 26 + 2 < 16 * (1 + 1) ^ 2 * 4 ^ (1 + 1) := by decide +kernel
+example : 16 * 7 * (12 * (7 + 2)) ^ (2 ^ (7 + 2) - 1) < 3 ^ 2183 - 1 := by decide +kernel
+example : ¬ 16 * 7 * (12 * (7 + 2)) ^ (2 ^ (7 + 2) - 1) < 3 ^ 2182 - 1 := by decide +kernel
+example : 4 * 7 ^ 2 * 2183 + 2 = 427870 := by decide +kernel
+example : 427870 < 16 * (7 + 1) ^ 2 * 4 ^ (7 + 1) := by decide +kernel
+example : 16 * (7 + 1) ^ 2 * 4 ^ (7 + 1) = 67108864 := by decide +kernel
+-- Mixed indices with two indices and b = 2 (so W = 4): the least height is 250 and the
+-- bound 4 * 2 ^ 2 * 250 + 2 = 4002 is below the bound 16 * 2 ^ 2 * 4 ^ 4 = 16384 of the
+-- mixed receiver squeeze.
+example : 16 * 4 * (12 * (4 + 2)) ^ (2 ^ (4 + 2) - 1) < 3 ^ 250 - 1 := by decide +kernel
+example : ¬ 16 * 4 * (12 * (4 + 2)) ^ (2 ^ (4 + 2) - 1) < 3 ^ 249 - 1 := by decide +kernel
+example : 4 * 2 ^ 2 * 250 + 2 < 16 * 2 ^ 2 * 4 ^ (2 * 2) := by decide +kernel
+
+end CheckerControls.IndexCoreLevelsControls
