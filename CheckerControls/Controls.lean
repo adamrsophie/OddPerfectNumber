@@ -30,6 +30,7 @@ import OddPerfect.CommonIndexCountSteps
 import OddPerfect.CommonIndexSixTables
 import OddPerfect.CommonIndexSevenGapData
 import OddPerfect.IntervalSearchAll
+import OddPerfect.IndexCoreScan
 
 /-!
 # Checker controls
@@ -2021,3 +2022,74 @@ example : (3 - 1) % 13 ≠ 0 ∧ (13 - 1) % 13 ≠ 0 := by decide +kernel
 example : ∀ j < 4, 2 + 1 ≠ 1 * 5 ^ j := by decide +kernel
 
 end CheckerControls.IndexCoreMenuControls
+
+namespace CheckerControls.IndexCoreScanControls
+
+/-! ## Boundary values: the checker for index cores -/
+
+open OddPerfect.CoreScan
+
+-- x = 1: C = 1 and 2D − C = 1 have no prime factor, so no special prime is possible.
+-- x = 3: C = 13, 2D − C = 5, the candidate q = 5 is refuted at p = 13 (f = 1, W = 0).
+example : rowOK 1
+    ([], [], [], [], []) = true := by
+  decide +kernel
+example : rowOK 3
+    ([(3, 1)], [(13, 1)], [(5, 1)], [], [(5, 13, 1, 0)]) = true := by
+  decide +kernel
+-- A missing entry for the candidate 5, a rejection prime that does not reject (p = 3), a
+-- wrong valuation f, and an incomplete factorization of 2D − C are refused.
+example : rowOK 3
+    ([(3, 1)], [(13, 1)], [(5, 1)], [], []) = false := by
+  decide +kernel
+example : rowOK 3
+    ([(3, 1)], [(13, 1)], [(5, 1)], [], [(5, 3, 1, 1)]) = false := by
+  decide +kernel
+example : rowOK 3
+    ([(3, 1)], [(13, 1)], [(5, 1)], [], [(5, 13, 2, 0)]) = false := by
+  decide +kernel
+example : rowOK 3
+    ([(3, 1)], [(13, 1)], [], [], [(5, 13, 1, 0)]) = false := by
+  decide +kernel
+-- A row is tied to its x: the row of 3 is refused at x = 5.
+example : rowOK 5
+    ([(3, 1)], [(13, 1)], [(5, 1)], [], [(5, 13, 1, 0)]) = false := by
+  decide +kernel
+-- x = 945: σ(x ^ 2) exceeds 2 x ^ 2, so the factorization of x alone is accepted.
+example : rowOK 945
+    ([(3, 3), (5, 1), (7, 1)], [], [], [], []) = true := by
+  decide +kernel
+-- A composite entry in a factorization is refused: 105 = 3 * 35.
+example : rowOK 105
+    ([(3, 1), (35, 1)], [], [], [], []) = false := by
+  decide +kernel
+-- x = 1747 has one candidate, 3050261. The full row is accepted; without its rejection
+-- entry, without the factor of 2D − C, or without the last Pratt entry it is refused.
+example : rowOK 1747
+    ([(1747, 1)], [(3, 1), (7, 1), (145417, 1)], [(3050261, 1)], [(1747, 2, [2, 3, 3, 97]),
+      (145417, 5, [2, 2, 2, 3, 73, 83]), (349, 2, [2, 2, 3, 29]), (3050261, 2, [2, 2, 5, 19, 23,
+      349])], [(3050261, 3, 2, 2)]) = true := by
+  decide +kernel
+example : rowOK 1747
+    ([(1747, 1)], [(3, 1), (7, 1), (145417, 1)], [(3050261, 1)], [(1747, 2, [2, 3, 3, 97]),
+      (145417, 5, [2, 2, 2, 3, 73, 83]), (349, 2, [2, 2, 3, 29]), (3050261, 2, [2, 2, 5, 19, 23,
+      349])], []) = false := by
+  decide +kernel
+example : rowOK 1747
+    ([(1747, 1)], [(3, 1), (7, 1), (145417, 1)], [], [(1747, 2, [2, 3, 3, 97]), (145417, 5, [2, 2,
+      2, 3, 73, 83]), (349, 2, [2, 2, 3, 29]), (3050261, 2, [2, 2, 5, 19, 23, 349])], [(3050261, 3,
+      2, 2)]) = false := by
+  decide +kernel
+example : rowOK 1747
+    ([(1747, 1)], [(3, 1), (7, 1), (145417, 1)], [(3050261, 1)], [(1747, 2, [2, 3, 3, 97]),
+      (145417, 5, [2, 2, 2, 3, 73, 83]), (349, 2, [2, 2, 3, 29])], [(3050261, 3, 2, 2)])
+      = false := by
+  decide +kernel
+-- A block is read from its first x in steps of 2: the rows of 1 and 3 pass from 1 and
+-- fail from 3.
+example : blockOK 1 [([], [], [], [], []),
+    ([(3, 1)], [(13, 1)], [(5, 1)], [], [(5, 13, 1, 0)])] = true := by decide +kernel
+example : blockOK 3 [([], [], [], [], []),
+    ([(3, 1)], [(13, 1)], [(5, 1)], [], [(5, 13, 1, 0)])] = false := by decide +kernel
+
+end CheckerControls.IndexCoreScanControls

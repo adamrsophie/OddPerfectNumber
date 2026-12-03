@@ -46,6 +46,7 @@
 16 Boundary values: the senders of the special prime 13
 6 Boundary values: the peel at several primes
 11 Boundary values: the possible exponents of a prime
+15 Boundary values: the checker for index cores
 27 Paired with engine.py: Trial division (`TwoExcEngine.findDiv`, `smallPrime`)
 13 Paired with engine.py: The prime table (`TwoExcEngine.primeB`, `PMASK`)
 31 Paired with engine.py: Orders (`TwoExcEngine.powModE`, `pfacs`, `ordOK`)
