@@ -861,3 +861,4 @@ import OddPerfect.IndexCoreEvenOrder
 import OddPerfect.SpecialShortRow
 import OddPerfect.IndexCoreLevels
 import OddPerfect.IndexCoreFive
+import OddPerfect.IntervalSearchAll
