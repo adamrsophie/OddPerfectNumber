@@ -5731,6 +5731,223 @@ theorem StatementGate.seven_le_card_primeFactors_eulerIndex_of_common_index_of_g
     7 ≤ ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)).primeFactors.card :=
   @OddPerfect.seven_le_card_primeFactors_eulerIndex_of_common_index_of_ge_8000
 
+/-! ## Index core, terminal primes, the cut at 29, mixed indices -/
+
+theorem StatementGate.special_lt_indexCore :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    q < ∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1) :=
+  @OddPerfect.special_lt_indexCore
+
+theorem StatementGate.ordCompl_sigma_indexCore_modEq :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    ArithmeticFunction.sigma 1 (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1)) /
+      q ^ (ArithmeticFunction.sigma 1 (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1))
+      ).factorization q ≡
+    2 * ∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1) [MOD q] :=
+  @OddPerfect.ordCompl_sigma_indexCore_modEq
+
+theorem StatementGate.factorization_eulerIndex_eq_sigma_indexCore :
+    ∀ {N q a m r : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    _root_.Nat.Prime r → r ≠ q → r % q ≠ 1 →
+    (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a).factorization r =
+    (ArithmeticFunction.sigma 1 (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1))
+      ).factorization r :=
+  @OddPerfect.factorization_eulerIndex_eq_sigma_indexCore
+
+theorem StatementGate.special_exponent_eq_add_sum :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    a = (ArithmeticFunction.sigma 1 (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1))
+      ).factorization q +
+    ∑ p ∈ (N.primeFactors.erase q).filter (fun p =>
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q) % q = 1),
+      (N.factorization p + 1).factorization q :=
+  @OddPerfect.special_exponent_eq_add_sum
+
+theorem StatementGate.indexCore_mul_pow_le_sq :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1)) *
+    (2 * q + 1) ^ ((q - 1) * (a - (ArithmeticFunction.sigma 1 (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1))
+      ).factorization q)) ≤ m ^ 2 :=
+  @OddPerfect.indexCore_mul_pow_le_sq
+
+theorem StatementGate.special_pow_lt_of_not_dvd_sigma_indexCore :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    ¬q ∣ ArithmeticFunction.sigma 1 (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1)) →
+    q ^ a < m :=
+  @OddPerfect.special_pow_lt_of_not_dvd_sigma_indexCore
+
+theorem StatementGate.special_exponent_le_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    m ≤ q ^ a →
+    (q - 3) * a ≤ (q - 2) * (ArithmeticFunction.sigma 1 (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1))
+      ).factorization q :=
+  @OddPerfect.special_exponent_le_of_le_special_pow
+
+theorem StatementGate.exists_odd_valuation_half_sigma_ge_of_prime_pow_dvd :
+    ∀ {q L s j : ℕ}, _root_.Nat.Prime q → q % 4 = 1 → Odd L → _root_.Nat.Prime s → 1 ≤ j →
+    s ^ j ∣ L →
+    ∃ r, _root_.Nat.Prime r ∧
+      Odd (padicValNat r (ArithmeticFunction.sigma 1 (q ^ (2 * L - 1)) / 2)) ∧
+      2 * s ^ j + 1 ≤ r :=
+  @OddPerfect.exists_odd_valuation_half_sigma_ge_of_prime_pow_dvd
+
+theorem StatementGate.exists_odd_valuation_eulerIndex_ge_of_prime_pow_dvd :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    ∀ {s j : ℕ}, _root_.Nat.Prime s → 1 ≤ j → s ^ j ∣ (a + 1) / 2 →
+    ∃ r, _root_.Nat.Prime r ∧
+      Odd ((ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a).factorization r) ∧ 2 * s ^ j + 1 ≤ r :=
+  @OddPerfect.exists_odd_valuation_eulerIndex_ge_of_prime_pow_dvd
+
+theorem StatementGate.two_mul_prime_pow_add_one_le_of_forall_le_eulerIndex :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    ∀ {s j P : ℕ}, _root_.Nat.Prime s → 1 ≤ j → s ^ j ∣ (a + 1) / 2 →
+    (∀ r ∈ (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a).primeFactors, r ≤ P) →
+    2 * s ^ j + 1 ≤ P :=
+  @OddPerfect.two_mul_prime_pow_add_one_le_of_forall_le_eulerIndex
+
+theorem StatementGate.not_coprime_sigma_of_special_twenty_nine_one :
+    ∀ {N m U V : ℕ}, _root_.OddPerfect N → N = 29 ^ 1 * m ^ 2 → ¬29 ∣ m → m ^ 2 = U * V →
+    Nat.Coprime U V → 1 < U → 1 < V → ¬Nat.Coprime U ((ArithmeticFunction.sigma 1) V) :=
+  @OddPerfect.not_coprime_sigma_of_special_twenty_nine_one
+
+theorem StatementGate.not_dvd_sigma_indexCore_of_pred_two_pow :
+    ∀ {N q a m k : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 →
+    ¬q ∣ m → q - 1 = 2 ^ k →
+    ¬q ∣ ArithmeticFunction.sigma 1 (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1)) :=
+  @OddPerfect.not_dvd_sigma_indexCore_of_pred_two_pow
+
+theorem StatementGate.special_pow_lt_of_pred_two_pow :
+    ∀ {N q a m k : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 →
+    ¬q ∣ m → q - 1 = 2 ^ k → q ^ a < m :=
+  @OddPerfect.special_pow_lt_of_pred_two_pow
+
+theorem StatementGate.five_pow_lt_of_special_five :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 5 ^ a * m ^ 2 → ¬5 ∣ m → 5 ^ a < m :=
+  @OddPerfect.five_pow_lt_of_special_five
+
+theorem StatementGate.thirteen_le_special_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    m ≤ q ^ a → 13 ≤ q :=
+  @OddPerfect.thirteen_le_special_of_le_special_pow
+
+theorem StatementGate.pred_pred_mul_sub_lt_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    m ≤ q ^ a →
+    (q - 2) * (a - (ArithmeticFunction.sigma 1 (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1))
+      ).factorization q) < a :=
+  @OddPerfect.pred_pred_mul_sub_lt_of_le_special_pow
+
+theorem StatementGate.thirteen_mul_lt_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    m ≤ q ^ a →
+    13 * a < 14 * (ArithmeticFunction.sigma 1 (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1))
+      ).factorization q :=
+  @OddPerfect.thirteen_mul_lt_of_le_special_pow
+
+theorem StatementGate.pow_thirteen_lt_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    m ≤ q ^ a →
+    N ^ 13 < (2 * (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1))) ^ 42 :=
+  @OddPerfect.pow_thirteen_lt_of_le_special_pow
+
+theorem StatementGate.special_pow_dvd_sigma_indexCore_of_le :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    m ≤ q ^ a → a ≤ q - 2 →
+    q ^ a ∣ ArithmeticFunction.sigma 1 (∏ p ∈ N.primeFactors.erase q,
+      p ^ ((N.factorization p + 1) / q ^ (N.factorization p + 1).factorization q - 1)) :=
+  @OddPerfect.special_pow_dvd_sigma_indexCore_of_le
+
+theorem StatementGate.mul_card_add_lt_card_primeFactors_of_common_receiver :
+    ∀ {N l b t c d : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime l → 1 ≤ b →
+      4 ^ c ≤ 16 * b ^ 2 → 16 * b ^ 2 * 4 ^ t < l →
+      ∀ C : Finset ℕ, C ⊆ Nat.primeFactors N → C.Nonempty →
+        (∀ p ∈ C, l ∣ (Nat.factorization N) p + 1) →
+        (∀ p ∈ C, p ^ ((l - 1) / (2 * b)) <
+          d ^ (Nat.factorization (∑ i ∈ Finset.range l, p ^ i)) d) →
+        t * Finset.card C + c < Finset.card (Nat.primeFactors N) :=
+  @OddPerfect.mul_card_add_lt_card_primeFactors_of_common_receiver
+
+theorem StatementGate.card_le_sum_receivers_mul_of_selected_indices :
+    ∀ {N b : ℕ}, _root_.OddPerfect N → 1 ≤ b →
+      ∀ (X T : Finset ℕ) (sel t : ℕ → ℕ), Finset.card X ≤ b → T ⊆ Nat.primeFactors N →
+        (∀ p ∈ T, _root_.Nat.Prime (sel p) ∧ sel p ∣ (Nat.factorization N) p + 1) →
+        (∀ p ∈ T, ∀ r, _root_.Nat.Prime r → r ∣ ∑ i ∈ Finset.range (sel p), p ^ i →
+          r = sel p ∨ r ∈ X) →
+        (∀ l ∈ Finset.image sel T, 1 ≤ t l ∧ 16 * b ^ 2 * 4 ^ t l < l) →
+        Finset.card T ≤ ∑ l ∈ Finset.image sel T,
+          Finset.card (Finset.filter (fun r => r % l = 1) X) *
+            ((Finset.card (Nat.primeFactors N) - 3) / t l) :=
+  @OddPerfect.card_le_sum_receivers_mul_of_selected_indices
+
+theorem StatementGate.exists_selected_index_le_of_card_image_le :
+    ∀ {N b s : ℕ}, _root_.OddPerfect N → 1 ≤ b → 1 ≤ s →
+      ∀ (X T : Finset ℕ) (sel : ℕ → ℕ), Finset.card X ≤ b → T ⊆ Nat.primeFactors N →
+        T.Nonempty → Finset.card (Nat.primeFactors N \ T) ≤ 2 →
+        (∀ p ∈ T, _root_.Nat.Prime (sel p) ∧ sel p ∣ (Nat.factorization N) p + 1) →
+        (∀ p ∈ T, ∀ r, _root_.Nat.Prime r → r ∣ ∑ i ∈ Finset.range (sel p), p ^ i →
+          r = sel p ∨ r ∈ X) →
+        Finset.card (Finset.image sel T) ≤ s →
+        ∃ p ∈ T, sel p ≤ 16 * b ^ 2 * 4 ^ (s * b) :=
+  @OddPerfect.exists_selected_index_le_of_card_image_le
+
+theorem StatementGate.exists_selected_index_le_of_eulerIndex :
+    ∀ {N q a m s : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 →
+      ¬q ∣ m → 1 ≤ s → ∀ sel : ℕ → ℕ,
+      (∀ p ∈ Nat.primeFactors N, p ≠ q →
+        _root_.Nat.Prime (sel p) ∧ sel p ∣ (Nat.factorization N) p + 1) →
+      Finset.card (Finset.image sel ((Nat.primeFactors N).erase q)) ≤ s →
+      ∃ p ∈ Nat.primeFactors N, p ≠ q ∧
+        sel p ≤ 16 *
+            (Finset.card (Nat.primeFactors (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)) + 1) ^ 2 *
+          4 ^ (s *
+            (Finset.card (Nat.primeFactors (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)) + 1)) :=
+  @OddPerfect.exists_selected_index_le_of_eulerIndex
+
+theorem StatementGate.exists_injOn_odd_valuation_half_sigma_of_prime_pow_dvd :
+    ∀ {q L s t : ℕ}, _root_.Nat.Prime q → q % 4 = 1 → Odd L → _root_.Nat.Prime s → s ^ t ∣ L →
+    ∃ f : ℕ → ℕ, Set.InjOn f ↑(Finset.Icc 1 t) ∧ ∀ j ∈ Finset.Icc 1 t,
+      _root_.Nat.Prime (f j) ∧
+      Odd (padicValNat (f j) (ArithmeticFunction.sigma 1 (q ^ (2 * L - 1)) / 2)) ∧
+      2 * s ^ j + 1 ≤ f j :=
+  @OddPerfect.exists_injOn_odd_valuation_half_sigma_of_prime_pow_dvd
+
+theorem StatementGate.prod_two_mul_prime_pow_add_one_le_prod_odd_valuation_half_sigma :
+    ∀ {q L s t : ℕ}, _root_.Nat.Prime q → q % 4 = 1 → Odd L → _root_.Nat.Prime s → s ^ t ∣ L →
+    ∏ j ∈ Finset.Icc 1 t, (2 * s ^ j + 1) ≤
+      ∏ r ∈ Finset.filter
+          (fun r => Odd (padicValNat r (ArithmeticFunction.sigma 1 (q ^ (2 * L - 1)) / 2)))
+        (Nat.primeFactors (ArithmeticFunction.sigma 1 (q ^ (2 * L - 1)) / 2)), r :=
+  @OddPerfect.prod_two_mul_prime_pow_add_one_le_prod_odd_valuation_half_sigma
+
+theorem StatementGate.prod_two_mul_prime_pow_add_one_le_prod_odd_valuation_eulerIndex :
+    ∀ {N q a m s t : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 →
+    ¬q ∣ m → _root_.Nat.Prime s → s ^ t ∣ (a + 1) / 2 →
+    ∏ j ∈ Finset.Icc 1 t, (2 * s ^ j + 1) ≤
+      ∏ r ∈ Finset.filter
+          (fun r => Odd ((Nat.factorization (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)) r))
+        (Nat.primeFactors (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a)), r :=
+  @OddPerfect.prod_two_mul_prime_pow_add_one_le_prod_odd_valuation_eulerIndex
+
+theorem StatementGate.prod_two_mul_prime_pow_add_one_le_eulerIndex :
+    ∀ {N q a m s t : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 →
+    ¬q ∣ m → _root_.Nat.Prime s → s ^ t ∣ (a + 1) / 2 →
+    ∏ j ∈ Finset.Icc 1 t, (2 * s ^ j + 1) ≤ ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a :=
+  @OddPerfect.prod_two_mul_prime_pow_add_one_le_eulerIndex
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -7315,6 +7532,54 @@ def expected : List (Name × Name) :=
       ``OddPerfect.dvd_eulerIndex_of_common_index_of_le_1100),
     (`StatementGate.seven_le_card_primeFactors_eulerIndex_of_common_index_of_ge_8000,
       ``OddPerfect.seven_le_card_primeFactors_eulerIndex_of_common_index_of_ge_8000),
+    (`StatementGate.special_lt_indexCore, ``OddPerfect.special_lt_indexCore),
+    (`StatementGate.ordCompl_sigma_indexCore_modEq, ``OddPerfect.ordCompl_sigma_indexCore_modEq),
+    (`StatementGate.factorization_eulerIndex_eq_sigma_indexCore,
+      ``OddPerfect.factorization_eulerIndex_eq_sigma_indexCore),
+    (`StatementGate.special_exponent_eq_add_sum, ``OddPerfect.special_exponent_eq_add_sum),
+    (`StatementGate.indexCore_mul_pow_le_sq, ``OddPerfect.indexCore_mul_pow_le_sq),
+    (`StatementGate.special_pow_lt_of_not_dvd_sigma_indexCore,
+      ``OddPerfect.special_pow_lt_of_not_dvd_sigma_indexCore),
+    (`StatementGate.special_exponent_le_of_le_special_pow,
+      ``OddPerfect.special_exponent_le_of_le_special_pow),
+    (`StatementGate.exists_odd_valuation_half_sigma_ge_of_prime_pow_dvd,
+      ``OddPerfect.exists_odd_valuation_half_sigma_ge_of_prime_pow_dvd),
+    (`StatementGate.exists_odd_valuation_eulerIndex_ge_of_prime_pow_dvd,
+      ``OddPerfect.exists_odd_valuation_eulerIndex_ge_of_prime_pow_dvd),
+    (`StatementGate.two_mul_prime_pow_add_one_le_of_forall_le_eulerIndex,
+      ``OddPerfect.two_mul_prime_pow_add_one_le_of_forall_le_eulerIndex),
+    (`StatementGate.not_coprime_sigma_of_special_twenty_nine_one,
+      ``OddPerfect.not_coprime_sigma_of_special_twenty_nine_one),
+    (`StatementGate.not_dvd_sigma_indexCore_of_pred_two_pow,
+      ``OddPerfect.not_dvd_sigma_indexCore_of_pred_two_pow),
+    (`StatementGate.special_pow_lt_of_pred_two_pow, ``OddPerfect.special_pow_lt_of_pred_two_pow),
+    (`StatementGate.five_pow_lt_of_special_five, ``OddPerfect.five_pow_lt_of_special_five),
+    (`StatementGate.thirteen_le_special_of_le_special_pow,
+      ``OddPerfect.thirteen_le_special_of_le_special_pow),
+    (`StatementGate.pred_pred_mul_sub_lt_of_le_special_pow,
+      ``OddPerfect.pred_pred_mul_sub_lt_of_le_special_pow),
+    (`StatementGate.thirteen_mul_lt_of_le_special_pow,
+      ``OddPerfect.thirteen_mul_lt_of_le_special_pow),
+    (`StatementGate.pow_thirteen_lt_of_le_special_pow,
+      ``OddPerfect.pow_thirteen_lt_of_le_special_pow),
+    (`StatementGate.special_pow_dvd_sigma_indexCore_of_le,
+      ``OddPerfect.special_pow_dvd_sigma_indexCore_of_le),
+    (`StatementGate.mul_card_add_lt_card_primeFactors_of_common_receiver,
+      ``OddPerfect.mul_card_add_lt_card_primeFactors_of_common_receiver),
+    (`StatementGate.card_le_sum_receivers_mul_of_selected_indices,
+      ``OddPerfect.card_le_sum_receivers_mul_of_selected_indices),
+    (`StatementGate.exists_selected_index_le_of_card_image_le,
+      ``OddPerfect.exists_selected_index_le_of_card_image_le),
+    (`StatementGate.exists_selected_index_le_of_eulerIndex,
+      ``OddPerfect.exists_selected_index_le_of_eulerIndex),
+    (`StatementGate.exists_injOn_odd_valuation_half_sigma_of_prime_pow_dvd,
+      ``OddPerfect.exists_injOn_odd_valuation_half_sigma_of_prime_pow_dvd),
+    (`StatementGate.prod_two_mul_prime_pow_add_one_le_prod_odd_valuation_half_sigma,
+      ``OddPerfect.prod_two_mul_prime_pow_add_one_le_prod_odd_valuation_half_sigma),
+    (`StatementGate.prod_two_mul_prime_pow_add_one_le_prod_odd_valuation_eulerIndex,
+      ``OddPerfect.prod_two_mul_prime_pow_add_one_le_prod_odd_valuation_eulerIndex),
+    (`StatementGate.prod_two_mul_prime_pow_add_one_le_eulerIndex,
+      ``OddPerfect.prod_two_mul_prime_pow_add_one_le_eulerIndex),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
