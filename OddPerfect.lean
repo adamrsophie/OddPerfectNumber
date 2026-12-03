@@ -856,3 +856,4 @@ import OddPerfect.EulerIndexTerminalPrime
 import OddPerfect.EulerIndexTerminalProduct
 import OddPerfect.OrdinaryCutTwentyNine
 import OddPerfect.MixedIndexSqueeze
+import OddPerfect.IndexCoreRelay
