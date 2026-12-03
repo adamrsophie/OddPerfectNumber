@@ -1809,3 +1809,38 @@ example : mixedOK (2 * (3 ^ 14 - 4)) (3 ^ 14 - 1) (3 ^ 14) 4 5 = false := by dec
 example : adm 5 5 = false := by decide
 
 end CheckerControls.SevenGapControls
+
+namespace CheckerControls.IndexCoreControls
+
+/-! ## Boundary values: terminal primes, the cut at 29, mixed indices, the index core -/
+
+-- Special prime 13 and L = 471 = 3 * 157. The row of level 3 is the prime 157.
+example : (13 ^ 3 + 1) / (13 + 1) = 157 := by decide +kernel
+-- Its valuation in H = (13 ^ 942 - 1) / 24 is 2: the first prime of the chain is not terminal.
+example : (13 ^ 942 - 1) / 24 % 157 ^ 2 = 0 := by decide +kernel
+example : (13 ^ 942 - 1) / 24 % 157 ^ 3 ≠ 0 := by decide +kernel
+-- The next prime of the chain is 1571: order 2 * 157 and valuation 1 in H.
+example : 13 ^ 157 % 1571 = 1570 := by decide +kernel
+example : (13 ^ 942 - 1) / 24 % 1571 = 0 := by decide +kernel
+example : (13 ^ 942 - 1) / 24 % 1571 ^ 2 ≠ 0 := by decide +kernel
+-- Special prime 5, level 3: the row is 21 = 3 * 7. The level prime 3 divides its own row,
+-- so the prime of a level has to be taken different from the level prime.
+example : (5 ^ 3 + 1) / (5 + 1) = 3 * 7 := by decide +kernel
+-- Cut at 29: the abundancy comparisons 23/15 < 403/225, 29/21 < 13/9 and 29/25 < 31/25.
+example : 23 * 225 < 15 * 403 := by decide +kernel
+example : 29 * 9 < 21 * 13 := by decide +kernel
+example : 29 * 25 < 25 * 31 := by decide +kernel
+-- At the special component 17 the residual t = 13 is met by U = 9 (9 σ(9) = 13 * 9): the
+-- cut statement fails there, so a proof that works for every special component is unsound.
+example : 9 * (1 + 3 + 9) = 13 * 9 := by decide +kernel
+-- Two rows of different index can share a prime: 31 is the row of 5 at index 3 and divides
+-- the row of 47 at index 5. The classes are formed by the pair of index and receiver.
+example : (5 ^ 3 - 1) / (5 - 1) = 31 := by decide +kernel
+example : (47 ^ 5 - 1) / (47 - 1) % 31 = 0 := by decide +kernel
+-- The bound on one used index for two indices and six receivers.
+example : 16 * 6 ^ 2 * 4 ^ (2 * 6) = 9663676416 := by decide +kernel
+-- The comparison (2q + 1) ^ (q - 1) > 2 q ^ 15 holds at 13 and fails at 5.
+example : 2 * 13 ^ 15 < 27 ^ 12 := by decide +kernel
+example : 11 ^ 4 < 2 * 5 ^ 15 := by decide +kernel
+
+end CheckerControls.IndexCoreControls

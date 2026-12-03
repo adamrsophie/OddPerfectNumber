@@ -40,6 +40,7 @@
 13 Steps of a counting certificate (`OddPerfect.EqCount.steps`) and the root constant
 46 Interval search, head test, row test and cover test of the bound six
 13 Range scan, last slot and mixed gaps of the bound seven
+16 Boundary values: terminal primes, the cut at 29, mixed indices, the index core
 27 Paired with engine.py: Trial division (`TwoExcEngine.findDiv`, `smallPrime`)
 13 Paired with engine.py: The prime table (`TwoExcEngine.primeB`, `PMASK`)
 31 Paired with engine.py: Orders (`TwoExcEngine.powModE`, `pfacs`, `ordOK`)
