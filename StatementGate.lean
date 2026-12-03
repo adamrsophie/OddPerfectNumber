@@ -6435,6 +6435,22 @@ theorem StatementGate.factorization_menu_of_cap :
           1))).factorization p + f + w) :=
   @OddPerfect.factorization_menu_of_cap
 
+/-! ## The index core exceeds 10^8 -/
+
+theorem StatementGate.indexCore_ne_sq_of_odd_of_le :
+    ∀ {N q a m x : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 →
+    ¬q ∣ m → Odd x → x ≤ 9999 →
+      (∏ r ∈ N.primeFactors.erase q,
+        r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q - 1)) ≠ x ^ 2 :=
+  @OddPerfect.indexCore_ne_sq_of_odd_of_le
+
+theorem StatementGate.ten_pow_eight_lt_indexCore :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬q ∣ m →
+    10 ^ 8 <
+      (∏ r ∈ N.primeFactors.erase q,
+        r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q - 1)) :=
+  @OddPerfect.ten_pow_eight_lt_indexCore
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -8140,6 +8156,8 @@ def expected : List (Name × Name) :=
       ``OddPerfect.special_dvd_sigma_indexCore_or_dvd_sub),
     (`StatementGate.factorization_menu, ``OddPerfect.factorization_menu),
     (`StatementGate.factorization_menu_of_cap, ``OddPerfect.factorization_menu_of_cap),
+    (`StatementGate.indexCore_ne_sq_of_odd_of_le, ``OddPerfect.indexCore_ne_sq_of_odd_of_le),
+    (`StatementGate.ten_pow_eight_lt_indexCore, ``OddPerfect.ten_pow_eight_lt_indexCore),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
