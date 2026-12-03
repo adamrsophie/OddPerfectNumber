@@ -1844,3 +1844,39 @@ example : 2 * 13 ^ 15 < 27 ^ 12 := by decide +kernel
 example : 11 ^ 4 < 2 * 5 ^ 15 := by decide +kernel
 
 end CheckerControls.IndexCoreControls
+
+namespace CheckerControls.IndexCoreRelayControls
+
+/-! ## Boundary values: relay primes, the core above q (q + 1), even orders, short rows -/
+
+-- Special prime 13, L = 7, level prime 7 (7 divides 13 + 1): the row (13 ^ 7 + 1) / 14.
+example : (13 ^ 7 + 1) / (13 + 1) = 7 * 29 * 22079 := by decide +kernel
+-- The row is 1 modulo 13 and 7 divides it once, so another prime has a residue different
+-- from 1 modulo 13: here 29.
+example : (13 ^ 7 + 1) / (13 + 1) % 13 = 1 := by decide +kernel
+example : 29 % 13 = 3 := by decide +kernel
+-- The relay prime 29: the order of 13 modulo 29 is 14 = 2 * 7.
+example : 13 ^ 7 % 29 = 28 := by decide +kernel
+example : 13 ^ 2 % 29 ≠ 1 := by decide +kernel
+-- The pair of core 9 and special prime 13: σ(9) = 13 and 9 is below 13 * 14, so 9 is not
+-- the index core of an odd perfect number with special prime 13.
+example : 1 + 3 + 9 = 13 := by decide +kernel
+example : 9 < 13 * 14 := by decide +kernel
+-- The same pair has no prime of even order: 13 has order 1 modulo 3.
+example : 13 % 3 = 1 := by decide +kernel
+-- Decimal exponent: 46 is the largest k with 42 k ≤ 13 * 150.
+example : 42 * 46 ≤ 13 * 150 := by decide +kernel
+example : ¬ 42 * 47 ≤ 13 * 150 := by decide +kernel
+-- Short row: σ(3 ^ 2) = 13, the index 3 is the order of 3 modulo 13 and 3 ^ 2 < 13 ^ 2.
+-- The hypothesis on the order cannot be dropped. Here 4 * 3 divides 13 minus 1.
+example : 3 ^ 3 % 13 = 1 := by decide +kernel
+example : 3 ^ 2 < 13 ^ 2 := by decide +kernel
+example : 4 * 3 ∣ 13 - 1 := by decide +kernel
+-- The row σ(3 ^ 8) = 13 * 757 has index 9, not the order 3, and 13 ^ 2 < 3 ^ 8.
+example : (3 ^ 9 - 1) / 2 = 13 * 757 := by decide +kernel
+example : 13 ^ 2 < 3 ^ 8 := by decide +kernel
+-- σ(5 ^ 2) = 31 and 31 is 3 modulo 4: 4 * 3 does not divide 30. The factor 4 comes from the
+-- special prime being 1 modulo 4.
+example : ¬ 4 * 3 ∣ 31 - 1 := by decide +kernel
+
+end CheckerControls.IndexCoreRelayControls
