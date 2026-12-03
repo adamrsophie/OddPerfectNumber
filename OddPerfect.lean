@@ -866,3 +866,4 @@ import OddPerfect.EulerProductGap
 import OddPerfect.CommonIndexHeight
 import OddPerfect.MixedIndexHeight
 import OddPerfect.IndexCoreSenders
+import OddPerfect.PeelBudget
