@@ -852,3 +852,5 @@ import OddPerfect.CommonIndexSeven
 import OddPerfect.IndexCore
 import OddPerfect.IndexCoreMass
 import OddPerfect.IndexCoreSharp
+import OddPerfect.EulerIndexTerminalPrime
+import OddPerfect.EulerIndexTerminalProduct
