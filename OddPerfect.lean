@@ -863,3 +863,4 @@ import OddPerfect.IndexCoreLevels
 import OddPerfect.IndexCoreFive
 import OddPerfect.IntervalSearchAll
 import OddPerfect.EulerProductGap
+import OddPerfect.CommonIndexHeight
