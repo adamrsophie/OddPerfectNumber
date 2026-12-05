@@ -20,6 +20,11 @@ general special prime (`prod_mul_special_pow_le_prod_mul_sq`).
 
 Statements about a hypothetical odd perfect number; the special prime 13 is not excluded and
 13^a < m is not proved for a ≥ 81. No published source was checked; novelty not verified.
+
+The row is the content. The bound on a alone is weak: in this branch N ≤ 13^(3a), so a size
+bound 10^268 ≤ N would give a ≥ 81 without a row argument (`LowerBoundTwo` has 10^150 < N,
+which gives a ≥ 45). The root lemma and the reduction to square rows hold for every special
+prime q with q minus 1 equal to three times a power of two (`SpecialSquareRow`).
 -/
 
 open ArithmeticFunction
