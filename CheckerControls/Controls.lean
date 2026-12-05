@@ -2288,3 +2288,24 @@ example : 13 ^ 2 ∣ 22 ^ 2 + 22 + 1 ∧ 13 ^ 2 ∣ 146 ^ 2 + 146 + 1 ∧ 22 + 1
   decide +kernel
 
 end CheckerControls.SpecialThirteenControls
+
+namespace CheckerControls.SpecialSquareControls
+
+/-! ## Boundary values: square rows when q minus 1 is three times a power of two -/
+
+-- Special primes of this shape: 13, 97, 193, 769. The prime 29 is not of this shape.
+example : 13 - 1 = 2 ^ 2 * 3 ∧ 97 - 1 = 2 ^ 5 * 3 ∧ 193 - 1 = 2 ^ 6 * 3 ∧
+    769 - 1 = 2 ^ 8 * 3 := by decide +kernel
+example : (29 - 1) % 3 ≠ 0 := by decide +kernel
+-- The two roots of x ^ 2 + x + 1 modulo 97 below 97 are 35 and 61, and 35 + 61 + 1 = 97.
+example : 97 ∣ 35 ^ 2 + 35 + 1 ∧ 97 ∣ 61 ^ 2 + 61 + 1 ∧ 35 + 61 + 1 = 97 := by decide +kernel
+example : ((List.range 97).filter (fun x => (x ^ 2 + x + 1) % 97 = 0)).length = 2 := by
+  decide +kernel
+-- A prime power modulus is needed: modulo 91 = 7 * 13 the roots 9 and 16 are different and
+-- 9 + 16 + 1 is not 91.
+example : 91 ∣ 9 ^ 2 + 9 + 1 ∧ 91 ∣ 16 ^ 2 + 16 + 1 ∧ 9 + 16 + 1 ≠ 91 := by decide +kernel
+-- The square row 3 at the special prime 13: 3 is below 13, the exact power of 13 in
+-- 3 ^ 2 + 3 + 1.
+example : 3 ^ 2 + 3 + 1 = 13 ∧ 3 < 13 := by decide +kernel
+
+end CheckerControls.SpecialSquareControls
