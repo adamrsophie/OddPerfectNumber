@@ -16,6 +16,8 @@ q < 4 w^2 (2d + w + 3) 2^(2d + w + 2) + 2 for d ≥ ω(D) and w ≥ ω(D) + a, D
 For q = 5: if 5 divides e_3 + 1 then 11^2 divides N and a = 1; if 5 also divides e_11 + 1
 then 3221 divides N and 5 does not divide e_3221 + 1; in both cases 11 or 3221 divides the
 index core. If 3 does not divide the index core, then 5 divides e_3 + 1.
+The value a = 1 also follows from `factorization_five_eq_one_of_eleven` in `RadicalBound`
+(3, 5 and 11 dividing N force the exponent of 5 to be 1); the proof here does not use it.
 
 Statements about a hypothetical odd perfect number; no special prime is excluded and
 neither ω(D) nor a is bounded. No published source was checked; novelty not verified.
@@ -174,6 +176,8 @@ private lemma fss_not_abundant {N d : ℕ} (h : OddPerfect N) (hd : d ∣ N)
 
 /-- With special prime five, if five divides the index at three, then the special exponent
 is one.
+The same value follows from `factorization_five_eq_one_of_eleven` (`RadicalBound`) once
+eleven divides N.
 No published source was checked; novelty not verified. -/
 theorem special_exponent_eq_one_of_five_dvd_three_index {N a m : ℕ} (h : OddPerfect N)
     (hN : N = 5 ^ a * m ^ 2) (hm : ¬ 5 ∣ m) (h3 : 5 ∣ N.factorization 3 + 1) : a = 1 := by

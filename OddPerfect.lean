@@ -906,3 +906,4 @@ import OddPerfect.ExceptionIndexHeight
 import OddPerfect.ExceptionIndexBound
 import OddPerfect.SpecialIndexBound
 import OddPerfect.FermatSpecialSender
+import OddPerfect.SpecialThirteenRow
