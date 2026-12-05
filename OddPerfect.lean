@@ -902,3 +902,5 @@ import OddPerfect.CoreRowBudget
 import OddPerfect.PrefixProductGap
 import OddPerfect.SignedProductGap
 import OddPerfect.ExactComponentGap
+import OddPerfect.ExceptionIndexHeight
+import OddPerfect.ExceptionIndexBound
