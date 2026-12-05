@@ -899,3 +899,5 @@ import OddPerfect.CoreSupportPenalty
 import OddPerfect.CoreExponentWindow
 import OddPerfect.CoreRootLevel
 import OddPerfect.CoreRowBudget
+import OddPerfect.PrefixProductGap
+import OddPerfect.SignedProductGap
