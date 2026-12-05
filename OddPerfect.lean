@@ -904,3 +904,4 @@ import OddPerfect.SignedProductGap
 import OddPerfect.ExactComponentGap
 import OddPerfect.ExceptionIndexHeight
 import OddPerfect.ExceptionIndexBound
+import OddPerfect.SpecialIndexBound
