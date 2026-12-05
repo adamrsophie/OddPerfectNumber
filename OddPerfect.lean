@@ -894,3 +894,8 @@ import OddPerfect.RowCostNine
 import OddPerfect.ShortRowTotient
 import OddPerfect.ShortRowPacking
 import OddPerfect.RowConcentration
+import OddPerfect.CoreValuation
+import OddPerfect.CoreSupportPenalty
+import OddPerfect.CoreExponentWindow
+import OddPerfect.CoreRootLevel
+import OddPerfect.CoreRowBudget
