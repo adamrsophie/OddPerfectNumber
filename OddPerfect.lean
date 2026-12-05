@@ -890,3 +890,7 @@ import OddPerfect.IndexCoreScanData17
 import OddPerfect.IndexCoreScanData18
 import OddPerfect.IndexCoreScanData19
 import OddPerfect.IndexCoreBound
+import OddPerfect.RowCostNine
+import OddPerfect.ShortRowTotient
+import OddPerfect.ShortRowPacking
+import OddPerfect.RowConcentration
