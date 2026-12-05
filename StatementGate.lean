@@ -6832,6 +6832,92 @@ theorem StatementGate.lt_card_primeFactors_eulerIndex_of_common_index :
       (m ^ 2) / q ^ a).primeFactors.card :=
   @OddPerfect.lt_card_primeFactors_eulerIndex_of_common_index
 
+/-! ## An index prime bounded by exceptions and receivers -/
+
+theorem StatementGate.inv_le_abs_two_sub_list_prod :
+    ∀ (n : ℕ), 1 ≤ n → ∀ (L : List (ℕ × ℕ)), (∀ x ∈ L, 2 ≤ x.1 ∧ (x.2 = x.1 + 1 ∨ x.2 + 1 =
+      x.1)) → L.length ≤ n → (∀ s : List (ℕ × ℕ), s.Subperm L → (∀ x ∈ L, ∀ y ∈ s, x.1 < y.1 → x
+      ∈ s) → (s.map fun x => (x.2 : ℚ) / x.1).prod ≠ 2) → 1 / (2 * (12 * (n : ℚ)) ^ (2 ^ n - 1))
+      ≤ |2 - (L.map fun x => (x.2 : ℚ) / x.1).prod| :=
+  @OddPerfect.inv_le_abs_two_sub_list_prod
+
+theorem StatementGate.inv_le_abs_two_sub_special_mul_exact_mul_prod :
+    ∀ {q a n : ℕ}, _root_.Nat.Prime q → q % 4 = 1 → a % 4 = 1 → ∀ (X T : Finset ℕ), ∀ (e : ℕ →
+      ℕ), (∀ p ∈ X, _root_.Nat.Prime p ∧ p ≠ 2 ∧ p ≠ q ∧ Even (e p)) → (∀ t ∈ T, 3 ≤ t ∧ Odd t ∧
+      t ≠ q ∧ t ∉ X) → (∀ S ⊆ X, ((ArithmeticFunction.sigma 1 (q ^ a) : ℕ) : ℚ) / ((q ^ a : ℕ) :
+      ℚ) * ∏ p ∈ S, (((ArithmeticFunction.sigma 1 (p ^ e p) : ℕ) : ℚ) / ((p ^ e p : ℕ) : ℚ)) ≠
+      2) → 2 * X.card + T.card + 2 ≤ n → 1 / (2 * (12 * (n : ℚ)) ^ (2 ^ n - 1)) ≤ |2 -
+      ((ArithmeticFunction.sigma 1 (q ^ a) : ℕ) : ℚ) / ((q ^ a : ℕ) : ℚ) * (∏ p ∈ X,
+      (((ArithmeticFunction.sigma 1 (p ^ e p) : ℕ) : ℚ) / ((p ^ e p : ℕ) : ℚ))) * ∏ t ∈ T, ((t :
+      ℚ) / ((t : ℚ) - 1))| :=
+  @OddPerfect.inv_le_abs_two_sub_special_mul_exact_mul_prod
+
+theorem StatementGate.index_lt_of_exceptions_of_gap :
+    ∀ {N q a m l w g : ℕ}, ∀ {δ : ℚ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a *
+      m ^ 2 → ¬ q ∣ m → _root_.Nat.Prime l → l ≠ 2 → ((N.primeFactors.filter (fun s => s % l =
+      1)).card ≤ w) → 1 ≤ w → 2 ≤ g → (∀ T : Finset ℕ, T ⊆ (N.primeFactors.erase q).filter (fun
+      p => l ∣ N.factorization p + 1) → T.card ≤ w → δ ≤ |2 - ((ArithmeticFunction.sigma 1
+      (q ^ a) : ℕ) : ℚ) / ((q ^ a : ℕ) : ℚ) * (∏ p ∈ (N.primeFactors.erase q).filter (fun p => ¬
+      l ∣ N.factorization p + 1), (((ArithmeticFunction.sigma 1 (p ^ N.factorization p) : ℕ) :
+      ℚ) / ((p ^ N.factorization p : ℕ) : ℚ))) * ∏ p ∈ T, ((p : ℚ) / ((p : ℚ) - 1))|) → 8 * (w :
+      ℚ) < δ * (3 ^ g - 1) → l < 4 * w ^ 2 * g + 2 :=
+  @OddPerfect.index_lt_of_exceptions_of_gap
+
+theorem StatementGate.index_lt_of_exceptions_of_receivers :
+    ∀ {N q a m l E w g : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q
+      ∣ m → _root_.Nat.Prime l → l ≠ 2 → (((N.primeFactors.erase q).filter (fun p => ¬ l ∣
+      N.factorization p + 1)).card ≤ E) → ((N.primeFactors.filter (fun s => s % l = 1)).card ≤
+      w) → 1 ≤ w → (∃ p ∈ N.primeFactors, p ≠ q ∧ l ∣ N.factorization p + 1) → 16 * w * (12 * (2
+      * E + w + 2)) ^ (2 ^ (2 * E + w + 2) - 1) < 3 ^ g - 1 → l < 4 * w ^ 2 * g + 2 :=
+  @OddPerfect.index_lt_of_exceptions_of_receivers
+
+theorem StatementGate.index_lt_of_exceptions_of_receivers_explicit :
+    ∀ {N q a m l E w : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣
+      m → _root_.Nat.Prime l → l ≠ 2 → (((N.primeFactors.erase q).filter (fun p => ¬ l ∣
+      N.factorization p + 1)).card ≤ E) → ((N.primeFactors.filter (fun s => s % l = 1)).card ≤
+      w) → 1 ≤ w → (∃ p ∈ N.primeFactors, p ≠ q ∧ l ∣ N.factorization p + 1) → l < 4 * w ^ 2 *
+      ((2 * E + w + 3) * 2 ^ (2 * E + w + 2)) + 2 :=
+  @OddPerfect.index_lt_of_exceptions_of_receivers_explicit
+
+theorem StatementGate.card_filter_not_special_dvd_le_card_primeFactors_indexCore :
+    ∀ {N q : ℕ}, _root_.Nat.Prime q → ((N.primeFactors.erase q).filter (fun p => ¬ q ∣
+      N.factorization p + 1)).card ≤ ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z +
+      1) / q ^ (N.factorization z + 1).factorization q - 1))).primeFactors.card :=
+  @OddPerfect.card_filter_not_special_dvd_le_card_primeFactors_indexCore
+
+theorem StatementGate.card_filter_mod_special_le_card_primeFactors_indexCore_add_sum :
+    ∀ {N q : ℕ}, _root_.Nat.Prime q → (N.primeFactors.filter (fun s => s % q = 1)).card ≤ ((∏ z
+      ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1))).primeFactors.card + ∑ p ∈ ((N.primeFactors.erase q).filter (fun
+      z => z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q) % q =
+      1)), (N.factorization p + 1).factorization q :=
+  @OddPerfect.card_filter_mod_special_le_card_primeFactors_indexCore_add_sum
+
+theorem StatementGate.special_lt_of_special_dvd_index :
+    ∀ {N q a m d w : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → (∃ p ∈ N.primeFactors, p ≠ q ∧ q ∣ N.factorization p + 1) → ((∏ z ∈ N.primeFactors.erase
+      q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1))).primeFactors.card ≤ d → ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1)
+      / q ^ (N.factorization z + 1).factorization q - 1))).primeFactors.card + (a -
+      (ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1)))).factorization q) ≤ w → 1 ≤ w → q < 4 *
+      w ^ 2 * ((2 * d + w + 3) * 2 ^ (2 * d + w + 2)) + 2 :=
+  @OddPerfect.special_lt_of_special_dvd_index
+
+theorem StatementGate.indexCore_eq_sq_of_le_special :
+    ∀ {N q a m d w : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1))).primeFactors.card ≤ d → ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1))).primeFactors.card + (a - (ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1)))).factorization q) ≤ w → 1 ≤ w → 4 * w ^ 2 * ((2 * d + w + 3) * 2 ^ (2 * d + w + 2)) +
+      2 ≤ q → (∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization
+      z + 1).factorization q - 1)) = m ^ 2 ∧ (ArithmeticFunction.sigma 1 ((∏ z ∈
+      N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1)))).factorization q = a :=
+  @OddPerfect.indexCore_eq_sq_of_le_special
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -8616,6 +8702,20 @@ def expected : List (Name × Name) :=
       ``OddPerfect.index_lt_of_common_index_eulerIndex_two_pow),
     (`StatementGate.lt_card_primeFactors_eulerIndex_of_common_index,
       ``OddPerfect.lt_card_primeFactors_eulerIndex_of_common_index),
+    (`StatementGate.inv_le_abs_two_sub_list_prod, ``OddPerfect.inv_le_abs_two_sub_list_prod),
+    (`StatementGate.inv_le_abs_two_sub_special_mul_exact_mul_prod,
+      ``OddPerfect.inv_le_abs_two_sub_special_mul_exact_mul_prod),
+    (`StatementGate.index_lt_of_exceptions_of_gap, ``OddPerfect.index_lt_of_exceptions_of_gap),
+    (`StatementGate.index_lt_of_exceptions_of_receivers,
+      ``OddPerfect.index_lt_of_exceptions_of_receivers),
+    (`StatementGate.index_lt_of_exceptions_of_receivers_explicit,
+      ``OddPerfect.index_lt_of_exceptions_of_receivers_explicit),
+    (`StatementGate.card_filter_not_special_dvd_le_card_primeFactors_indexCore,
+      ``OddPerfect.card_filter_not_special_dvd_le_card_primeFactors_indexCore),
+    (`StatementGate.card_filter_mod_special_le_card_primeFactors_indexCore_add_sum,
+      ``OddPerfect.card_filter_mod_special_le_card_primeFactors_indexCore_add_sum),
+    (`StatementGate.special_lt_of_special_dvd_index, ``OddPerfect.special_lt_of_special_dvd_index),
+    (`StatementGate.indexCore_eq_sq_of_le_special, ``OddPerfect.indexCore_eq_sq_of_le_special),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
