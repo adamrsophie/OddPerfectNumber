@@ -32,6 +32,12 @@ on the Turing machine pin `Halts`, the run function, the initial configuration, 
 function, the head move of each direction and all 48 cells of the transition table, so that
 a changed machine breaks this file.
 
+The restatements about the root exponent mention `OddPerfect.rootExponent` and
+`OddPerfect.rootModulus`: for a prime `r`, an exponent computed from `q` and a number `D` (in the
+theorems the index core), and the product of the powers of the odd primes `r` dividing `q + 1`
+with these exponents. Both are in `allowedDefinitions`, and two `example`s below pin their
+defining equations.
+
 The file opens no namespace and uses no notation of the library. Every name is written in
 full; `_root_` is put in front of `OddPerfect` and `Nat.Prime`, so that a declaration of the
 library in another namespace cannot take their place. The `example`s fix the meaning of the
@@ -114,6 +120,19 @@ example (N r i : ℕ) :
     OddPerfect.ball N r (i + 1) = OddPerfect.ball N r i ∪
       Finset.filter (fun t => ∃ p ∈ OddPerfect.ball N r i,
         t ∣ ArithmeticFunction.sigma 1 (p ^ Nat.factorization N p)) (Nat.primeFactors N) := rfl
+
+example (q D r : ℕ) :
+    OddPerfect.rootExponent q D r =
+      (Nat.factorization D r + 1) *
+          q ^ Nat.clog q
+            ((Nat.factorization (q + 1) r + Nat.factorization (ArithmeticFunction.sigma 1 D) r +
+              Nat.factorization D r + 1) / (Nat.factorization D r + 1)) -
+        (Nat.factorization (q + 1) r + Nat.factorization (ArithmeticFunction.sigma 1 D) r + 1) :=
+  rfl
+
+example (q D : ℕ) :
+    OddPerfect.rootModulus q D =
+      ∏ r ∈ Finset.erase (Nat.primeFactors (q + 1)) 2, r ^ OddPerfect.rootExponent q D r := rfl
 
 /-! ## Size and number of prime factors -/
 
@@ -6451,6 +6470,368 @@ theorem StatementGate.ten_pow_eight_lt_indexCore :
         r ^ ((N.factorization r + 1) / q ^ (N.factorization r + 1).factorization q - 1)) :=
   @OddPerfect.ten_pow_eight_lt_indexCore
 
+/-! ## Rows, the index core, gaps of products -/
+
+theorem StatementGate.nine_mul_pow_two_mul_factorization_sigma_prime_pow_le :
+    ∀ {p q e : ℕ}, _root_.Nat.Prime p → _root_.Nat.Prime q → p ≠ 2 → 5 ≤ q → p ≠ q → Even e → 0
+      < e → orderOf (p : ZMod q) ≠ e + 1 → 9 * q ^ (2 * (ArithmeticFunction.sigma 1
+      (p ^ e)).factorization q) ≤ p ^ e :=
+  @OddPerfect.nine_mul_pow_two_mul_factorization_sigma_prime_pow_le
+
+theorem StatementGate.nine_pow_card_mul_prod_full_rows_lt :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → m
+      ≤ q ^ a → 9 ^ ((N.primeFactors.erase q).filter (fun p : ℕ => orderOf (p : ZMod q) ≠
+      N.factorization p + 1)).card * ∏ p ∈ (N.primeFactors.erase q).filter (fun p : ℕ => orderOf
+      (p : ZMod q) = N.factorization p + 1), p ^ N.factorization p < ∏ p ∈ (N.primeFactors.erase
+      q).filter (fun p : ℕ => orderOf (p : ZMod q) = N.factorization p + 1), q ^ (2 *
+      (ArithmeticFunction.sigma 1 (p ^ N.factorization p)).factorization q) :=
+  @OddPerfect.nine_pow_card_mul_prod_full_rows_lt
+
+theorem StatementGate.le_two_mul_totient_of_short_row :
+    ∀ {p q e : ℕ}, _root_.Nat.Prime p → _root_.Nat.Prime q → p ≠ 2 → q ≠ 2 → p ≠ q → Even e → 0
+      < e → orderOf (p : ZMod q) = e + 1 → p ^ e < q ^ (2 * (ArithmeticFunction.sigma 1
+      (p ^ e)).factorization q) → e ≤ 2 * (e + 1).totient :=
+  @OddPerfect.le_two_mul_totient_of_short_row
+
+theorem StatementGate.exists_short_row_le_two_mul_totient_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → m
+      ≤ q ^ a → ∃ p ∈ N.primeFactors, p ≠ q ∧ orderOf (p : ZMod q) = N.factorization p + 1 ∧
+      p ^ N.factorization p < q ^ (2 * (ArithmeticFunction.sigma 1 (p ^ N.factorization
+      p)).factorization q) ∧ 4 * (N.factorization p + 1) ∣ q - 1 ∧ N.factorization p ≤ 2 *
+      (N.factorization p + 1).totient :=
+  @OddPerfect.exists_short_row_le_two_mul_totient_of_le_special_pow
+
+theorem StatementGate.factorization_sigma_prime_pow_lt_of_short :
+    ∀ {p r q e : ℕ}, _root_.Nat.Prime p → _root_.Nat.Prime r → _root_.Nat.Prime q → Even e → 4 ≤
+      e → ¬ q ∣ e + 1 → p < r → r ^ e < q ^ (2 * (ArithmeticFunction.sigma 1
+      (r ^ e)).factorization q) → (ArithmeticFunction.sigma 1 (p ^ e)).factorization q <
+      (ArithmeticFunction.sigma 1 (r ^ e)).factorization q :=
+  @OddPerfect.factorization_sigma_prime_pow_lt_of_short
+
+theorem StatementGate.card_mul_succ_le_two_mul_sum_factorization_of_short :
+    ∀ {q e : ℕ}, _root_.Nat.Prime q → Even e → 4 ≤ e → ¬ q ∣ e + 1 → ∀ (S : Finset ℕ), (∀ p ∈ S,
+      _root_.Nat.Prime p ∧ p ^ e < q ^ (2 * (ArithmeticFunction.sigma 1 (p ^ e)).factorization
+      q)) → S.card * (S.card + 1) ≤ 2 * ∑ p ∈ S, (ArithmeticFunction.sigma 1
+      (p ^ e)).factorization q :=
+  @OddPerfect.card_mul_succ_le_two_mul_sum_factorization_of_short
+
+theorem StatementGate.factorization_sigma_prime_sq_lt_of_short :
+    ∀ {p r s q : ℕ}, _root_.Nat.Prime p → _root_.Nat.Prime r → _root_.Nat.Prime s →
+      _root_.Nat.Prime q → q ≠ 3 → p < r → r < s → s ^ 2 < q ^ (2 * (ArithmeticFunction.sigma 1
+      (s ^ 2)).factorization q) → (ArithmeticFunction.sigma 1 (s ^ 2)).factorization q ≤
+      (ArithmeticFunction.sigma 1 (p ^ 2)).factorization q → (ArithmeticFunction.sigma 1
+      (r ^ 2)).factorization q < (ArithmeticFunction.sigma 1 (s ^ 2)).factorization q :=
+  @OddPerfect.factorization_sigma_prime_sq_lt_of_short
+
+theorem StatementGate.orderOf_eq_of_ordCompl_sigma_pow_three_lt :
+    ∀ {p q e : ℕ}, _root_.Nat.Prime p → _root_.Nat.Prime q → p ≠ 2 → 5 ≤ q → p ≠ q → Even e → 0
+      < e → (ordCompl[q] (ArithmeticFunction.sigma 1 (p ^ e))) ^ 3 < (p ^ e) ^ 2 → orderOf (p :
+      ZMod q) = e + 1 :=
+  @OddPerfect.orderOf_eq_of_ordCompl_sigma_pow_three_lt
+
+theorem StatementGate.pow_mul_prod_ordCompl_pow_lt_of_le_special_pow :
+    ∀ {N q a m k : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      m ≤ q ^ a → ∀ (T : Finset ℕ), T ⊆ N.primeFactors.erase q → (∀ p ∈ N.primeFactors.erase q,
+      p ∉ T → (p ^ N.factorization p) ^ (k - 1) ≤ (ordCompl[q] (ArithmeticFunction.sigma 1
+      (p ^ N.factorization p))) ^ k) → N ^ k * (∏ p ∈ T, ordCompl[q] (ArithmeticFunction.sigma 1
+      (p ^ N.factorization p))) ^ (3 * k) < 2 ^ (3 * k) * N ^ 2 * (∏ p ∈ T, p ^ N.factorization
+      p) ^ (3 * (k - 1)) :=
+  @OddPerfect.pow_mul_prod_ordCompl_pow_lt_of_le_special_pow
+
+theorem StatementGate.mul_prod_ordCompl_pow_nine_lt_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → m
+      ≤ q ^ a → N * (∏ p ∈ (N.primeFactors.erase q).filter (fun p : ℕ => orderOf (p : ZMod q) =
+      N.factorization p + 1), ordCompl[q] (ArithmeticFunction.sigma 1 (p ^ N.factorization
+      p))) ^ 9 < 512 * (∏ p ∈ (N.primeFactors.erase q).filter (fun p : ℕ => orderOf (p : ZMod q)
+      = N.factorization p + 1), p ^ N.factorization p) ^ 6 :=
+  @OddPerfect.mul_prod_ordCompl_pow_nine_lt_of_le_special_pow
+
+theorem StatementGate.factorization_indexCore :
+    ∀ {N q s : ℕ}, s ≠ q → ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1))).factorization s = ordCompl[q]
+      (N.factorization s + 1) - 1 :=
+  @OddPerfect.factorization_indexCore
+
+theorem StatementGate.factorization_indexCore_add_one :
+    ∀ {N q s : ℕ}, s ≠ q → ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1))).factorization s + 1 = ordCompl[q]
+      (N.factorization s + 1) :=
+  @OddPerfect.factorization_indexCore_add_one
+
+theorem StatementGate.factorization_sigma_special_add_sigma_indexCore :
+    ∀ {N q a m r : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      _root_.Nat.Prime r → r ≠ 2 → r ≠ q → r % q ≠ 1 → (ArithmeticFunction.sigma 1
+      (q ^ a)).factorization r + (ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1)))).factorization r + 1 = (((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1)
+      / q ^ (N.factorization z + 1).factorization q - 1))).factorization r + 1) *
+      q ^ (N.factorization r + 1).factorization q :=
+  @OddPerfect.factorization_sigma_special_add_sigma_indexCore
+
+theorem StatementGate.ordCompl_factorization_sigma_indexCore_add_one :
+    ∀ {N q a m r : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      _root_.Nat.Prime r → r ≠ q → r % q ≠ 1 → 4 ∣ orderOf (q : ZMod r) → ordCompl[q]
+      ((ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1)
+      / q ^ (N.factorization z + 1).factorization q - 1)))).factorization r + 1) = ((∏ z ∈
+      N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1))).factorization r + 1 :=
+  @OddPerfect.ordCompl_factorization_sigma_indexCore_add_one
+
+theorem StatementGate.factorization_succ_add_half_add_sigma_indexCore :
+    ∀ {N q a m r : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      _root_.Nat.Prime r → r ≠ 2 → r ∣ q + 1 → (q + 1).factorization r + ((a + 1) /
+      2).factorization r + (ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1)))).factorization r + 1 = (((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1)
+      / q ^ (N.factorization z + 1).factorization q - 1))).factorization r + 1) *
+      q ^ (N.factorization r + 1).factorization q :=
+  @OddPerfect.factorization_succ_add_half_add_sigma_indexCore
+
+theorem StatementGate.indexCore_mul_three_pow_mul_special_pow_le :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → (∏
+      z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1)) * 3 ^ ((q - 1) * ((N.primeFactors.erase q).filter (fun p : ℕ => ¬
+      p ∣ (∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1)))).card) * q ^ (2 * a) ≤ m ^ 2 * q ^ (2 *
+      (ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1)))).factorization q) :=
+  @OddPerfect.indexCore_mul_three_pow_mul_special_pow_le
+
+theorem StatementGate.indexCore_mul_three_pow_lt_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → m
+      ≤ q ^ a → (∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1)) * 3 ^ ((q - 1) * ((N.primeFactors.erase
+      q).filter (fun p : ℕ => ¬ p ∣ (∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1)
+      / q ^ (N.factorization z + 1).factorization q - 1)))).card) < q ^ (2 *
+      (ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1)))).factorization q) :=
+  @OddPerfect.indexCore_mul_three_pow_lt_of_le_special_pow
+
+theorem StatementGate.indexCore_mul_three_pow_sub_lt_of_le_special_pow :
+    ∀ {N q a m n : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      m ≤ q ^ a → n ≤ (N.primeFactors.erase q).card → (∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q - 1)) * 3 ^ ((q
+      - 1) * (n - ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1))).primeFactors.card)) < q ^ (2 *
+      (ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1)))).factorization q) :=
+  @OddPerfect.indexCore_mul_three_pow_sub_lt_of_le_special_pow
+
+theorem StatementGate.factorization_sigma_indexCore_le_special_exponent :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      (ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1)))).factorization q ≤ a :=
+  @OddPerfect.factorization_sigma_indexCore_le_special_exponent
+
+theorem StatementGate.five_le_special_exponent_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → m
+      ≤ q ^ a → 5 ≤ a :=
+  @OddPerfect.five_le_special_exponent_of_le_special_pow
+
+theorem StatementGate.five_le_factorization_sigma_indexCore_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → m
+      ≤ q ^ a → 5 ≤ (ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1)))).factorization q :=
+  @OddPerfect.five_le_factorization_sigma_indexCore_of_le_special_pow
+
+theorem StatementGate.special_exponent_sub_mul_max_lt_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → m
+      ≤ q ^ a → (a - (ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1)))).factorization q) * max (q - 3) 13 < (ArithmeticFunction.sigma 1 ((∏ z ∈
+      N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1)))).factorization q :=
+  @OddPerfect.special_exponent_sub_mul_max_lt_of_le_special_pow
+
+theorem StatementGate.special_exponent_le_add_div_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → m
+      ≤ q ^ a → a ≤ (ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1)))).factorization q + ((ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1)))).factorization q - 1) / max (q - 3) 13 :=
+  @OddPerfect.special_exponent_le_add_div_of_le_special_pow
+
+theorem StatementGate.exists_indexCore_row_index_eq_orderOf_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → m
+      ≤ q ^ a → ∃ p ∈ ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1))).primeFactors, p ≠ q ∧ ((∏ z ∈
+      N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1))).factorization p = N.factorization p ∧ orderOf (p : ZMod q) = ((∏
+      z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1))).factorization p + 1 ∧ p ^ ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1))).factorization p < q ^ (2 * (ArithmeticFunction.sigma 1 (p ^ ((∏ z ∈
+      N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1))).factorization p)).factorization q) :=
+  @OddPerfect.exists_indexCore_row_index_eq_orderOf_of_le_special_pow
+
+theorem StatementGate.pow_rootExponent_dvd_half_succ :
+    ∀ {N q a m r : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      _root_.Nat.Prime r → r ≠ 2 → r ∣ q + 1 → r ^ OddPerfect.rootExponent q ((∏ z ∈
+      N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1))) r ∣ (a + 1) / 2 :=
+  @OddPerfect.pow_rootExponent_dvd_half_succ
+
+theorem StatementGate.rootModulus_dvd_half_succ :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      OddPerfect.rootModulus q ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1))) ∣ (a + 1) / 2 :=
+  @OddPerfect.rootModulus_dvd_half_succ
+
+theorem StatementGate.special_exponent_mod_four_mul_rootModulus :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → a
+      % (4 * OddPerfect.rootModulus q ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z +
+      1) / q ^ (N.factorization z + 1).factorization q - 1)))) = 2 * OddPerfect.rootModulus q
+      ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1))) - 1 :=
+  @OddPerfect.special_exponent_mod_four_mul_rootModulus
+
+theorem StatementGate.two_mul_rootModulus_le_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → m
+      ≤ q ^ a → 2 * OddPerfect.rootModulus q ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q - 1))) ≤
+      (ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1)))).factorization q +
+      ((ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1)
+      / q ^ (N.factorization z + 1).factorization q - 1)))).factorization q - 1) / max (q - 3)
+      13 + 1 :=
+  @OddPerfect.two_mul_rootModulus_le_of_le_special_pow
+
+theorem StatementGate.four_pow_mul_pow_le_prod_sq :
+    ∀ (r t : ℕ), 4 ^ t * r ^ (t * (t + 1)) ≤ (∏ j ∈ Finset.Icc 1 t, (2 * r ^ j + 1)) ^ 2 :=
+  @OddPerfect.four_pow_mul_pow_le_prod_sq
+
+theorem StatementGate.four_pow_mul_pow_lt_indexCore_of_pow_dvd_half_succ :
+    ∀ {N q a m r t : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → _root_.Nat.Prime r → r ≠ 2 → r ∣ q + 1 → r ^ t ∣ (a + 1) / 2 → 4 ^ t * r ^ (t * (t + 1))
+      < 4 * (∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z
+      + 1).factorization q - 1)) ^ 3 :=
+  @OddPerfect.four_pow_mul_pow_lt_indexCore_of_pow_dvd_half_succ
+
+theorem StatementGate.prod_two_mul_pow_add_one_sq_lt_indexCore_of_dvd_succ :
+    ∀ {N q a m r : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      _root_.Nat.Prime r → r ≠ 2 → r ∣ q + 1 → (∏ j ∈ Finset.Icc 1 (OddPerfect.rootExponent q
+      ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1))) r), (2 * r ^ j + 1)) ^ 2 < 4 * (∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q - 1)) ^ 3 :=
+  @OddPerfect.prod_two_mul_pow_add_one_sq_lt_indexCore_of_dvd_succ
+
+theorem StatementGate.four_pow_rootExponent_mul_pow_lt_indexCore :
+    ∀ {N q a m r : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      _root_.Nat.Prime r → r ≠ 2 → r ∣ q + 1 → 4 ^ OddPerfect.rootExponent q ((∏ z ∈
+      N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1))) r * r ^ (OddPerfect.rootExponent q ((∏ z ∈ N.primeFactors.erase
+      q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q - 1))) r *
+      (OddPerfect.rootExponent q ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1))) r + 1)) < 4 * (∏ z ∈
+      N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1)) ^ 3 :=
+  @OddPerfect.four_pow_rootExponent_mul_pow_lt_indexCore
+
+theorem StatementGate.nine_pow_mul_prod_core_full_rows_lt :
+    ∀ {N q a m n : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      m ≤ q ^ a → n ≤ (N.primeFactors.erase q).card → 9 ^ (n - (((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1))).primeFactors.filter (fun p : ℕ => orderOf (p : ZMod q) = ((∏ z ∈ N.primeFactors.erase
+      q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1))).factorization p + 1)).card) * ∏ p ∈ ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1))).primeFactors.filter (fun p : ℕ => orderOf (p : ZMod q) = ((∏ z ∈ N.primeFactors.erase
+      q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1))).factorization p + 1 ∧ p ^ ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z +
+      1) / q ^ (N.factorization z + 1).factorization q - 1))).factorization p < q ^ (2 *
+      (ArithmeticFunction.sigma 1 (p ^ ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z +
+      1) / q ^ (N.factorization z + 1).factorization q - 1))).factorization p)).factorization
+      q)), p ^ ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1))).factorization p < ∏ p ∈ ((∏ z ∈
+      N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1))).primeFactors.filter (fun p : ℕ => orderOf (p : ZMod q) = ((∏ z ∈
+      N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1))).factorization p + 1 ∧ p ^ ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1))).factorization p < q ^ (2 * (ArithmeticFunction.sigma 1 (p ^ ((∏ z ∈
+      N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1))).factorization p)).factorization q)), q ^ (2 *
+      (ArithmeticFunction.sigma 1 (p ^ ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z +
+      1) / q ^ (N.factorization z + 1).factorization q - 1))).factorization p)).factorization q) :=
+  @OddPerfect.nine_pow_mul_prod_core_full_rows_lt
+
+theorem StatementGate.nine_pow_lt_prod_core_full_rows :
+    ∀ {N q a m n : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      m ≤ q ^ a → n ≤ (N.primeFactors.erase q).card → 9 ^ (n - (((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1))).primeFactors.filter (fun p : ℕ => orderOf (p : ZMod q) = ((∏ z ∈ N.primeFactors.erase
+      q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1))).factorization p + 1)).card) < ∏ p ∈ ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1))).primeFactors.filter (fun p : ℕ => orderOf (p : ZMod q) = ((∏ z ∈ N.primeFactors.erase
+      q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1))).factorization p + 1 ∧ p ^ ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z +
+      1) / q ^ (N.factorization z + 1).factorization q - 1))).factorization p < q ^ (2 *
+      (ArithmeticFunction.sigma 1 (p ^ ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z +
+      1) / q ^ (N.factorization z + 1).factorization q - 1))).factorization p)).factorization
+      q)), q ^ (2 * (ArithmeticFunction.sigma 1 (p ^ ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1))).factorization p)).factorization q) :=
+  @OddPerfect.nine_pow_lt_prod_core_full_rows
+
+theorem StatementGate.prod_div_pred_le_of_take_prod_le :
+    ∀ {x y : List ℕ}, x.length = y.length → (∀ t ∈ x, 2 ≤ t) → (∀ t ∈ y, 2 ≤ t) → y.Pairwise (·
+      ≤ ·) → (∀ j ≤ y.length, (x.take j).prod ≤ (y.take j).prod) → (y.map fun t : ℕ => (t : ℚ) /
+      ((t : ℚ) - 1)).prod ≤ (x.map fun t : ℕ => (t : ℚ) / ((t : ℚ) - 1)).prod :=
+  @OddPerfect.prod_div_pred_le_of_take_prod_le
+
+theorem StatementGate.mul_prod_lt_succ_pow_of_crossing :
+    ∀ {x : List ℕ}, ∀ {a b : ℕ}, 0 < a → (∀ t ∈ x, 2 ≤ t) → x.Pairwise (· ≤ ·) →
+      ((x.dropLast.map fun t : ℕ => (t : ℚ) / ((t : ℚ) - 1)).prod < (b : ℚ) / a) → ((b : ℚ) / a
+      < (x.map fun t : ℕ => (t : ℚ) / ((t : ℚ) - 1)).prod) → a * x.prod < (a + 1) ^ 2 ^ x.length :=
+  @OddPerfect.mul_prod_lt_succ_pow_of_crossing
+
+theorem StatementGate.prod_div_pred_le_of_lt :
+    ∀ {x : List ℕ}, ∀ {a b : ℕ}, 0 < a → (∀ t ∈ x, 2 ≤ t) → x.Pairwise (· ≤ ·) → ((x.map fun t :
+      ℕ => (t : ℚ) / ((t : ℚ) - 1)).prod < (b : ℚ) / a) → (x.map fun t : ℕ => (t : ℚ) / ((t : ℚ)
+      - 1)).prod ≤ (b : ℚ) / a * (1 - 1 / ((a : ℚ) + 1) ^ 2 ^ x.length) :=
+  @OddPerfect.prod_div_pred_le_of_lt
+
+theorem StatementGate.lt_prod_div_pred_of_lt :
+    ∀ {x : List ℕ}, ∀ {a b : ℕ}, 0 < a → a < b → (∀ t ∈ x, 2 ≤ t) → x.Pairwise (· ≤ ·) → ((b :
+      ℚ) / a < (x.map fun t : ℕ => (t : ℚ) / ((t : ℚ) - 1)).prod) → (∀ j < x.length, ((x.take
+      j).map fun t : ℕ => (t : ℚ) / ((t : ℚ) - 1)).prod ≠ (b : ℚ) / a) → (b : ℚ) / a * (1 + 1 /
+      ((a : ℚ) + 1) ^ 2 ^ x.length) < (x.map fun t : ℕ => (t : ℚ) / ((t : ℚ) - 1)).prod :=
+  @OddPerfect.lt_prod_div_pred_of_lt
+
+theorem StatementGate.inv_two_pow_le_abs_two_sub_list_prod :
+    ∀ {x : List ℕ}, (∀ t ∈ x, 3 ≤ t ∧ Odd t) → 1 / (2 : ℚ) ^ (2 ^ x.length - 1) ≤ |2 - (x.map
+      fun t : ℕ => (t : ℚ) / ((t : ℚ) - 1)).prod| :=
+  @OddPerfect.inv_two_pow_le_abs_two_sub_list_prod
+
+theorem StatementGate.inv_two_pow_le_abs_two_sub_prod :
+    ∀ {n : ℕ}, ∀ (T : Finset ℕ), (∀ t ∈ T, 3 ≤ t ∧ Odd t) → T.card ≤ n → 1 / (2 : ℚ) ^ (2 ^ n -
+      1) ≤ |2 - ∏ t ∈ T, ((t : ℚ) / ((t : ℚ) - 1))| :=
+  @OddPerfect.inv_two_pow_le_abs_two_sub_prod
+
+theorem StatementGate.inv_two_pow_le_abs_two_sub_special_mul_prod :
+    ∀ {q e k : ℕ}, _root_.Nat.Prime q → q ≠ 2 → 1 ≤ e → ∀ (T : Finset ℕ), (∀ t ∈ T, 3 ≤ t ∧ Odd
+      t ∧ ¬ q ∣ t) → T.card ≤ k → 1 / (2 : ℚ) ^ 2 ^ (k + 2) ≤ |2 - ((ArithmeticFunction.sigma 1
+      (q ^ e) : ℕ) : ℚ) / ((q ^ e : ℕ) : ℚ) * ∏ t ∈ T, ((t : ℚ) / ((t : ℚ) - 1))| :=
+  @OddPerfect.inv_two_pow_le_abs_two_sub_special_mul_prod
+
+theorem StatementGate.index_lt_of_common_index_eulerIndex_two_pow :
+    ∀ {N q a m l k : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → _root_.Nat.Prime l → 37 ≤ l → (∀ p ∈ N.primeFactors, p ≠ q → l ∣ N.factorization p + 1)
+      → (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a).primeFactors.card ≤ k → 1 ≤ k → l < 4 *
+      k ^ 2 * (2 ^ (k + 2) + k + 4) + 2 :=
+  @OddPerfect.index_lt_of_common_index_eulerIndex_two_pow
+
+theorem StatementGate.lt_card_primeFactors_eulerIndex_of_common_index :
+    ∀ {N q a m l k : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → _root_.Nat.Prime l → 37 ≤ l → (∀ p ∈ N.primeFactors, p ≠ q → l ∣ N.factorization p + 1)
+      → 1 ≤ k → 4 * k ^ 2 * (2 ^ (k + 2) + k + 4) + 2 ≤ l → k < (ArithmeticFunction.sigma 1
+      (m ^ 2) / q ^ a).primeFactors.card :=
+  @OddPerfect.lt_card_primeFactors_eulerIndex_of_common_index
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -6604,7 +6985,8 @@ def allowedDefinitions : List Name :=
     ``OddPerfect.TwoExcEngine.FamV, ``OddPerfect.TwoExcEngine.Holds,
     ``OddPerfect.TwoExcEngine.DefSound, ``OddPerfect.TwoExcEngine.paramsOK,
     ``OddPerfect.TwoExcEngine.rootKeysV, ``OddPerfect.TwoExcEngine.checkV,
-    ``OddPerfect.ball, ``OddPerfect.TuringOPN.Halts]
+    ``OddPerfect.ball, ``OddPerfect.TuringOPN.Halts, ``OddPerfect.rootExponent,
+    ``OddPerfect.rootModulus]
 
 /-- The inventory: every restatement of this file, paired with the library theorem that proves
 it. The check requires the theorems `StatementGate.*` to be exactly the first components, each
@@ -8158,6 +8540,82 @@ def expected : List (Name × Name) :=
     (`StatementGate.factorization_menu_of_cap, ``OddPerfect.factorization_menu_of_cap),
     (`StatementGate.indexCore_ne_sq_of_odd_of_le, ``OddPerfect.indexCore_ne_sq_of_odd_of_le),
     (`StatementGate.ten_pow_eight_lt_indexCore, ``OddPerfect.ten_pow_eight_lt_indexCore),
+    (`StatementGate.nine_mul_pow_two_mul_factorization_sigma_prime_pow_le,
+      ``OddPerfect.nine_mul_pow_two_mul_factorization_sigma_prime_pow_le),
+    (`StatementGate.nine_pow_card_mul_prod_full_rows_lt,
+      ``OddPerfect.nine_pow_card_mul_prod_full_rows_lt),
+    (`StatementGate.le_two_mul_totient_of_short_row, ``OddPerfect.le_two_mul_totient_of_short_row),
+    (`StatementGate.exists_short_row_le_two_mul_totient_of_le_special_pow,
+      ``OddPerfect.exists_short_row_le_two_mul_totient_of_le_special_pow),
+    (`StatementGate.factorization_sigma_prime_pow_lt_of_short,
+      ``OddPerfect.factorization_sigma_prime_pow_lt_of_short),
+    (`StatementGate.card_mul_succ_le_two_mul_sum_factorization_of_short,
+      ``OddPerfect.card_mul_succ_le_two_mul_sum_factorization_of_short),
+    (`StatementGate.factorization_sigma_prime_sq_lt_of_short,
+      ``OddPerfect.factorization_sigma_prime_sq_lt_of_short),
+    (`StatementGate.orderOf_eq_of_ordCompl_sigma_pow_three_lt,
+      ``OddPerfect.orderOf_eq_of_ordCompl_sigma_pow_three_lt),
+    (`StatementGate.pow_mul_prod_ordCompl_pow_lt_of_le_special_pow,
+      ``OddPerfect.pow_mul_prod_ordCompl_pow_lt_of_le_special_pow),
+    (`StatementGate.mul_prod_ordCompl_pow_nine_lt_of_le_special_pow,
+      ``OddPerfect.mul_prod_ordCompl_pow_nine_lt_of_le_special_pow),
+    (`StatementGate.factorization_indexCore, ``OddPerfect.factorization_indexCore),
+    (`StatementGate.factorization_indexCore_add_one, ``OddPerfect.factorization_indexCore_add_one),
+    (`StatementGate.factorization_sigma_special_add_sigma_indexCore,
+      ``OddPerfect.factorization_sigma_special_add_sigma_indexCore),
+    (`StatementGate.ordCompl_factorization_sigma_indexCore_add_one,
+      ``OddPerfect.ordCompl_factorization_sigma_indexCore_add_one),
+    (`StatementGate.factorization_succ_add_half_add_sigma_indexCore,
+      ``OddPerfect.factorization_succ_add_half_add_sigma_indexCore),
+    (`StatementGate.indexCore_mul_three_pow_mul_special_pow_le,
+      ``OddPerfect.indexCore_mul_three_pow_mul_special_pow_le),
+    (`StatementGate.indexCore_mul_three_pow_lt_of_le_special_pow,
+      ``OddPerfect.indexCore_mul_three_pow_lt_of_le_special_pow),
+    (`StatementGate.indexCore_mul_three_pow_sub_lt_of_le_special_pow,
+      ``OddPerfect.indexCore_mul_three_pow_sub_lt_of_le_special_pow),
+    (`StatementGate.factorization_sigma_indexCore_le_special_exponent,
+      ``OddPerfect.factorization_sigma_indexCore_le_special_exponent),
+    (`StatementGate.five_le_special_exponent_of_le_special_pow,
+      ``OddPerfect.five_le_special_exponent_of_le_special_pow),
+    (`StatementGate.five_le_factorization_sigma_indexCore_of_le_special_pow,
+      ``OddPerfect.five_le_factorization_sigma_indexCore_of_le_special_pow),
+    (`StatementGate.special_exponent_sub_mul_max_lt_of_le_special_pow,
+      ``OddPerfect.special_exponent_sub_mul_max_lt_of_le_special_pow),
+    (`StatementGate.special_exponent_le_add_div_of_le_special_pow,
+      ``OddPerfect.special_exponent_le_add_div_of_le_special_pow),
+    (`StatementGate.exists_indexCore_row_index_eq_orderOf_of_le_special_pow,
+      ``OddPerfect.exists_indexCore_row_index_eq_orderOf_of_le_special_pow),
+    (`StatementGate.pow_rootExponent_dvd_half_succ, ``OddPerfect.pow_rootExponent_dvd_half_succ),
+    (`StatementGate.rootModulus_dvd_half_succ, ``OddPerfect.rootModulus_dvd_half_succ),
+    (`StatementGate.special_exponent_mod_four_mul_rootModulus,
+      ``OddPerfect.special_exponent_mod_four_mul_rootModulus),
+    (`StatementGate.two_mul_rootModulus_le_of_le_special_pow,
+      ``OddPerfect.two_mul_rootModulus_le_of_le_special_pow),
+    (`StatementGate.four_pow_mul_pow_le_prod_sq, ``OddPerfect.four_pow_mul_pow_le_prod_sq),
+    (`StatementGate.four_pow_mul_pow_lt_indexCore_of_pow_dvd_half_succ,
+      ``OddPerfect.four_pow_mul_pow_lt_indexCore_of_pow_dvd_half_succ),
+    (`StatementGate.prod_two_mul_pow_add_one_sq_lt_indexCore_of_dvd_succ,
+      ``OddPerfect.prod_two_mul_pow_add_one_sq_lt_indexCore_of_dvd_succ),
+    (`StatementGate.four_pow_rootExponent_mul_pow_lt_indexCore,
+      ``OddPerfect.four_pow_rootExponent_mul_pow_lt_indexCore),
+    (`StatementGate.nine_pow_mul_prod_core_full_rows_lt,
+      ``OddPerfect.nine_pow_mul_prod_core_full_rows_lt),
+    (`StatementGate.nine_pow_lt_prod_core_full_rows, ``OddPerfect.nine_pow_lt_prod_core_full_rows),
+    (`StatementGate.prod_div_pred_le_of_take_prod_le,
+      ``OddPerfect.prod_div_pred_le_of_take_prod_le),
+    (`StatementGate.mul_prod_lt_succ_pow_of_crossing,
+      ``OddPerfect.mul_prod_lt_succ_pow_of_crossing),
+    (`StatementGate.prod_div_pred_le_of_lt, ``OddPerfect.prod_div_pred_le_of_lt),
+    (`StatementGate.lt_prod_div_pred_of_lt, ``OddPerfect.lt_prod_div_pred_of_lt),
+    (`StatementGate.inv_two_pow_le_abs_two_sub_list_prod,
+      ``OddPerfect.inv_two_pow_le_abs_two_sub_list_prod),
+    (`StatementGate.inv_two_pow_le_abs_two_sub_prod, ``OddPerfect.inv_two_pow_le_abs_two_sub_prod),
+    (`StatementGate.inv_two_pow_le_abs_two_sub_special_mul_prod,
+      ``OddPerfect.inv_two_pow_le_abs_two_sub_special_mul_prod),
+    (`StatementGate.index_lt_of_common_index_eulerIndex_two_pow,
+      ``OddPerfect.index_lt_of_common_index_eulerIndex_two_pow),
+    (`StatementGate.lt_card_primeFactors_eulerIndex_of_common_index,
+      ``OddPerfect.lt_card_primeFactors_eulerIndex_of_common_index),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
