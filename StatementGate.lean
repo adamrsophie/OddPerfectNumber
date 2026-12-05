@@ -6994,6 +6994,40 @@ theorem StatementGate.special_exponent_eq_one_of_not_three_dvd_indexCore :
       1).factorization 5 - 1))) :=
   @OddPerfect.special_exponent_eq_one_of_not_three_dvd_indexCore
 
+/-! ## A row at the special prime 13 -/
+
+theorem StatementGate.eq_or_add_add_one_eq_of_pow_thirteen_dvd :
+    ∀ {v x r : ℕ}, 13 ^ v ∣ r ^ 2 + r + 1 → 13 ^ v ∣ x ^ 2 + x + 1 → r < 13 ^ v → x < 13 ^ v → x
+      = r ∨ x + r + 1 = 13 ^ v :=
+  @OddPerfect.eq_or_add_add_one_eq_of_pow_thirteen_dvd
+
+theorem StatementGate.eq_of_prime_of_lt_pow_thirteen :
+    ∀ {p v : ℕ}, _root_.Nat.Prime p → (p ^ 2 + p + 1).factorization 13 = v → p < 13 ^ v → v ≤ 79
+      → (p = 3 ∧ v = 1) ∨ (p = 14600137274456049185171 ∧ v = 20) ∨ (p =
+      22384066606615859143319242320402727 ∧ v = 31) ∨ (p =
+      6779605828531585362945329435261372873457736192243 ∧ v = 44) :=
+  @OddPerfect.eq_of_prime_of_lt_pow_thirteen
+
+theorem StatementGate.prod_mul_special_pow_le_prod_mul_sq :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → ∀
+      (u w : ℕ → ℕ), (∀ p ∈ N.primeFactors.erase q, u p * q ^ (2 * (ArithmeticFunction.sigma 1
+      (p ^ N.factorization p)).factorization q) ≤ w p * p ^ N.factorization p) → (∏ p ∈
+      N.primeFactors.erase q, u p) * q ^ (2 * a) ≤ (∏ p ∈ N.primeFactors.erase q, w p) * m ^ 2 :=
+  @OddPerfect.prod_mul_special_pow_le_prod_mul_sq
+
+theorem StatementGate.exists_row_pow_thirteen_dvd_of_le_special_pow :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 13 ^ a * m ^ 2 → ¬ 13 ∣ m → m ≤ 13 ^ a → ∃ p ∈
+      N.primeFactors, N.factorization p = 2 ∧ 13 ^ 80 ∣ p ^ 2 + p + 1 :=
+  @OddPerfect.exists_row_pow_thirteen_dvd_of_le_special_pow
+
+theorem StatementGate.eightyone_le_special_exponent_thirteen_of_le_special_pow :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 13 ^ a * m ^ 2 → ¬ 13 ∣ m → m ≤ 13 ^ a → 81 ≤ a :=
+  @OddPerfect.eightyone_le_special_exponent_thirteen_of_le_special_pow
+
+theorem StatementGate.special_pow_thirteen_lt_of_special_exponent_le :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 13 ^ a * m ^ 2 → ¬ 13 ∣ m → a ≤ 80 → 13 ^ a < m :=
+  @OddPerfect.special_pow_thirteen_lt_of_special_exponent_le
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -8814,6 +8848,17 @@ def expected : List (Name × Name) :=
       ``OddPerfect.five_dvd_three_index_of_not_three_dvd_indexCore),
     (`StatementGate.special_exponent_eq_one_of_not_three_dvd_indexCore,
       ``OddPerfect.special_exponent_eq_one_of_not_three_dvd_indexCore),
+    (`StatementGate.eq_or_add_add_one_eq_of_pow_thirteen_dvd,
+      ``OddPerfect.eq_or_add_add_one_eq_of_pow_thirteen_dvd),
+    (`StatementGate.eq_of_prime_of_lt_pow_thirteen, ``OddPerfect.eq_of_prime_of_lt_pow_thirteen),
+    (`StatementGate.prod_mul_special_pow_le_prod_mul_sq,
+      ``OddPerfect.prod_mul_special_pow_le_prod_mul_sq),
+    (`StatementGate.exists_row_pow_thirteen_dvd_of_le_special_pow,
+      ``OddPerfect.exists_row_pow_thirteen_dvd_of_le_special_pow),
+    (`StatementGate.eightyone_le_special_exponent_thirteen_of_le_special_pow,
+      ``OddPerfect.eightyone_le_special_exponent_thirteen_of_le_special_pow),
+    (`StatementGate.special_pow_thirteen_lt_of_special_exponent_le,
+      ``OddPerfect.special_pow_thirteen_lt_of_special_exponent_le),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
