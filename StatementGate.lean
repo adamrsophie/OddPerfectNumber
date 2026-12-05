@@ -6918,6 +6918,82 @@ theorem StatementGate.indexCore_eq_sq_of_le_special :
       1).factorization q - 1)))).factorization q = a :=
   @OddPerfect.indexCore_eq_sq_of_le_special
 
+/-! ## Senders at a Fermat special prime -/
+
+theorem StatementGate.activePrimes_eq_filter_of_pred_two_pow :
+    ∀ {N q a m k : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      q - 1 = 2 ^ k → ((N.primeFactors.erase q).filter (fun z => z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q) % q = 1)) = N.primeFactors.filter (fun p => p
+      % q = 1) :=
+  @OddPerfect.activePrimes_eq_filter_of_pred_two_pow
+
+theorem StatementGate.special_exponent_eq_sum_of_pred_two_pow :
+    ∀ {N q a m k : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      q - 1 = 2 ^ k → a = ∑ p ∈ N.primeFactors.filter (fun p => p % q = 1), (N.factorization p +
+      1).factorization q :=
+  @OddPerfect.special_exponent_eq_sum_of_pred_two_pow
+
+theorem StatementGate.exists_sender_of_pred_two_pow :
+    ∀ {N q a m k : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      q - 1 = 2 ^ k → ∃ p ∈ N.primeFactors, p % q = 1 ∧ q ∣ N.factorization p + 1 :=
+  @OddPerfect.exists_sender_of_pred_two_pow
+
+theorem StatementGate.card_senders_le_special_exponent_of_pred_two_pow :
+    ∀ {N q a m k : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      q - 1 = 2 ^ k → (N.primeFactors.filter (fun p => p % q = 1 ∧ q ∣ N.factorization p +
+      1)).card ≤ a :=
+  @OddPerfect.card_senders_le_special_exponent_of_pred_two_pow
+
+theorem StatementGate.existsUnique_sender_of_pred_two_pow :
+    ∀ {N q m k : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ 1 * m ^ 2 → ¬ q ∣ m → q
+      - 1 = 2 ^ k → ∃! u, u ∈ N.primeFactors ∧ u % q = 1 ∧ q ∣ N.factorization u + 1 :=
+  @OddPerfect.existsUnique_sender_of_pred_two_pow
+
+theorem StatementGate.special_lt_of_pred_two_pow :
+    ∀ {N q a m k d w : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣
+      m → q - 1 = 2 ^ k → ((∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1))).primeFactors.card ≤ d → ((∏ z ∈
+      N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1))).primeFactors.card + a ≤ w → q < 4 * w ^ 2 * ((2 * d + w + 3) *
+      2 ^ (2 * d + w + 2)) + 2 :=
+  @OddPerfect.special_lt_of_pred_two_pow
+
+theorem StatementGate.sq_eleven_dvd_of_five_dvd_three_index :
+    ∀ {N : ℕ}, _root_.OddPerfect N → 5 ∣ N.factorization 3 + 1 → 11 ^ 2 ∣ N :=
+  @OddPerfect.sq_eleven_dvd_of_five_dvd_three_index
+
+theorem StatementGate.special_exponent_eq_one_of_five_dvd_three_index :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 5 ^ a * m ^ 2 → ¬ 5 ∣ m → 5 ∣ N.factorization 3 + 1
+      → a = 1 :=
+  @OddPerfect.special_exponent_eq_one_of_five_dvd_three_index
+
+theorem StatementGate.dvd_of_five_dvd_three_index_of_five_dvd_eleven_index :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 5 ^ a * m ^ 2 → ¬ 5 ∣ m → 5 ∣ N.factorization 3 + 1
+      → 5 ∣ N.factorization 11 + 1 → 3221 ∣ N ∧ ¬ 5 ∣ N.factorization 3221 + 1 :=
+  @OddPerfect.dvd_of_five_dvd_three_index_of_five_dvd_eleven_index
+
+theorem StatementGate.eleven_or_dvd_indexCore_of_five_dvd_three_index :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 5 ^ a * m ^ 2 → ¬ 5 ∣ m → 5 ∣ N.factorization 3 + 1
+      → 11 ∣ (∏ z ∈ N.primeFactors.erase 5, z ^ ((N.factorization z + 1) / 5 ^ (N.factorization
+      z + 1).factorization 5 - 1)) ∨ 3221 ∣ (∏ z ∈ N.primeFactors.erase 5, z ^ ((N.factorization
+      z + 1) / 5 ^ (N.factorization z + 1).factorization 5 - 1)) :=
+  @OddPerfect.eleven_or_dvd_indexCore_of_five_dvd_three_index
+
+theorem StatementGate.five_dvd_three_index_of_not_three_dvd_indexCore :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 5 ^ a * m ^ 2 → ¬ 5 ∣ m → ¬ 3 ∣ (∏ z ∈
+      N.primeFactors.erase 5, z ^ ((N.factorization z + 1) / 5 ^ (N.factorization z +
+      1).factorization 5 - 1)) → 5 ∣ N.factorization 3 + 1 :=
+  @OddPerfect.five_dvd_three_index_of_not_three_dvd_indexCore
+
+theorem StatementGate.special_exponent_eq_one_of_not_three_dvd_indexCore :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 5 ^ a * m ^ 2 → ¬ 5 ∣ m → ¬ 3 ∣ (∏ z ∈
+      N.primeFactors.erase 5, z ^ ((N.factorization z + 1) / 5 ^ (N.factorization z +
+      1).factorization 5 - 1)) → a = 1 ∧ (11 ∣ (∏ z ∈ N.primeFactors.erase 5,
+      z ^ ((N.factorization z + 1) / 5 ^ (N.factorization z + 1).factorization 5 - 1)) ∨ 3221 ∣
+      (∏ z ∈ N.primeFactors.erase 5, z ^ ((N.factorization z + 1) / 5 ^ (N.factorization z +
+      1).factorization 5 - 1))) :=
+  @OddPerfect.special_exponent_eq_one_of_not_three_dvd_indexCore
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -8716,6 +8792,28 @@ def expected : List (Name × Name) :=
       ``OddPerfect.card_filter_mod_special_le_card_primeFactors_indexCore_add_sum),
     (`StatementGate.special_lt_of_special_dvd_index, ``OddPerfect.special_lt_of_special_dvd_index),
     (`StatementGate.indexCore_eq_sq_of_le_special, ``OddPerfect.indexCore_eq_sq_of_le_special),
+    (`StatementGate.activePrimes_eq_filter_of_pred_two_pow,
+      ``OddPerfect.activePrimes_eq_filter_of_pred_two_pow),
+    (`StatementGate.special_exponent_eq_sum_of_pred_two_pow,
+      ``OddPerfect.special_exponent_eq_sum_of_pred_two_pow),
+    (`StatementGate.exists_sender_of_pred_two_pow, ``OddPerfect.exists_sender_of_pred_two_pow),
+    (`StatementGate.card_senders_le_special_exponent_of_pred_two_pow,
+      ``OddPerfect.card_senders_le_special_exponent_of_pred_two_pow),
+    (`StatementGate.existsUnique_sender_of_pred_two_pow,
+      ``OddPerfect.existsUnique_sender_of_pred_two_pow),
+    (`StatementGate.special_lt_of_pred_two_pow, ``OddPerfect.special_lt_of_pred_two_pow),
+    (`StatementGate.sq_eleven_dvd_of_five_dvd_three_index,
+      ``OddPerfect.sq_eleven_dvd_of_five_dvd_three_index),
+    (`StatementGate.special_exponent_eq_one_of_five_dvd_three_index,
+      ``OddPerfect.special_exponent_eq_one_of_five_dvd_three_index),
+    (`StatementGate.dvd_of_five_dvd_three_index_of_five_dvd_eleven_index,
+      ``OddPerfect.dvd_of_five_dvd_three_index_of_five_dvd_eleven_index),
+    (`StatementGate.eleven_or_dvd_indexCore_of_five_dvd_three_index,
+      ``OddPerfect.eleven_or_dvd_indexCore_of_five_dvd_three_index),
+    (`StatementGate.five_dvd_three_index_of_not_three_dvd_indexCore,
+      ``OddPerfect.five_dvd_three_index_of_not_three_dvd_indexCore),
+    (`StatementGate.special_exponent_eq_one_of_not_three_dvd_indexCore,
+      ``OddPerfect.special_exponent_eq_one_of_not_three_dvd_indexCore),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
