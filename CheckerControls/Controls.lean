@@ -1832,8 +1832,8 @@ example : (5 ^ 3 + 1) / (5 + 1) = 3 * 7 := by decide +kernel
 example : 23 * 225 < 15 * 403 := by decide +kernel
 example : 29 * 9 < 21 * 13 := by decide +kernel
 example : 29 * 25 < 25 * 31 := by decide +kernel
--- At the special component 17 the residual t = 13 is met by U = 9 (9 σ(9) = 13 * 9): the
--- cut statement fails there, so a proof that works for every special component is unsound.
+-- At the special component 17 the residual t = 13 is met by U = 9 (9 σ(9) = 13 * 9): this
+-- residual survives, so the residual argument used at 29 cannot be reused there unchanged.
 example : 9 * (1 + 3 + 9) = 13 * 9 := by decide +kernel
 -- Two rows of different index can share a prime: 31 is the row of 5 at index 3 and divides
 -- the row of 47 at index 5. The classes are formed by the pair of index and receiver.
@@ -1927,8 +1927,9 @@ example : searchAll (2 ^ 32 - 1) (2 ^ 31) (2 * 2 ^ 540) ((2 ^ 90 - 1) ^ 6) 0 135
 example : searchAll (2 ^ 41 - 2 ^ 9 - 1) (2 ^ 40) (2 * 2 ^ 540) ((2 ^ 90 - 1) ^ 6) 0 300 true 5 3
     1 1 = false := by decide +kernel
 -- The height bound: for k = 1 the least height is 26 and the bound 4 * 26 + 2 = 106 is below
--- the bound 1024 of the receiver squeeze. For k ≤ 6 the landed bound seven from l = 8000 is
--- stronger. For k = 7 the least height is 2183 and the bound 427870 is below 67108864.
+-- the bound 1024 of the receiver squeeze. For k = 4, 5, 6 the landed bound seven from
+-- l = 8000 is stronger (for k = 1, 2, 3 the height bounds are 106, 914, 4322). For k = 7 the
+-- least height is 2183 and the bound 427870 is below 67108864.
 example : 16 * 1 * (12 * (1 + 2)) ^ (2 ^ (1 + 2) - 1) < 3 ^ 26 - 1 := by decide +kernel
 example : ¬ 16 * 1 * (12 * (1 + 2)) ^ (2 ^ (1 + 2) - 1) < 3 ^ 25 - 1 := by decide +kernel
 example : 4 * 1 ^ 2 * 26 + 2 < 16 * (1 + 1) ^ 2 * 4 ^ (1 + 1) := by decide +kernel
@@ -2093,3 +2094,108 @@ example : blockOK 3 [([], [], [], [], []),
     ([(3, 1)], [(13, 1)], [(5, 1)], [], [(5, 13, 1, 0)])] = false := by decide +kernel
 
 end CheckerControls.IndexCoreScanControls
+
+namespace CheckerControls.CoreRowControls
+
+/-! ## Boundary values: row costs, short rows, packing and concentration -/
+
+-- Cost nine of a row whose index is not the order: 3 has order 4 modulo 5, its row at the
+-- exponent 2 is 13, prime to 5, and 9 * 5 ^ (2 * 0) ≤ 3 ^ 2 holds with equality.
+example : 3 ^ 4 % 5 = 1 := by decide +kernel
+example : 3 ^ 2 % 5 = 4 := by decide +kernel
+example : 1 + 3 + 3 ^ 2 = 13 := by decide +kernel
+example : 9 * 5 ^ (2 * 0) = 3 ^ 2 := by decide +kernel
+-- The order condition is needed: 3 has order 3 modulo 13, its row is 13, and the cost fails.
+example : 3 ^ 3 % 13 = 1 := by decide +kernel
+example : ¬ 9 * 13 ^ (2 * 1) ≤ 3 ^ 2 := by decide +kernel
+-- The totient bound e ≤ 2 φ(e + 1) of a short full row holds at the index 15 and fails at
+-- the indices 105, 165, 195 and 315.
+example : 14 ≤ 2 * Nat.totient 15 := by decide +kernel
+example : ¬ 104 ≤ 2 * Nat.totient 105 := by decide +kernel
+example : ¬ 164 ≤ 2 * Nat.totient 165 := by decide +kernel
+example : ¬ 194 ≤ 2 * Nat.totient 195 := by decide +kernel
+example : ¬ 314 ≤ 2 * Nat.totient 315 := by decide +kernel
+-- Concentration: the row of 3 ^ 2 has cofactor 1 at 13 (the index is the order) and
+-- cofactor 13 at 5 (it is not), and 13 ^ 3 is not below 9 ^ 2.
+example : 1 ^ 3 < (3 ^ 2) ^ 2 := by decide +kernel
+example : ¬ 13 ^ 3 < (3 ^ 2) ^ 2 := by decide +kernel
+-- Packing at the exponent 2: two short primes can have the same valuation. At 61 the rows
+-- of 13 and 47 are 3 * 61 and 37 * 61, and both squares are below 61 ^ 2.
+example : 13 ^ 2 + 13 + 1 = 3 * 61 := by decide +kernel
+example : 47 ^ 2 + 47 + 1 = 37 * 61 := by decide +kernel
+example : 47 ^ 2 < 61 ^ 2 := by decide +kernel
+
+end CheckerControls.CoreRowControls
+
+namespace CheckerControls.CoreWindowControls
+
+/-! ## Boundary values: the support penalty, the exponent window, the root exponent -/
+
+-- The penalty of a prime outside the core uses 3 ^ ((q - 1) / 2) > q, true from q = 5 on
+-- and false at 3, and (2 q + 1) ^ 2 > 9 q.
+example : 5 < 3 ^ ((5 - 1) / 2) := by decide +kernel
+example : ¬ 3 < 3 ^ ((3 - 1) / 2) := by decide +kernel
+example : 9 * 5 < (2 * 5 + 1) ^ 2 := by decide +kernel
+-- The divisor of the window is 13 up to q = 16 and q - 3 from 17 on.
+example : max (13 - 3) 13 = 13 := by decide +kernel
+example : max (17 - 3) 13 = 14 := by decide +kernel
+-- The root exponent of 7 at the special prime 13: 11 when 7 divides neither the core nor
+-- its divisor sum, 155 when the divisor sum has valuation 12 at 7.
+example : Nat.clog 13 2 = 1 := by decide +kernel
+example : (0 + 1) * 13 ^ Nat.clog 13 ((1 + 0 + 0 + 1) / (0 + 1)) - (1 + 0 + 1) = 11 := by
+  decide +kernel
+example : Nat.clog 13 14 = 2 := by decide +kernel
+example : (0 + 1) * 13 ^ Nat.clog 13 ((1 + 12 + 0 + 1) / (0 + 1)) - (1 + 12 + 1) = 155 := by
+  decide +kernel
+-- Lifting at the root 7 of 13 + 1: the valuation of 13 ^ 2 - 1 is 1, that of 13 ^ 14 - 1 is 2.
+example : (13 ^ 2 - 1) % 7 = 0 := by decide +kernel
+example : (13 ^ 2 - 1) % 7 ^ 2 ≠ 0 := by decide +kernel
+example : (13 ^ 14 - 1) % 7 ^ 2 = 0 := by decide +kernel
+example : (13 ^ 14 - 1) % 7 ^ 3 ≠ 0 := by decide +kernel
+
+end CheckerControls.CoreWindowControls
+
+namespace CheckerControls.ProductGapControls
+
+/-! ## Boundary values: gaps around 2 of products of t / (t - 1) -/
+
+-- The gap 1 / 2 ^ (2 ^ n - 1) is attained by 3, 5, 17: the product is 255 / 128.
+example : 2 * (2 * 4 * 16) - 3 * 5 * 17 = 1 := by decide +kernel
+example : 2 * 4 * 16 = 2 ^ (2 ^ 3 - 1) := by decide +kernel
+-- Odd members are needed: 3 / 2 * (4 / 3) = 2.
+example : 3 * 4 = 2 * (2 * 3) := by decide +kernel
+-- With the special ratio the special prime must divide no member: at 7 with exponent 1 the
+-- ratio is 8 / 7 and 8 / 7 * (3 / 2) * (7 / 6) = 2.
+example : 1 + 7 = 8 := by decide +kernel
+example : 8 * (3 * 7) = 2 * (7 * (2 * 6)) := by decide +kernel
+-- The bound 4 k ^ 2 (2 ^ (k + 2) + k + 4) + 2 on a common index prime: 54, 354, 1406, 4610
+-- for k = 1, 2, 3, 4 (the height bounds landed before give 106, 914, 4322 for k = 1, 2, 3)
+-- and 102510 for k = 7 (before: 427870).
+example : 4 * 1 ^ 2 * (2 ^ (1 + 2) + 1 + 4) + 2 = 54 := by decide +kernel
+example : 4 * 2 ^ 2 * (2 ^ (2 + 2) + 2 + 4) + 2 = 354 := by decide +kernel
+example : 4 * 3 ^ 2 * (2 ^ (3 + 2) + 3 + 4) + 2 = 1406 := by decide +kernel
+example : 4 * 4 ^ 2 * (2 ^ (4 + 2) + 4 + 4) + 2 = 4610 := by decide +kernel
+example : 4 * 7 ^ 2 * (2 ^ (7 + 2) + 7 + 4) + 2 = 102510 := by decide +kernel
+-- The height condition at k = 1: 8 * 2 ^ 8 < 3 ^ 13 - 1.
+example : 8 * 1 * 2 ^ 2 ^ (1 + 2) < 3 ^ (2 ^ (1 + 2) + 1 + 4) - 1 := by decide +kernel
+
+end CheckerControls.ProductGapControls
+
+namespace CheckerControls.CoreLevelControls
+
+/-! ## Boundary values: root levels and the full row budget -/
+
+-- The level product dominates 4 ^ t r ^ (t (t + 1)): at r = 3 for t = 1 and t = 2.
+example : 4 ^ 1 * 3 ^ (1 * (1 + 1)) ≤ (2 * 3 ^ 1 + 1) ^ 2 := by decide +kernel
+example : 4 ^ 2 * 3 ^ (2 * (2 + 1)) ≤ ((2 * 3 ^ 1 + 1) * (2 * 3 ^ 2 + 1)) ^ 2 := by
+  decide +kernel
+-- Root exponent 11 at the root 7 of 13 + 1: 4 ^ 11 * 7 ^ 132 < 4 D ^ 3 fails at D = 10 ^ 39
+-- and holds at D = 10 ^ 40.
+example : ¬ 4 ^ 11 * 7 ^ (11 * (11 + 1)) < 4 * (10 ^ 39) ^ 3 := by decide +kernel
+example : 4 ^ 11 * 7 ^ (11 * (11 + 1)) < 4 * (10 ^ 40) ^ 3 := by decide +kernel
+-- The full row budget with the single beneficial row 3 ^ 2 at 13: one further ordinary
+-- prime fits, two do not.
+example : 9 ^ 1 * 3 ^ 2 < 13 ^ (2 * 1) := by decide +kernel
+example : ¬ 9 ^ 2 * 3 ^ 2 < 13 ^ (2 * 1) := by decide +kernel
+
+end CheckerControls.CoreLevelControls

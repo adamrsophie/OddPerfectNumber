@@ -47,6 +47,10 @@
 6 Boundary values: the peel at several primes
 11 Boundary values: the possible exponents of a prime
 15 Boundary values: the checker for index cores
+16 Boundary values: row costs, short rows, packing and concentration
+13 Boundary values: the support penalty, the exponent window, the root exponent
+11 Boundary values: gaps around 2 of products of t / (t - 1)
+6 Boundary values: root levels and the full row budget
 27 Paired with engine.py: Trial division (`TwoExcEngine.findDiv`, `smallPrime`)
 13 Paired with engine.py: The prime table (`TwoExcEngine.primeB`, `PMASK`)
 31 Paired with engine.py: Orders (`TwoExcEngine.powModE`, `pfacs`, `ordOK`)
