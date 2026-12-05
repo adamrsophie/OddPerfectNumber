@@ -2249,3 +2249,42 @@ example : 4 * 1 ^ 2 * ((2 * 0 + 1 + 3) * 2 ^ (2 * 0 + 1 + 2)) + 2 = 130 := by de
 example : 17 < 130 ∧ 130 < 257 := by decide +kernel
 
 end CheckerControls.FermatSenderControls
+
+namespace CheckerControls.SpecialThirteenControls
+
+/-! ## Boundary values: a row at the special prime 13 -/
+
+-- The four roots left by the table, at the levels 1, 20, 31 and 44: the power of 13 divides
+-- x ^ 2 + x + 1 and the next power does not.
+example : 13 ∣ 3 ^ 2 + 3 + 1 ∧ ¬ 13 ^ 2 ∣ 3 ^ 2 + 3 + 1 := by decide +kernel
+example : 13 ^ 20 ∣ 14600137274456049185171 ^ 2 + 14600137274456049185171 + 1 ∧
+    ¬ 13 ^ 21 ∣ 14600137274456049185171 ^ 2 + 14600137274456049185171 + 1 := by decide +kernel
+example : 13 ^ 31 ∣ 22384066606615859143319242320402727 ^ 2 +
+      22384066606615859143319242320402727 + 1 ∧
+    ¬ 13 ^ 32 ∣ 22384066606615859143319242320402727 ^ 2 +
+      22384066606615859143319242320402727 + 1 := by decide +kernel
+example : 13 ^ 44 ∣ 6779605828531585362945329435261372873457736192243 ^ 2 +
+      6779605828531585362945329435261372873457736192243 + 1 ∧
+    ¬ 13 ^ 45 ∣ 6779605828531585362945329435261372873457736192243 ^ 2 +
+      6779605828531585362945329435261372873457736192243 + 1 := by decide +kernel
+-- The weights 19, 2, 3, 3 of these rows hold and none can be lowered by one.
+example : 13 ^ 2 ≤ 19 * 3 ^ 2 ∧ ¬ 13 ^ 2 ≤ 18 * 3 ^ 2 := by decide +kernel
+example : 13 ^ 40 ≤ 2 * 14600137274456049185171 ^ 2 ∧
+    ¬ 13 ^ 40 ≤ 1 * 14600137274456049185171 ^ 2 := by decide +kernel
+example : 13 ^ 62 ≤ 3 * 22384066606615859143319242320402727 ^ 2 ∧
+    ¬ 13 ^ 62 ≤ 2 * 22384066606615859143319242320402727 ^ 2 := by decide +kernel
+example : 13 ^ 88 ≤ 3 * 6779605828531585362945329435261372873457736192243 ^ 2 ∧
+    ¬ 13 ^ 88 ≤ 2 * 6779605828531585362945329435261372873457736192243 ^ 2 := by
+  decide +kernel
+-- The product of the weights is below the cost 7 ^ 4 of the row of 7, and above the cost
+-- 7 ^ 2 of that row alone: the row of 19 = (1 + 7 + 7 ^ 2) / 3 is needed at exponent 2.
+example : 19 * 2 * 3 * 3 < 7 ^ 4 ∧ 7 ^ 2 < 19 * 2 * 3 * 3 ∧ 1 + 7 + 7 ^ 2 = 3 * 19 := by
+  decide +kernel
+-- The rows of 7 and 19 send no 13: both have order 12 modulo 13, and their cubes are not 1.
+example : 7 ^ 3 % 13 = 5 ∧ 19 ^ 3 % 13 = 8 ∧ 7 ^ 12 % 13 = 1 ∧ 19 ^ 12 % 13 = 1 := by
+  decide +kernel
+-- The two roots at level 2 are 22 and 146; both are even.
+example : 13 ^ 2 ∣ 22 ^ 2 + 22 + 1 ∧ 13 ^ 2 ∣ 146 ^ 2 + 146 + 1 ∧ 22 + 146 + 1 = 13 ^ 2 := by
+  decide +kernel
+
+end CheckerControls.SpecialThirteenControls

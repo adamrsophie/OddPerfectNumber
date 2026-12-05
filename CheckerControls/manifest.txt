@@ -53,6 +53,7 @@
 6 Boundary values: root levels and the full row budget
 11 Boundary values: the index bound from exceptions and receivers
 9 Boundary values: senders at a Fermat special prime
+11 Boundary values: a row at the special prime 13
 27 Paired with engine.py: Trial division (`TwoExcEngine.findDiv`, `smallPrime`)
 13 Paired with engine.py: The prime table (`TwoExcEngine.primeB`, `PMASK`)
 31 Paired with engine.py: Orders (`TwoExcEngine.powModE`, `pfacs`, `ordOK`)
