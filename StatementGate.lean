@@ -7028,6 +7028,29 @@ theorem StatementGate.special_pow_thirteen_lt_of_special_exponent_le :
     ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 13 ^ a * m ^ 2 → ¬ 13 ∣ m → a ≤ 80 → 13 ^ a < m :=
   @OddPerfect.special_pow_thirteen_lt_of_special_exponent_le
 
+/-! ## Square rows when q minus 1 is three times a power of two -/
+
+theorem StatementGate.eq_or_add_add_one_eq_of_prime_pow_dvd :
+    ∀ {q v x r : ℕ}, _root_.Nat.Prime q → q ≠ 3 → q ^ v ∣ r ^ 2 + r + 1 → q ^ v ∣ x ^ 2 + x + 1
+      → r < q ^ v → x < q ^ v → x = r ∨ x + r + 1 = q ^ v :=
+  @OddPerfect.eq_or_add_add_one_eq_of_prime_pow_dvd
+
+theorem StatementGate.card_le_two_of_factorization_eq_of_lt_pow :
+    ∀ {q v : ℕ}, _root_.Nat.Prime q → q ≠ 3 → ∀ (s : Finset ℕ), (∀ p ∈ s, (p ^ 2 + p +
+      1).factorization q = v ∧ p < q ^ v) → s.card ≤ 2 :=
+  @OddPerfect.card_le_two_of_factorization_eq_of_lt_pow
+
+theorem StatementGate.exists_square_row_lt_special_pow_of_le_special_pow :
+    ∀ {N q a m k : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      q - 1 = 2 ^ k * 3 → m ≤ q ^ a → ∃ p ∈ N.primeFactors, p ≠ q ∧ N.factorization p = 2 ∧ p <
+      q ^ (p ^ 2 + p + 1).factorization q :=
+  @OddPerfect.exists_square_row_lt_special_pow_of_le_special_pow
+
+theorem StatementGate.card_square_rows_lt_special_pow_le_two :
+    ∀ {N q v : ℕ}, _root_.Nat.Prime q → q ≠ 3 → ((N.primeFactors.filter (fun p =>
+      N.factorization p = 2 ∧ (p ^ 2 + p + 1).factorization q = v ∧ p < q ^ v)).card) ≤ 2 :=
+  @OddPerfect.card_square_rows_lt_special_pow_le_two
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -8859,6 +8882,14 @@ def expected : List (Name × Name) :=
       ``OddPerfect.eightyone_le_special_exponent_thirteen_of_le_special_pow),
     (`StatementGate.special_pow_thirteen_lt_of_special_exponent_le,
       ``OddPerfect.special_pow_thirteen_lt_of_special_exponent_le),
+    (`StatementGate.eq_or_add_add_one_eq_of_prime_pow_dvd,
+      ``OddPerfect.eq_or_add_add_one_eq_of_prime_pow_dvd),
+    (`StatementGate.card_le_two_of_factorization_eq_of_lt_pow,
+      ``OddPerfect.card_le_two_of_factorization_eq_of_lt_pow),
+    (`StatementGate.exists_square_row_lt_special_pow_of_le_special_pow,
+      ``OddPerfect.exists_square_row_lt_special_pow_of_le_special_pow),
+    (`StatementGate.card_square_rows_lt_special_pow_le_two,
+      ``OddPerfect.card_square_rows_lt_special_pow_le_two),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
