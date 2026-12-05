@@ -2225,3 +2225,27 @@ example : (1 + 5) % 4 = 2 := by decide +kernel
 example : 7 * 8 = 2 * (4 * 7) := by decide +kernel
 
 end CheckerControls.ExceptionIndexControls
+
+namespace CheckerControls.FermatSenderControls
+
+/-! ## Boundary values: senders at a Fermat special prime -/
+
+-- The rows used at the special prime 5: the divisor sum of 3 ^ 4 is 11 ^ 2, and the divisor
+-- sum of 11 ^ 4 is 5 * 3221.
+example : 1 + 3 + 3 ^ 2 + 3 ^ 3 + 3 ^ 4 = 11 ^ 2 := by decide +kernel
+example : 1 + 11 + 11 ^ 2 + 11 ^ 3 + 11 ^ 4 = 5 * 3221 := by decide +kernel
+example : 11 % 5 = 1 ∧ 3221 % 5 = 1 := by decide +kernel
+-- The divisor 5 ^ 5 * 3 ^ 4 * 11 ^ 2 is abundant (divisor sum 3906 * 121 * 133), and with 5 in
+-- place of 5 ^ 5 it is not (divisor sum 6 * 121 * 133): the exponent 1 is not excluded.
+example : 2 * (5 ^ 5 * 3 ^ 4 * 11 ^ 2) < 3906 * 121 * 133 := by decide +kernel
+example : ¬ 2 * (5 * 3 ^ 4 * 11 ^ 2) < 6 * 121 * 133 := by decide +kernel
+-- The condition on q is needed for the description of the active primes: 13 - 1 is not a
+-- power of two, and 3 ^ 3 is 1 modulo 13 while 3 is not.
+example : 3 ^ 3 % 13 = 1 ∧ 3 % 13 ≠ 1 := by decide +kernel
+example : 5 - 1 = 2 ^ 2 ∧ 17 - 1 = 2 ^ 4 ∧ 257 - 1 = 2 ^ 8 ∧ 65537 - 1 = 2 ^ 16 := by
+  decide +kernel
+-- The bound at d = 0 and w = 1 is 130: below 257 and 65537, above 5 and 17.
+example : 4 * 1 ^ 2 * ((2 * 0 + 1 + 3) * 2 ^ (2 * 0 + 1 + 2)) + 2 = 130 := by decide +kernel
+example : 17 < 130 ∧ 130 < 257 := by decide +kernel
+
+end CheckerControls.FermatSenderControls
