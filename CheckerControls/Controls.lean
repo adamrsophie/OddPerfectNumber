@@ -2199,3 +2199,29 @@ example : 9 ^ 1 * 3 ^ 2 < 13 ^ (2 * 1) := by decide +kernel
 example : ¬ 9 ^ 2 * 3 ^ 2 < 13 ^ (2 * 1) := by decide +kernel
 
 end CheckerControls.CoreLevelControls
+
+namespace CheckerControls.ExceptionIndexControls
+
+/-! ## Boundary values: the index bound from exceptions and receivers -/
+
+-- The explicit exponent rests on 12 n ≤ 3 ^ (n + 1), true from n = 2 and false at n = 1.
+example : 12 * 2 ≤ 3 ^ (2 + 1) := by decide +kernel
+example : ¬ 12 * 1 ≤ 3 ^ (1 + 1) := by decide +kernel
+-- At n = 3 and w = 1 the exponent (n + 1) 2 ^ n meets the gap condition and n 2 ^ n does not.
+example : 16 * 1 * (12 * 3) ^ (2 ^ 3 - 1) < 3 ^ ((3 + 1) * 2 ^ 3) - 1 := by decide +kernel
+example : ¬ 16 * 1 * (12 * 3) ^ (2 ^ 3 - 1) < 3 ^ (3 * 2 ^ 3) - 1 := by decide +kernel
+-- The explicit bounds 4 w ^ 2 (2 E + w + 3) 2 ^ (2 E + w + 2) + 2 for (E, w) = (0, 1), (1, 1)
+-- and (0, 2).
+example : 4 * 1 ^ 2 * ((2 * 0 + 1 + 3) * 2 ^ (2 * 0 + 1 + 2)) + 2 = 130 := by decide +kernel
+example : 4 * 1 ^ 2 * ((2 * 1 + 1 + 3) * 2 ^ (2 * 1 + 1 + 2)) + 2 = 770 := by decide +kernel
+example : 4 * 2 ^ 2 * ((2 * 0 + 2 + 3) * 2 ^ (2 * 0 + 2 + 2)) + 2 = 1282 := by decide +kernel
+-- An exact component splits into two factors of the list: 13 / 9 = (3 / 2) (26 / 27).
+example : 13 * (2 * 27) = 9 * (3 * 26) := by decide +kernel
+-- Numerators: the divisor sum of 3 ^ 2 is odd, and the divisor sum of 5 is 2 modulo 4.
+example : (1 + 3 + 3 ^ 2) % 2 = 1 := by decide +kernel
+example : (1 + 5) % 4 = 2 := by decide +kernel
+-- The product over all components of a perfect number is 2, as for 28 = 4 * 7 with the
+-- quotients 7 / 4 and 8 / 7: a covered prime outside the exact part is needed.
+example : 7 * 8 = 2 * (4 * 7) := by decide +kernel
+
+end CheckerControls.ExceptionIndexControls
