@@ -443,7 +443,23 @@ theorem inv_le_abs_two_sub_prod {n : ℕ} (T : Finset ℕ) (hT : ∀ t ∈ T, 3 
   · intro s hs _
     exact epg_odd_ne s fun x hx => hM x (hs.subset hx)
 
+/-- The list form behind the two theorems above. Let `L` be a list of at most `n` pairs
+`(d, c)` of natural numbers with `d ≥ 2` and `c = d + 1` or `c = d − 1`, read as the fractions
+`c / d`. If no part `s` of `L` that contains, with each of its members, every member of `L`
+of smaller first entry has product 2, then the product over `L` differs from 2 by at least
+`1 / (2 (12 n)^(2^n − 1))`.
+
+No published source was checked; novelty not verified. -/
+theorem inv_le_abs_two_sub_list_prod (n : ℕ) (hn : 1 ≤ n) (L : List (ℕ × ℕ))
+    (hL : ∀ x ∈ L, 2 ≤ x.1 ∧ (x.2 = x.1 + 1 ∨ x.2 + 1 = x.1)) (hlen : L.length ≤ n)
+    (hgood : ∀ s : List (ℕ × ℕ), s.Subperm L → (∀ x ∈ L, ∀ y ∈ s, x.1 < y.1 → x ∈ s) →
+      (s.map fun x => (x.2 : ℚ) / x.1).prod ≠ 2) :
+    1 / (2 * (12 * (n : ℚ)) ^ (2 ^ n - 1)) ≤
+      |2 - (L.map fun x => (x.2 : ℚ) / x.1).prod| :=
+  epg_sorted_bound n hn L hL hlen hgood
+
 end OddPerfect
 
 #print axioms OddPerfect.inv_le_abs_two_sub_special_mul_prod
 #print axioms OddPerfect.inv_le_abs_two_sub_prod
+#print axioms OddPerfect.inv_le_abs_two_sub_list_prod

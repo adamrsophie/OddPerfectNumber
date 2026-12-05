@@ -901,3 +901,4 @@ import OddPerfect.CoreRootLevel
 import OddPerfect.CoreRowBudget
 import OddPerfect.PrefixProductGap
 import OddPerfect.SignedProductGap
+import OddPerfect.ExactComponentGap
