@@ -188,6 +188,8 @@ def module(k, rows):
             % (lo, hi, lo, hi, k, body, lo, hi, lo, BLOCK, BLOCK, k, k, k))
 if __name__ == '__main__':
     import os
+    if not __debug__:
+        sys.exit('refused: run without -O; the checks of this script are assert statements')
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     rows = {}; npr = nrej = 0
     for x in range(1, 10000, 2):

@@ -32,6 +32,7 @@ Counts of the tracked data: 5000 rows, 5366 entries `(q, p, f, W)`, 19356 Pratt 
   implementation of the checker (`row_ok`) that must accept every row before it is written,
   and a self test with four corrupted rows that must be refused.
   `python3 -I gen.py <outDir>`; about ten seconds; deterministic; standard library only.
+  The script refuses to run under `python3 -O`, because its checks are assert statements.
 * `rebuild.sh`: runs `gen.py` and compares the result byte for byte with a checkout.
   `bash rebuild.sh <checkout> <outDir>`.
 

@@ -163,6 +163,15 @@ def main():
     cost = [int(c) for c in sys.argv[3].split(',')]
     name = NAMES[q]
     after = sys.argv[4] if len(sys.argv) > 4 else ''
+    if not __debug__:
+        sys.exit('refused: run without -O; the checks of this script are assert statements')
+    if levels < 1:
+        sys.exit('refused: LEVELS must be positive')
+    for c in cost:
+        if c < 2 or any(c % d == 0 for d in range(2, int(c ** 0.5) + 1)):
+            sys.exit('refused: the cost number %d is not prime' % c)
+        if c == q or pow(c, 3, q) == 1:
+            sys.exit('refused: the cost prime %d has cube 0 or 1 modulo %d' % (c, q))
     assert after == '' or after in NAMES.values() and after != name
     entries, kept = classify(q, levels)
     self_check(q, entries, kept)

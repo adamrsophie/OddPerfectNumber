@@ -50,6 +50,10 @@ is proved by kernel evaluation (`decide +kernel`); the modules contain no other 
   a second implementation of the checker that must accept the table before anything is
   printed, and a self test with corrupted tables (a wrong digit; every kept root relabeled
   as a Fermat witness) that must be refused. Divisors are searched below 100000.
+  The script refuses, before any computation, a level count below 1, a cost number that
+  is not prime, and a cost prime whose cube is 0 or 1 modulo Q (the Lean module would not
+  compile with it). It also refuses to run under `python3 -O`, because its checks are
+  assert statements.
 * `rebuild.sh`: runs `gen.py` for the six tracked modules and compares the result byte for
   byte with a checkout. `bash rebuild.sh <checkout> <outDir>`.
 
