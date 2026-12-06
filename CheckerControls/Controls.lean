@@ -31,6 +31,7 @@ import OddPerfect.CommonIndexSixTables
 import OddPerfect.CommonIndexSevenGapData
 import OddPerfect.IntervalSearchAll
 import OddPerfect.IndexCoreScan
+import OddPerfect.SquareRowTable
 
 /-!
 # Checker controls
@@ -2309,3 +2310,69 @@ example : 91 ∣ 9 ^ 2 + 9 + 1 ∧ 91 ∣ 16 ^ 2 + 16 + 1 ∧ 9 + 16 + 1 ≠ 91 
 example : 3 ^ 2 + 3 + 1 = 13 ∧ 3 < 13 := by decide +kernel
 
 end CheckerControls.SpecialSquareControls
+
+namespace CheckerControls.SquareRowTableControls
+
+open OddPerfect.SquareRowTable
+
+/-! ## Boundary values: the checker for square row tables -/
+
+/-- The table of the levels 1 to 20 at the special prime 13. -/
+def t20 : List (ℕ × ℕ × ℕ) :=
+  [(3, 0, 3), (11, 2, 2), (6, 2, 2), (9, 11, 29), (7, 2, 2), (2, 2, 2), (4, 2, 2), (4, 2, 2),
+   (8, 2, 2), (8, 2, 2), (1, 3, 3), (5, 2, 2), (2, 2, 2), (10, 2, 2), (6, 2, 2), (4, 2, 2),
+   (10, 2, 2), (10, 2, 1), (12, 2, 2), (9, 0, 4)]
+
+/-- The same table with a wrong digit at level 6. -/
+def t20digit : List (ℕ × ℕ × ℕ) :=
+  [(3, 0, 3), (11, 2, 2), (6, 2, 2), (9, 11, 29), (7, 2, 2), (3, 2, 2), (4, 2, 2), (4, 2, 2),
+   (8, 2, 2), (8, 2, 2), (1, 3, 3), (5, 2, 2), (2, 2, 2), (10, 2, 2), (6, 2, 2), (4, 2, 2),
+   (10, 2, 2), (10, 2, 1), (12, 2, 2), (9, 0, 4)]
+
+/-- The same table with the kept root of level 20 marked as a Fermat witness. -/
+def t20fermat : List (ℕ × ℕ × ℕ) :=
+  [(3, 0, 3), (11, 2, 2), (6, 2, 2), (9, 11, 29), (7, 2, 2), (2, 2, 2), (4, 2, 2), (4, 2, 2),
+   (8, 2, 2), (8, 2, 2), (1, 3, 3), (5, 2, 2), (2, 2, 2), (10, 2, 2), (6, 2, 2), (4, 2, 2),
+   (10, 2, 2), (10, 2, 1), (12, 2, 2), (9, 4, 4)]
+
+/-- The kept root of level 20. -/
+def x20 : ℕ := 14600137274456049185171
+
+-- The checker accepts the table and keeps the root 3 of level 1 and one root of level 20.
+example : blockOK 13 [] t20 = true := by decide +kernel
+example : keptRoots 13 [] t20 = [(1, 3), (20, x20)] := by decide +kernel
+-- A wrong digit is refused.
+example : blockOK 13 [] t20digit = false := by decide +kernel
+-- The kept root of level 20 passes the Fermat test with base 2, so the mark 4 is refused.
+example : blockOK 13 [] t20fermat = false := by decide +kernel
+-- The other marks are refused for this root as well: even, divisor 7, root at level 21.
+example : certOK 13 (13 ^ 20) x20 2 = false ∧ certOK 13 (13 ^ 20) x20 7 = false ∧
+    certOK 13 (13 ^ 20) x20 1 = false := by decide +kernel
+-- The marks 2, 3, 4 and 1 are refused for the root 3 of level 1 (3 is not a proper divisor
+-- of itself).
+example : certOK 13 13 3 2 = false ∧ certOK 13 13 3 3 = false ∧ certOK 13 13 3 4 = false ∧
+    certOK 13 13 3 1 = false := by decide +kernel
+-- The other root of level 1 is 9 = 13 - 1 - 3, removed by the divisor 3.
+example : rootAt 13 [3] 1 false = 3 ∧ rootAt 13 [3] 1 true = 9 ∧ certOK 13 13 9 3 = true := by
+  decide +kernel
+-- The marks 2 and 4 are refused for the number 2, and the mark 4 for the number 3.
+example : certOK 7 7 2 2 = false ∧ certOK 7 7 2 4 = false ∧ certOK 13 13 3 4 = false := by
+  decide +kernel
+-- Forced prime: accepted at level 20 with nothing stripped; refused at level 1, where the
+-- cofactor of 13 in 3 ^ 2 + 3 + 1 is 1; refused when the stripped part is not a divisor.
+example : forcedOK 13 1000 (13 ^ 20) x20 1 = true ∧ forcedOK 13 1000 13 3 1 = false ∧
+    forcedOK 13 1000 (13 ^ 20) x20 2 = false := by decide +kernel
+-- The weight 2 of the root of level 20 cannot be lowered to 1.
+example : 13 ^ 40 ≤ 2 * x20 ^ 2 ∧ ¬ 13 ^ 40 ≤ x20 ^ 2 := by decide +kernel
+-- Weights: a listed prime gets its weight, every other number the weight 1.
+example : weightOf [(5, 3)] 5 = 3 ∧ weightOf [(5, 3)] 7 = 1 ∧ weightOf [] 5 = 1 := by
+  decide +kernel
+-- Special prime 13: the weights 19 and 3 of the two kept roots without a forced prime give
+-- 57, above 7 ^ 2 and below 7 ^ 4 and 19 ^ 2; this is why the row of 19 is used when the
+-- exponent of 7 is 2.
+example : 19 * 3 = 57 ∧ 7 ^ 2 < 57 ∧ 57 < 7 ^ 4 ∧ 57 < 19 ^ 2 ∧ 7 ^ 2 + 7 + 1 = 19 * 3 := by
+  decide +kernel
+-- The cubes of 7 and 19 are not 1 modulo 13, and the cube of 7 is not 1 modulo 97.
+example : 7 ^ 3 % 13 ≠ 1 ∧ 19 ^ 3 % 13 ≠ 1 ∧ 7 ^ 3 % 97 ≠ 1 := by decide +kernel
+
+end CheckerControls.SquareRowTableControls

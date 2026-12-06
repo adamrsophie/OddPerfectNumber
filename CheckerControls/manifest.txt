@@ -55,6 +55,7 @@
 9 Boundary values: senders at a Fermat special prime
 11 Boundary values: a row at the special prime 13
 6 Boundary values: square rows when q minus 1 is three times a power of two
+13 Boundary values: the checker for square row tables
 27 Paired with engine.py: Trial division (`TwoExcEngine.findDiv`, `smallPrime`)
 13 Paired with engine.py: The prime table (`TwoExcEngine.primeB`, `PMASK`)
 31 Paired with engine.py: Orders (`TwoExcEngine.powModE`, `pfacs`, `ordOK`)
