@@ -7051,6 +7051,80 @@ theorem StatementGate.card_square_rows_lt_special_pow_le_two :
       N.factorization p = 2 ∧ (p ^ 2 + p + 1).factorization q = v ∧ p < q ^ v)).card) ≤ 2 :=
   @OddPerfect.card_square_rows_lt_special_pow_le_two
 
+/-! ## Square row tables at special primes -/
+
+theorem StatementGate.factorization_sigma_eq_zero_of_cube_ne_one :
+    ∀ {q k s e : ℕ}, _root_.Nat.Prime q → q - 1 = 2 ^ k * 3 → _root_.Nat.Prime s → s ^ 3 % q ≠ 1
+      → Even e → (ArithmeticFunction.sigma 1 (s ^ e)).factorization q = 0 :=
+  @OddPerfect.SquareRowTable.factorization_sigma_eq_zero_of_cube_ne_one
+
+theorem StatementGate.dvd_of_prime_dvd_square_row :
+    ∀ {N p s : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime p → N.factorization p = 2 →
+      _root_.Nat.Prime s → s ≠ 2 → s ∣ p ^ 2 + p + 1 → s ∣ N :=
+  @OddPerfect.SquareRowTable.dvd_of_prime_dvd_square_row
+
+theorem StatementGate.square_row_of_pow_lt :
+    ∀ {N q a m k p : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → q - 1 = 2 ^ k * 3 → p ∈ N.primeFactors.erase q → p ^ N.factorization p < q ^ (2 *
+      (ArithmeticFunction.sigma 1 (p ^ N.factorization p)).factorization q) → N.factorization p
+      = 2 ∧ p < q ^ (p ^ 2 + p + 1).factorization q :=
+  @OddPerfect.SquareRowTable.square_row_of_pow_lt
+
+theorem StatementGate.special_pow_lt_of_weights :
+    ∀ {N q a m s W : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ∀ (w : ℕ → ℕ), (∀ p ∈ N.primeFactors.erase q, q ^ (2 * (ArithmeticFunction.sigma 1
+      (p ^ N.factorization p)).factorization q) ≤ w p * p ^ N.factorization p) → (∏ p ∈
+      N.primeFactors.erase q, w p ≤ W) → s ∈ N.primeFactors.erase q → (ArithmeticFunction.sigma
+      1 (s ^ N.factorization s)).factorization q = 0 → w s = 1 → W < s ^ N.factorization s →
+      q ^ a < m :=
+  @OddPerfect.SquareRowTable.special_pow_lt_of_weights
+
+theorem StatementGate.even_factorization_of_mem_erase :
+    ∀ {N q a m p : ℕ}, _root_.Nat.Prime q → N = q ^ a * m ^ 2 → p ∈ N.primeFactors.erase q →
+      Even (N.factorization p) ∧ 2 ≤ N.factorization p :=
+  @OddPerfect.SquareRowTable.even_factorization_of_mem_erase
+
+theorem StatementGate.odd_special_exponent :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      Odd a :=
+  @OddPerfect.SquareRowTable.odd_special_exponent
+
+theorem StatementGate.mem_erase_of_dvd_succ :
+    ∀ {N q a m t : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      _root_.Nat.Prime t → t ≠ 2 → t ∣ q + 1 → t ∈ N.primeFactors.erase q :=
+  @OddPerfect.SquareRowTable.mem_erase_of_dvd_succ
+
+theorem StatementGate.succ_le_special_exponent_of_square_row :
+    ∀ {N q a m p V : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → _root_.Nat.Prime p → N.factorization p = 2 → q ^ (V + 1) ∣ p ^ 2 + p + 1 → V + 1 ≤ a :=
+  @OddPerfect.SquareRowTable.succ_le_special_exponent_of_square_row
+
+theorem StatementGate.exists_row_thirteen_pow_2049_dvd_of_le_special_pow :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 13 ^ a * m ^ 2 → ¬ 13 ∣ m → m ≤ 13 ^ a → ∃ p ∈
+      N.primeFactors, N.factorization p = 2 ∧ 13 ^ 2049 ∣ p ^ 2 + p + 1 :=
+  @OddPerfect.exists_row_thirteen_pow_2049_dvd_of_le_special_pow
+
+theorem StatementGate.special_exponent_thirteen_ge_2049_of_le_special_pow :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 13 ^ a * m ^ 2 → ¬ 13 ∣ m → m ≤ 13 ^ a → 2049 ≤ a :=
+  @OddPerfect.special_exponent_thirteen_ge_2049_of_le_special_pow
+
+theorem StatementGate.special_pow_thirteen_lt_of_special_exponent_le_2048 :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 13 ^ a * m ^ 2 → ¬ 13 ∣ m → a ≤ 2048 → 13 ^ a < m :=
+  @OddPerfect.special_pow_thirteen_lt_of_special_exponent_le_2048
+
+theorem StatementGate.exists_row_ninetyseven_pow_1025_dvd_of_le_special_pow :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 97 ^ a * m ^ 2 → ¬ 97 ∣ m → m ≤ 97 ^ a → ∃ p ∈
+      N.primeFactors, N.factorization p = 2 ∧ 97 ^ 1025 ∣ p ^ 2 + p + 1 :=
+  @OddPerfect.exists_row_ninetyseven_pow_1025_dvd_of_le_special_pow
+
+theorem StatementGate.special_exponent_ninetyseven_ge_1025_of_le_special_pow :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 97 ^ a * m ^ 2 → ¬ 97 ∣ m → m ≤ 97 ^ a → 1025 ≤ a :=
+  @OddPerfect.special_exponent_ninetyseven_ge_1025_of_le_special_pow
+
+theorem StatementGate.special_pow_ninetyseven_lt_of_special_exponent_le_1024 :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 97 ^ a * m ^ 2 → ¬ 97 ∣ m → a ≤ 1024 → 97 ^ a < m :=
+  @OddPerfect.special_pow_ninetyseven_lt_of_special_exponent_le_1024
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -8890,6 +8964,31 @@ def expected : List (Name × Name) :=
       ``OddPerfect.exists_square_row_lt_special_pow_of_le_special_pow),
     (`StatementGate.card_square_rows_lt_special_pow_le_two,
       ``OddPerfect.card_square_rows_lt_special_pow_le_two),
+    (`StatementGate.factorization_sigma_eq_zero_of_cube_ne_one,
+      ``OddPerfect.SquareRowTable.factorization_sigma_eq_zero_of_cube_ne_one),
+    (`StatementGate.dvd_of_prime_dvd_square_row,
+      ``OddPerfect.SquareRowTable.dvd_of_prime_dvd_square_row),
+    (`StatementGate.square_row_of_pow_lt, ``OddPerfect.SquareRowTable.square_row_of_pow_lt),
+    (`StatementGate.special_pow_lt_of_weights,
+      ``OddPerfect.SquareRowTable.special_pow_lt_of_weights),
+    (`StatementGate.even_factorization_of_mem_erase,
+      ``OddPerfect.SquareRowTable.even_factorization_of_mem_erase),
+    (`StatementGate.odd_special_exponent, ``OddPerfect.SquareRowTable.odd_special_exponent),
+    (`StatementGate.mem_erase_of_dvd_succ, ``OddPerfect.SquareRowTable.mem_erase_of_dvd_succ),
+    (`StatementGate.succ_le_special_exponent_of_square_row,
+      ``OddPerfect.SquareRowTable.succ_le_special_exponent_of_square_row),
+    (`StatementGate.exists_row_thirteen_pow_2049_dvd_of_le_special_pow,
+      ``OddPerfect.exists_row_thirteen_pow_2049_dvd_of_le_special_pow),
+    (`StatementGate.special_exponent_thirteen_ge_2049_of_le_special_pow,
+      ``OddPerfect.special_exponent_thirteen_ge_2049_of_le_special_pow),
+    (`StatementGate.special_pow_thirteen_lt_of_special_exponent_le_2048,
+      ``OddPerfect.special_pow_thirteen_lt_of_special_exponent_le_2048),
+    (`StatementGate.exists_row_ninetyseven_pow_1025_dvd_of_le_special_pow,
+      ``OddPerfect.exists_row_ninetyseven_pow_1025_dvd_of_le_special_pow),
+    (`StatementGate.special_exponent_ninetyseven_ge_1025_of_le_special_pow,
+      ``OddPerfect.special_exponent_ninetyseven_ge_1025_of_le_special_pow),
+    (`StatementGate.special_pow_ninetyseven_lt_of_special_exponent_le_1024,
+      ``OddPerfect.special_pow_ninetyseven_lt_of_special_exponent_le_1024),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
