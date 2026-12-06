@@ -7155,6 +7155,36 @@ theorem StatementGate.special_pow_sevensixtynine_lt_of_special_exponent_le_1024 
       m :=
   @OddPerfect.special_pow_sevensixtynine_lt_of_special_exponent_le_1024
 
+theorem StatementGate.exists_row_q12289_pow_513_dvd_of_le_special_pow :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 12289 ^ a * m ^ 2 → ¬ 12289 ∣ m → m ≤ 12289 ^ a → ∃
+      p ∈ N.primeFactors, N.factorization p = 2 ∧ 12289 ^ 513 ∣ p ^ 2 + p + 1 :=
+  @OddPerfect.exists_row_q12289_pow_513_dvd_of_le_special_pow
+
+theorem StatementGate.special_exponent_q12289_ge_513_of_le_special_pow :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 12289 ^ a * m ^ 2 → ¬ 12289 ∣ m → m ≤ 12289 ^ a →
+      513 ≤ a :=
+  @OddPerfect.special_exponent_q12289_ge_513_of_le_special_pow
+
+theorem StatementGate.special_pow_q12289_lt_of_special_exponent_le_512 :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 12289 ^ a * m ^ 2 → ¬ 12289 ∣ m → a ≤ 512 →
+      12289 ^ a < m :=
+  @OddPerfect.special_pow_q12289_lt_of_special_exponent_le_512
+
+theorem StatementGate.exists_row_q786433_pow_513_dvd_of_le_special_pow :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 786433 ^ a * m ^ 2 → ¬ 786433 ∣ m → m ≤ 786433 ^ a
+      → ∃ p ∈ N.primeFactors, N.factorization p = 2 ∧ 786433 ^ 513 ∣ p ^ 2 + p + 1 :=
+  @OddPerfect.exists_row_q786433_pow_513_dvd_of_le_special_pow
+
+theorem StatementGate.special_exponent_q786433_ge_513_of_le_special_pow :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 786433 ^ a * m ^ 2 → ¬ 786433 ∣ m → m ≤ 786433 ^ a
+      → 513 ≤ a :=
+  @OddPerfect.special_exponent_q786433_ge_513_of_le_special_pow
+
+theorem StatementGate.special_pow_q786433_lt_of_special_exponent_le_512 :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 786433 ^ a * m ^ 2 → ¬ 786433 ∣ m → a ≤ 512 →
+      786433 ^ a < m :=
+  @OddPerfect.special_pow_q786433_lt_of_special_exponent_le_512
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -9031,6 +9061,18 @@ def expected : List (Name × Name) :=
       ``OddPerfect.special_exponent_sevensixtynine_ge_1025_of_le_special_pow),
     (`StatementGate.special_pow_sevensixtynine_lt_of_special_exponent_le_1024,
       ``OddPerfect.special_pow_sevensixtynine_lt_of_special_exponent_le_1024),
+    (`StatementGate.exists_row_q12289_pow_513_dvd_of_le_special_pow,
+      ``OddPerfect.exists_row_q12289_pow_513_dvd_of_le_special_pow),
+    (`StatementGate.special_exponent_q12289_ge_513_of_le_special_pow,
+      ``OddPerfect.special_exponent_q12289_ge_513_of_le_special_pow),
+    (`StatementGate.special_pow_q12289_lt_of_special_exponent_le_512,
+      ``OddPerfect.special_pow_q12289_lt_of_special_exponent_le_512),
+    (`StatementGate.exists_row_q786433_pow_513_dvd_of_le_special_pow,
+      ``OddPerfect.exists_row_q786433_pow_513_dvd_of_le_special_pow),
+    (`StatementGate.special_exponent_q786433_ge_513_of_le_special_pow,
+      ``OddPerfect.special_exponent_q786433_ge_513_of_le_special_pow),
+    (`StatementGate.special_pow_q786433_lt_of_special_exponent_le_512,
+      ``OddPerfect.special_pow_q786433_lt_of_special_exponent_le_512),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
