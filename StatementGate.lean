@@ -7371,6 +7371,59 @@ theorem StatementGate.pow_eleven_lt_of_le_special_pow :
       q ^ (N.factorization z + 1).factorization q - 1))) ^ 34 :=
   @OddPerfect.pow_eleven_lt_of_le_special_pow
 
+theorem StatementGate.sq_add_add_one_ne_three_pow_mul_pow_mul_pow :
+    ∀ (x a b c : ℕ), 1 ≤ c → x ^ 2 + x + 1 ≠ 3 ^ a * 97 ^ b * 193 ^ c :=
+  @OddPerfect.sq_add_add_one_ne_three_pow_mul_pow_mul_pow
+
+theorem StatementGate.exists_prime_dvd_sq_add_add_one_of_oneninetythree_dvd :
+    ∀ {x : ℕ}, 193 ∣ x ^ 2 + x + 1 → ∃ r, _root_.Nat.Prime r ∧ r ∣ x ^ 2 + x + 1 ∧ r ≠ 3 ∧ r ≠
+      97 ∧ r ≠ 193 :=
+  @OddPerfect.exists_prime_dvd_sq_add_add_one_of_oneninetythree_dvd
+
+theorem StatementGate.exists_prime_dvd_of_square_row_oneninetythree :
+    ∀ {N p : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime p → N.factorization p = 2 → 193 ∣ p ^ 2
+      + p + 1 → ∃ r, _root_.Nat.Prime r ∧ r ∣ N ∧ r ∣ p ^ 2 + p + 1 ∧ r ≠ 3 ∧ r ≠ 97 ∧ r ≠ 193 :=
+  @OddPerfect.exists_prime_dvd_of_square_row_oneninetythree
+
+theorem StatementGate.exists_row_and_prime_oneninetythree_of_le_special_pow :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 193 ^ a * m ^ 2 → ¬ 193 ∣ m → m ≤ 193 ^ a → ∃ p ∈
+      N.primeFactors, N.factorization p = 2 ∧ 193 ^ 1025 ∣ p ^ 2 + p + 1 ∧ ∃ r, _root_.Nat.Prime
+      r ∧ r ∣ N ∧ r ∣ p ^ 2 + p + 1 ∧ r ≠ 3 ∧ r ≠ 97 ∧ r ≠ 193 :=
+  @OddPerfect.exists_row_and_prime_oneninetythree_of_le_special_pow
+
+theorem StatementGate.special_pow_pow_le_prime_pow_of_mod_three :
+    ∀ {N q k r : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → q - 1 = 2 ^ k * 3 → ¬ 3 ∣ N → r
+      ∈ N.primeFactors.erase q → r % 3 = 1 → Even (N.factorization r) → (q ^ (2 *
+      (ArithmeticFunction.sigma 1 (r ^ N.factorization r)).factorization q)) ^ ((q - 1) / 2) ≤
+      r ^ N.factorization r :=
+  @OddPerfect.special_pow_pow_le_prime_pow_of_mod_three
+
+theorem StatementGate.exists_strong_square_row_of_le_special_pow :
+    ∀ {N q a m k : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      q - 1 = 2 ^ k * 3 → ¬ 3 ∣ N → m ≤ q ^ a → ∃ p ∈ N.primeFactors, N.factorization p = 2 ∧ p
+      % 3 = 2 ∧ p ^ (4 * q - 8) < (q ^ (p ^ 2 + p + 1).factorization q) ^ (3 * q - 5) :=
+  @OddPerfect.exists_strong_square_row_of_le_special_pow
+
+theorem StatementGate.not_three_dvd_of_special_sevensixtynine :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 769 ^ a * m ^ 2 → ¬ 769 ∣ m → ¬ 3 ∣ N :=
+  @OddPerfect.not_three_dvd_of_special_sevensixtynine
+
+theorem StatementGate.exists_strong_square_row_sevensixtynine_of_le_special_pow :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 769 ^ a * m ^ 2 → ¬ 769 ∣ m → m ≤ 769 ^ a → ∃ p ∈
+      N.primeFactors, N.factorization p = 2 ∧ p % 3 = 2 ∧ p ^ 3068 < (769 ^ (p ^ 2 + p +
+      1).factorization 769) ^ 2302 :=
+  @OddPerfect.exists_strong_square_row_sevensixtynine_of_le_special_pow
+
+theorem StatementGate.exists_row_sevensixtynine_pow_1174183_dvd_of_le_special_pow :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 769 ^ a * m ^ 2 → ¬ 769 ∣ m → m ≤ 769 ^ a → ∃ p ∈
+      N.primeFactors, N.factorization p = 2 ∧ p % 3 = 2 ∧ 769 ^ 1174183 ∣ p ^ 2 + p + 1 :=
+  @OddPerfect.exists_row_sevensixtynine_pow_1174183_dvd_of_le_special_pow
+
+theorem StatementGate.le_special_exponent_sevensixtynine_of_le_special_pow :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 769 ^ a * m ^ 2 → ¬ 769 ∣ m → m ≤ 769 ^ a → 1174183
+      ≤ a :=
+  @OddPerfect.le_special_exponent_sevensixtynine_of_le_special_pow
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -9303,6 +9356,26 @@ def expected : List (Name × Name) :=
     (`StatementGate.thirty_three_mul_lt_of_le_special_pow,
       ``OddPerfect.thirty_three_mul_lt_of_le_special_pow),
     (`StatementGate.pow_eleven_lt_of_le_special_pow, ``OddPerfect.pow_eleven_lt_of_le_special_pow),
+    (`StatementGate.sq_add_add_one_ne_three_pow_mul_pow_mul_pow,
+      ``OddPerfect.sq_add_add_one_ne_three_pow_mul_pow_mul_pow),
+    (`StatementGate.exists_prime_dvd_sq_add_add_one_of_oneninetythree_dvd,
+      ``OddPerfect.exists_prime_dvd_sq_add_add_one_of_oneninetythree_dvd),
+    (`StatementGate.exists_prime_dvd_of_square_row_oneninetythree,
+      ``OddPerfect.exists_prime_dvd_of_square_row_oneninetythree),
+    (`StatementGate.exists_row_and_prime_oneninetythree_of_le_special_pow,
+      ``OddPerfect.exists_row_and_prime_oneninetythree_of_le_special_pow),
+    (`StatementGate.special_pow_pow_le_prime_pow_of_mod_three,
+      ``OddPerfect.special_pow_pow_le_prime_pow_of_mod_three),
+    (`StatementGate.exists_strong_square_row_of_le_special_pow,
+      ``OddPerfect.exists_strong_square_row_of_le_special_pow),
+    (`StatementGate.not_three_dvd_of_special_sevensixtynine,
+      ``OddPerfect.not_three_dvd_of_special_sevensixtynine),
+    (`StatementGate.exists_strong_square_row_sevensixtynine_of_le_special_pow,
+      ``OddPerfect.exists_strong_square_row_sevensixtynine_of_le_special_pow),
+    (`StatementGate.exists_row_sevensixtynine_pow_1174183_dvd_of_le_special_pow,
+      ``OddPerfect.exists_row_sevensixtynine_pow_1174183_dvd_of_le_special_pow),
+    (`StatementGate.le_special_exponent_sevensixtynine_of_le_special_pow,
+      ``OddPerfect.le_special_exponent_sevensixtynine_of_le_special_pow),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
