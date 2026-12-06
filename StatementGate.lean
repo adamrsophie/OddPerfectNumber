@@ -7320,6 +7320,57 @@ theorem StatementGate.indexCore_mul_prod_layers_pow_le_sq_of_pred_two_pow :
       1)) ^ (q - 1) ≤ m ^ 2 :=
   @OddPerfect.indexCore_mul_prod_layers_pow_le_sq_of_pred_two_pow
 
+theorem StatementGate.prod_mul_pow_card_sub_le_prod :
+    ∀ {C L : Finset ℕ}, ∀ {M : ℕ}, (∀ x ∈ C, 0 < x ∧ x ≤ M) → (∀ x ∈ L, x ∈ C ∨ M ≤ x) → C.card
+      ≤ L.card → (∏ x ∈ C, x) * M ^ (L.card - C.card) ≤ ∏ x ∈ L, x :=
+  @OddPerfect.prod_mul_pow_card_sub_le_prod
+
+theorem StatementGate.exists_layer_finset_indexCore :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → ∃
+      L : Finset ℕ, L.card = a - (ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1)))).factorization q ∧ (∀ x ∈ L, x % (2 * q) = 1 ∧ ∃ p k, _root_.Nat.Prime p ∧ _root_.Odd
+      k ∧ x = p ^ k) ∧ (∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1)) * (∏ x ∈ L, x) ^ (q - 1) ≤ m ^ 2 :=
+  @OddPerfect.exists_layer_finset_indexCore
+
+theorem StatementGate.exists_layer_finset_lt_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → m
+      ≤ q ^ a → ∃ L : Finset ℕ, L.card = a - (ArithmeticFunction.sigma 1 ((∏ z ∈
+      N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1)))).factorization q ∧ (∀ x ∈ L, x % (2 * q) = 1 ∧ ∃ p k,
+      _root_.Nat.Prime p ∧ _root_.Odd k ∧ x = p ^ k) ∧ q ^ (ArithmeticFunction.sigma 1 ((∏ z ∈
+      N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1)))).factorization q * (∏ x ∈ L, x) ^ (q - 1) < 2 * q ^ (2 * a) :=
+  @OddPerfect.exists_layer_finset_lt_of_le_special_pow
+
+theorem StatementGate.le_factorization_sigma_indexCore_of_square_row :
+    ∀ {N q p V : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → q ≠ 3 → _root_.Nat.Prime p →
+      N.factorization p = 2 → q ^ V ∣ p ^ 2 + p + 1 → V ≤ (ArithmeticFunction.sigma 1 ((∏ z ∈
+      N.primeFactors.erase q, z ^ ((N.factorization z + 1) / q ^ (N.factorization z +
+      1).factorization q - 1)))).factorization q :=
+  @OddPerfect.le_factorization_sigma_indexCore_of_square_row
+
+theorem StatementGate.thirty_four_mul_sub_lt_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → m
+      ≤ q ^ a → 34 * (a - (ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1)))).factorization q) < a :=
+  @OddPerfect.thirty_four_mul_sub_lt_of_le_special_pow
+
+theorem StatementGate.thirty_three_mul_lt_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → m
+      ≤ q ^ a → 33 * a < 34 * (ArithmeticFunction.sigma 1 ((∏ z ∈ N.primeFactors.erase q,
+      z ^ ((N.factorization z + 1) / q ^ (N.factorization z + 1).factorization q -
+      1)))).factorization q :=
+  @OddPerfect.thirty_three_mul_lt_of_le_special_pow
+
+theorem StatementGate.pow_eleven_lt_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → m
+      ≤ q ^ a → N ^ 11 < (2 * (∏ z ∈ N.primeFactors.erase q, z ^ ((N.factorization z + 1) /
+      q ^ (N.factorization z + 1).factorization q - 1))) ^ 34 :=
+  @OddPerfect.pow_eleven_lt_of_le_special_pow
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -9241,6 +9292,17 @@ def expected : List (Name × Name) :=
       ``OddPerfect.special_pow_mul_prod_layers_pow_lt_of_le_special_pow),
     (`StatementGate.indexCore_mul_prod_layers_pow_le_sq_of_pred_two_pow,
       ``OddPerfect.indexCore_mul_prod_layers_pow_le_sq_of_pred_two_pow),
+    (`StatementGate.prod_mul_pow_card_sub_le_prod, ``OddPerfect.prod_mul_pow_card_sub_le_prod),
+    (`StatementGate.exists_layer_finset_indexCore, ``OddPerfect.exists_layer_finset_indexCore),
+    (`StatementGate.exists_layer_finset_lt_of_le_special_pow,
+      ``OddPerfect.exists_layer_finset_lt_of_le_special_pow),
+    (`StatementGate.le_factorization_sigma_indexCore_of_square_row,
+      ``OddPerfect.le_factorization_sigma_indexCore_of_square_row),
+    (`StatementGate.thirty_four_mul_sub_lt_of_le_special_pow,
+      ``OddPerfect.thirty_four_mul_sub_lt_of_le_special_pow),
+    (`StatementGate.thirty_three_mul_lt_of_le_special_pow,
+      ``OddPerfect.thirty_three_mul_lt_of_le_special_pow),
+    (`StatementGate.pow_eleven_lt_of_le_special_pow, ``OddPerfect.pow_eleven_lt_of_le_special_pow),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
