@@ -910,3 +910,5 @@ import OddPerfect.SpecialThirteenRow
 import OddPerfect.SpecialSquareRow
 import OddPerfect.SquareRowTable
 import OddPerfect.SquareRowLevels
+import OddPerfect.SquareRowThirteenData
+import OddPerfect.SpecialThirteenDeep
