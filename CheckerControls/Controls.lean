@@ -32,6 +32,7 @@ import OddPerfect.CommonIndexSevenGapData
 import OddPerfect.IntervalSearchAll
 import OddPerfect.IndexCoreScan
 import OddPerfect.SquareRowTable
+import OddPerfect.StrongRowBlocks
 
 /-!
 # Checker controls
@@ -2376,3 +2377,45 @@ example : 19 * 3 = 57 ∧ 7 ^ 2 < 57 ∧ 57 < 7 ^ 4 ∧ 57 < 19 ^ 2 ∧ 7 ^ 2 + 
 example : 7 ^ 3 % 13 ≠ 1 ∧ 19 ^ 3 % 13 ≠ 1 ∧ 7 ^ 3 % 97 ≠ 1 := by decide +kernel
 
 end CheckerControls.SquareRowTableControls
+
+namespace CheckerControls.RowBlocksControls
+
+open OddPerfect.RowBlocks
+
+/-! ## Boundary values: the block checker for strong square rows -/
+
+-- The least root of X^2 + X + 1 modulo 769 is 360; the candidate roots of the levels 1 and 2
+-- are 360 and 286428, and 286428 is a root modulo 769^2.
+example : baseRoot 769 = 360 ∧ root 769 1 = 360 ∧ root 769 2 = 286428 ∧
+    (286428 ^ 2 + 286428 + 1) % 769 ^ 2 = 0 := by decide +kernel
+-- The first three blocks for 769 with the exponents 3068 and 2302 are accepted and end at
+-- level 3. An empty list from level 5 ends at level 4.
+example : blocksOK 769 3068 2302 1 [(1, 8), (2, 18), (3, 27)] = true ∧
+    blocksEnd 1 [(1, 8), (2, 18), (3, 27)] = 3 ∧ blocksEnd 5 [] = 4 := by decide +kernel
+-- The block from level 5 with L = 46 is accepted with the end 6 and refused with the end 7.
+example : blockOK 769 3068 2302 5 6 46 = true ∧ blockOK 769 3068 2302 5 7 46 = false := by
+  decide +kernel
+-- The same block is refused with L = 47.
+example : blockOK 769 3068 2302 5 6 47 = false := by decide +kernel
+-- Modulus 769, end 1, L = 8: the number 361 is not a root and is refused; the two roots 360
+-- and 408 are accepted.
+example : blockTest 3068 2302 769 1 8 769 361 = false ∧
+    blockTest 3068 2302 769 1 8 769 360 = true ∧
+    blockTest 3068 2302 769 1 8 769 408 = true := by decide +kernel
+-- With the root 360: L = 9 is refused (2^9 = 512 exceeds 360), and the end 2 with L = 8 is
+-- refused (769^2 exceeds 2^10, where 10 = 3068 * 8 / 2302).
+example : blockTest 3068 2302 769 1 9 769 360 = false ∧
+    blockTest 3068 2302 769 2 8 769 360 = false ∧ 3068 * 8 / 2302 = 10 ∧ 360 < 2 ^ 9 ∧
+    2 ^ 10 < 769 ^ 2 := by decide +kernel
+-- A list with a gap is refused (the block from level 2 is refused with L = 27), and so is a
+-- block whose end is below its first level.
+example : blocksOK 769 3068 2302 1 [(1, 8), (3, 27)] = false ∧
+    blocksOK 769 3068 2302 2 [(1, 8)] = false := by decide +kernel
+-- Special prime 13 with the exponents 44 and 34: level 1 is refused for every L from 0 to 4.
+-- The candidate root is 3, and 3^2 + 3 + 1 = 13 with 3^44 < 13^34.
+example : (List.range 5).all (fun L => blockOK 13 44 34 1 1 L == false) = true ∧
+    root 13 1 = 3 ∧ 3 ^ 2 + 3 + 1 = 13 ∧ 3 ^ 44 < 13 ^ 34 := by decide +kernel
+-- The exponents used for 769 are 4 * 769 - 8 and 3 * 769 - 5.
+example : 4 * 769 - 8 = 3068 ∧ 3 * 769 - 5 = 2302 := by decide
+
+end CheckerControls.RowBlocksControls
