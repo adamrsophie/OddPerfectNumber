@@ -908,3 +908,5 @@ import OddPerfect.SpecialIndexBound
 import OddPerfect.FermatSpecialSender
 import OddPerfect.SpecialThirteenRow
 import OddPerfect.SpecialSquareRow
+import OddPerfect.SquareRowTable
+import OddPerfect.SquareRowLevels
