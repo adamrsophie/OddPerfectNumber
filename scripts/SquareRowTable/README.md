@@ -26,6 +26,12 @@ The tracked modules:
 |---|---:|---:|---|
 | `OddPerfect/SquareRowThirteenData.lean` | 13 | 1 to 2048 | 8 (1, 20, 31, 44, 80, 325, 480, 1090) |
 | `OddPerfect/SquareRowNinetySevenData.lean` | 97 | 1 to 1024 | 4 (1, 110, 333, 822) |
+| `OddPerfect/SquareRowOneNinetyThreeData.lean` | 193 | 1 to 1024 | 1 (810) |
+| `OddPerfect/SquareRowSevenSixtyNineData.lean` | 769 | 1 to 1024 | 4 (5, 13, 99, 334) |
+
+A data module other than the first imports the one before it in this list. Nothing of the
+imported module is used: the import makes a build evaluate one table at a time, because each
+evaluation holds several gigabytes of memory (5 to 8 measured).
 
 Besides the table a module holds, for every kept root x at level v, an integer weight w with
 q^(2v) <= w x^2, and for some kept roots a stripped part c such that the cofactor
@@ -37,18 +43,20 @@ is proved by kernel evaluation (`decide +kernel`); the modules contain no other 
 ## Files
 
 * `gen.py`: computes a table from scratch and prints the module.
-  `python3 -I gen.py Q LEVELS COST_PRIMES`; standard library only; deterministic. It contains
+  `python3 -I gen.py Q LEVELS COST_PRIMES [AFTER]`; standard library only; deterministic.
+  AFTER names the data module to import for the build order. The script contains
   a second implementation of the checker that must accept the table before anything is
   printed, and a self test with corrupted tables (a wrong digit; every kept root relabeled
   as a Fermat witness) that must be refused. Divisors are searched below 100000.
-* `rebuild.sh`: runs `gen.py` for the two tracked modules and compares the result byte for
+* `rebuild.sh`: runs `gen.py` for the four tracked modules and compares the result byte for
   byte with a checkout. `bash rebuild.sh <checkout> <outDir>`.
 
 ## Limits
 
 The tables cover the stated levels only. Levels above 2048 for q = 13 and above 1024 for
-q = 97 are not covered, and no special prime is excluded by a table: the theorems built on
-them (`OddPerfect/SpecialThirteenDeep.lean`, `OddPerfect/SpecialNinetySevenRow.lean`) say
+q = 97, 193 and 769 are not covered, and no special prime is excluded by a table: the
+theorems built on them (`OddPerfect/SpecialThirteenDeep.lean`,
+`OddPerfect/SpecialNinetySevenRow.lean`, `OddPerfect/SpecialSquareRowMore.lean`) say
 that a row above the table exists when m <= q^a. The search bound 100000 for divisors and
 the bound 1000 for the forced prime are choices of the generator; other choices give other
 valid tables.

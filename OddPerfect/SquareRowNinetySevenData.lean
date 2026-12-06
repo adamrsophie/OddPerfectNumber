@@ -1,4 +1,6 @@
 import OddPerfect.SquareRowTable
+-- Build order only (one table evaluation at a time): nothing of the next import is used.
+import OddPerfect.SquareRowThirteenData
 
 /-! # Square rows at the special prime 97: the table for the levels 1 to 1024
 

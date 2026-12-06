@@ -914,3 +914,5 @@ import OddPerfect.SquareRowThirteenData
 import OddPerfect.SpecialThirteenDeep
 import OddPerfect.SquareRowNinetySevenData
 import OddPerfect.SpecialNinetySevenRow
+import OddPerfect.SquareRowOneNinetyThreeData
+import OddPerfect.SquareRowSevenSixtyNineData

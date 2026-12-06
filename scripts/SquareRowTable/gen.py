@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Table data for the square rows at a special prime q with q - 1 = 3 * 2^k.
 
-Usage: python3 gen.py Q LEVELS COST_PRIMES > OddPerfect/SquareRow<Name>Data.lean
+Usage: python3 gen.py Q LEVELS COST_PRIMES [AFTER] > OddPerfect/SquareRow<Name>Data.lean
   Q            the special prime (13, 97, 193 or 769)
   LEVELS       number of levels V; the table covers the levels 1 to V
   COST_PRIMES  comma separated primes used by the proof module for the rows without a
                forced prime (for example 7,19)
+  AFTER        optional: the name part of another data module (for example Thirteen); the
+               output imports it so that a build evaluates one table at a time (each
+               evaluation holds several gigabytes); nothing of that module is used
 
 For every level v the two roots of x^2 + x + 1 modulo q^v below q^v get a certificate in the
 format of OddPerfect.SquareRowTable.certOK: 0 kept, 1 a root at the next level, 2 even,
@@ -156,11 +159,16 @@ def main():
     q, levels = int(sys.argv[1]), int(sys.argv[2])
     cost = [int(c) for c in sys.argv[3].split(',')]
     name = NAMES[q]
+    after = sys.argv[4] if len(sys.argv) > 4 else ''
+    assert after == '' or after in NAMES.values() and after != name
     entries, kept = classify(q, levels)
     self_check(q, entries, kept)
     root = lambda v, conj: 'rootAt %d digs %d %s' % (q, v, 'true' if conj else 'false')
     nb = (len(entries) + BLOCK - 1) // BLOCK
-    o = ['import OddPerfect.SquareRowTable', '',
+    order = ['-- Build order only (one table evaluation at a time): nothing of the next import'
+             ' is used.',
+             'import OddPerfect.SquareRow%sData' % after] if after else []
+    o = ['import OddPerfect.SquareRowTable'] + order + ['',
          '/-! # Square rows at the special prime %d: the table for the levels 1 to %d'
          % (q, levels),
          '',
