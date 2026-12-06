@@ -24,7 +24,8 @@ import sys
 from math import gcd
 
 LIMIT, BOUND, BLOCK = 100000, 1000, 128
-NAMES = {13: 'Thirteen', 97: 'NinetySeven', 193: 'OneNinetyThree', 769: 'SevenSixtyNine'}
+NAMES = {13: 'Thirteen', 97: 'NinetySeven', 193: 'OneNinetyThree', 769: 'SevenSixtyNine',
+         12289: 'Q12289', 786433: 'Q786433'}
 
 
 def sieve(n):
@@ -60,7 +61,9 @@ def classify(q, levels):
     for v in range(1, levels + 1):
         d = r
         if v > 1:
-            d = next(d for d in range(q) if f(r + d * t) % (t * q) == 0)
+            # the next digit by one Newton step: f(r + d t) = f(r) + d t (2 r + 1) mod t q
+            d = -(f(r) // t) * pow(2 * r + 1, -1, q) % q
+            assert f(r + d * t) % (t * q) == 0
             r, t = r + d * t, t * q
         codes = []
         for conj, x in enumerate((r, t - 1 - r)):
