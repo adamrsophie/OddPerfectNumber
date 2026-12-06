@@ -920,3 +920,5 @@ import OddPerfect.SpecialSquareRowMore
 import OddPerfect.SquareRowQ12289Data
 import OddPerfect.SquareRowQ786433Data
 import OddPerfect.SpecialSquareRowLarge
+import OddPerfect.IndexCoreSink
+import OddPerfect.IndexCoreOneSender
