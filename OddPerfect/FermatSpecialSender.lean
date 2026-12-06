@@ -21,6 +21,10 @@ The value a = 1 also follows from `factorization_five_eq_one_of_eleven` in `Radi
 
 Statements about a hypothetical odd perfect number; no special prime is excluded and
 neither ω(D) nor a is bounded. No published source was checked; novelty not verified.
+
+Note on the list in the setting: 5, 17, 257 and 65537 are examples. No statement of this
+library says that the list is complete, and the theorems of this module assume only that
+q - 1 is a power of two.
 -/
 
 open ArithmeticFunction

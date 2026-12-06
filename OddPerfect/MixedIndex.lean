@@ -13,6 +13,12 @@ The published theorem of Fletcher, Nielsen and Ochem (Math. Comp. 81, 2012) excl
 where every ordinary index is divisible by `3` or by `5`; the family here also allows indices
 divisible by `7` only, under the extra conditions `v_3(N) = 2` and `v_5(N) = 1`. Whether this
 case is new has not been verified against the literature.
+
+Correction to the paragraph above: the Main Theorem of that paper does not exclude the whole
+family where every ordinary index is divisible by `3` or by `5`. It states that the smallest
+prime factor of an odd perfect number of that family lies between `10^8` and `10^1000`. So it
+excludes the members with a prime factor at most `10^8`, in particular every member divisible
+by `3` or by `5`.
 -/
 
 namespace OddPerfect
