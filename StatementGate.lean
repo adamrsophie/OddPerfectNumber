@@ -7507,6 +7507,18 @@ theorem StatementGate.prod_order_rows_pow_le_of_le_special_pow :
       q ^ (ArithmeticFunction.sigma 1 (p ^ N.factorization p)).factorization q) ^ 6 :=
   @OddPerfect.prod_order_rows_pow_le_of_le_special_pow
 
+theorem StatementGate.four_le_cardFactors_add_of_half_sigma_eq :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → 4 ≤
+      ArithmeticFunction.cardFactors b + ArithmeticFunction.cardFactors (m / (u * b)) :=
+  @OddPerfect.four_le_cardFactors_add_of_half_sigma_eq
+
+theorem StatementGate.special_pow_lt_of_half_sigma_eq_of_small :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → b = 1 ∨
+      (_root_.Nat.Prime b ∧ b ≤ 13) → q ^ a < m :=
+  @OddPerfect.special_pow_lt_of_half_sigma_eq_of_small
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -9485,6 +9497,10 @@ def expected : List (Name × Name) :=
       ``OddPerfect.special_pow_mul_prod_order_rows_le_of_le_special_pow),
     (`StatementGate.prod_order_rows_pow_le_of_le_special_pow,
       ``OddPerfect.prod_order_rows_pow_le_of_le_special_pow),
+    (`StatementGate.four_le_cardFactors_add_of_half_sigma_eq,
+      ``OddPerfect.four_le_cardFactors_add_of_half_sigma_eq),
+    (`StatementGate.special_pow_lt_of_half_sigma_eq_of_small,
+      ``OddPerfect.special_pow_lt_of_half_sigma_eq_of_small),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
