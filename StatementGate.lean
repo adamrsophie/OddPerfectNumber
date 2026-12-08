@@ -7597,6 +7597,35 @@ theorem StatementGate.special_pow_lt_of_mod_three_eq_two_of_dvd_succ :
       1 → q ^ a < m :=
   @OddPerfect.special_pow_lt_of_mod_three_eq_two_of_dvd_succ
 
+theorem StatementGate.exists_prime_of_not_dvd_succ_of_half_sigma :
+    ∀ {q a b u : ℕ}, _root_.Nat.Prime q → q ≠ 2 → _root_.Odd a → ArithmeticFunction.sigma 1
+      (q ^ a) / 2 = b ^ 2 * u → _root_.Odd b → ¬ b ∣ a + 1 → ∃ p, _root_.Nat.Prime p ∧ p ∣ b ∧ 1
+      < orderOf (q : ZMod p) ∧ orderOf (q : ZMod p) ∣ a + 1 ∧ p ^ (padicValNat p (a + 1) + 2) ∣
+      q ^ orderOf (q : ZMod p) - 1 ∧ p ^ 2 ∣ q ^ (p - 1) - 1 :=
+  @OddPerfect.exists_prime_of_not_dvd_succ_of_half_sigma
+
+theorem StatementGate.special_pow_lt_of_rows_coprime_of_dvd_succ :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → (∀ p,
+      _root_.Nat.Prime p → N.factorization p = 2 → ¬ q ∣ p ^ 2 + p + 1) → b ∣ a + 1 → q ^ a < m :=
+  @OddPerfect.special_pow_lt_of_rows_coprime_of_dvd_succ
+
+theorem StatementGate.exists_prime_of_not_three_dvd_of_le_special_pow :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ¬ 3 ∣ N → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → m ≤ q ^ a
+      → ∃ p, _root_.Nat.Prime p ∧ p ∣ b ∧ 1 < orderOf (q : ZMod p) ∧ orderOf (q : ZMod p) ∣ a +
+      1 ∧ p ^ (padicValNat p (a + 1) + 2) ∣ q ^ orderOf (q : ZMod p) - 1 ∧ p ^ 2 ∣ q ^ (p - 1) -
+      1 :=
+  @OddPerfect.exists_prime_of_not_three_dvd_of_le_special_pow
+
+theorem StatementGate.exists_prime_of_rows_coprime_of_le_special_pow :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → (∀ p,
+      _root_.Nat.Prime p → N.factorization p = 2 → ¬ q ∣ p ^ 2 + p + 1) → m ≤ q ^ a → ∃ p,
+      _root_.Nat.Prime p ∧ p ∣ b ∧ 1 < orderOf (q : ZMod p) ∧ orderOf (q : ZMod p) ∣ a + 1 ∧
+      p ^ (padicValNat p (a + 1) + 2) ∣ q ^ orderOf (q : ZMod p) - 1 ∧ p ^ 2 ∣ q ^ (p - 1) - 1 :=
+  @OddPerfect.exists_prime_of_rows_coprime_of_le_special_pow
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -9604,6 +9633,14 @@ def expected : List (Name × Name) :=
       ``OddPerfect.special_pow_lt_of_mod_three_eq_two_of_large),
     (`StatementGate.special_pow_lt_of_mod_three_eq_two_of_dvd_succ,
       ``OddPerfect.special_pow_lt_of_mod_three_eq_two_of_dvd_succ),
+    (`StatementGate.exists_prime_of_not_dvd_succ_of_half_sigma,
+      ``OddPerfect.exists_prime_of_not_dvd_succ_of_half_sigma),
+    (`StatementGate.special_pow_lt_of_rows_coprime_of_dvd_succ,
+      ``OddPerfect.special_pow_lt_of_rows_coprime_of_dvd_succ),
+    (`StatementGate.exists_prime_of_not_three_dvd_of_le_special_pow,
+      ``OddPerfect.exists_prime_of_not_three_dvd_of_le_special_pow),
+    (`StatementGate.exists_prime_of_rows_coprime_of_le_special_pow,
+      ``OddPerfect.exists_prime_of_rows_coprime_of_le_special_pow),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
