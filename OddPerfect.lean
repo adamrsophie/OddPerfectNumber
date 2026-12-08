@@ -936,3 +936,4 @@ import OddPerfect.OrderRowCube
 import OddPerfect.SpecialHalfSquareExcess
 import OddPerfect.SpecialHalfSquareCofactor
 import OddPerfect.SpecialHalfSquareIndex
+import OddPerfect.SpecialHalfSquareRows
