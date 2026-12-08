@@ -7519,6 +7519,84 @@ theorem StatementGate.special_pow_lt_of_half_sigma_eq_of_small :
       (_root_.Nat.Prime b ∧ b ≤ 13) → q ^ a < m :=
   @OddPerfect.special_pow_lt_of_half_sigma_eq_of_small
 
+theorem StatementGate.special_pow_lt_of_not_three_dvd_of_half_sigma_eq :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ¬ 3 ∣ N → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → q ^ a < 4
+      * b ^ 10 * (m / (u * b)) ^ 8 :=
+  @OddPerfect.special_pow_lt_of_not_three_dvd_of_half_sigma_eq
+
+theorem StatementGate.special_pow_lt_of_not_three_dvd_of_le_special_pow :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ¬ 3 ∣ N → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → m ≤ q ^ a
+      → q ^ a < 1024 * b ^ 18 :=
+  @OddPerfect.special_pow_lt_of_not_three_dvd_of_le_special_pow
+
+theorem StatementGate.special_pow_lt_of_not_three_dvd_of_small_square :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ¬ 3 ∣ N → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → 1024 *
+      b ^ 18 ≤ q ^ a → q ^ a < m :=
+  @OddPerfect.special_pow_lt_of_not_three_dvd_of_small_square
+
+theorem StatementGate.special_mod_twelve_of_not_three_dvd :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → ¬
+      3 ∣ N → q % 12 = 1 :=
+  @OddPerfect.special_mod_twelve_of_not_three_dvd
+
+theorem StatementGate.prime_dvd_mul_of_not_three_dvd_of_dvd_free :
+    ∀ {N q a m b u p : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣
+      m → ¬ 3 ∣ N → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u →
+      _root_.Nat.Prime p → p % 3 = 1 → p ∣ u → p ∣ b * (m / (u * b)) :=
+  @OddPerfect.prime_dvd_mul_of_not_three_dvd_of_dvd_free
+
+theorem StatementGate.prime_dvd_or_lt_of_not_three_dvd_of_le_special_pow :
+    ∀ {N q a m b u p : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣
+      m → ¬ 3 ∣ N → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u →
+      _root_.Nat.Prime p → p % 3 = 1 → p ∣ u → m ≤ q ^ a → p ∣ b ∨ p < 2 * b :=
+  @OddPerfect.prime_dvd_or_lt_of_not_three_dvd_of_le_special_pow
+
+theorem StatementGate.special_pow_lt_of_not_three_dvd_of_dvd_succ :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ¬ 3 ∣ N → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → b ∣ a + 1
+      → q ^ a < m :=
+  @OddPerfect.special_pow_lt_of_not_three_dvd_of_dvd_succ
+
+theorem StatementGate.half_sigma_le_pow_four_of_rows_coprime :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → (∀ p,
+      _root_.Nat.Prime p → N.factorization p = 2 → ¬ q ∣ p ^ 2 + p + 1) →
+      ArithmeticFunction.sigma 1 (q ^ a) / 2 ≤ (b * (m / (u * b))) ^ 4 :=
+  @OddPerfect.half_sigma_le_pow_four_of_rows_coprime
+
+theorem StatementGate.special_pow_lt_of_rows_coprime :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → (∀ p,
+      _root_.Nat.Prime p → N.factorization p = 2 → ¬ q ∣ p ^ 2 + p + 1) → q ^ a < 2 * (b * (m /
+      (u * b))) ^ 4 :=
+  @OddPerfect.special_pow_lt_of_rows_coprime
+
+theorem StatementGate.special_pow_lt_of_rows_coprime_of_le_special_pow :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → (∀ p,
+      _root_.Nat.Prime p → N.factorization p = 2 → ¬ q ∣ p ^ 2 + p + 1) → m ≤ q ^ a → q ^ a < 32
+      * b ^ 8 :=
+  @OddPerfect.special_pow_lt_of_rows_coprime_of_le_special_pow
+
+theorem StatementGate.not_dvd_sq_add_add_one_of_mod_three_eq_two :
+    ∀ {q y : ℕ}, _root_.Nat.Prime q → q % 3 = 2 → ¬ q ∣ y ^ 2 + y + 1 :=
+  @OddPerfect.not_dvd_sq_add_add_one_of_mod_three_eq_two
+
+theorem StatementGate.special_pow_lt_of_mod_three_eq_two_of_large :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → q % 3 = 2 → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → 32 *
+      b ^ 8 ≤ q ^ a → q ^ a < m :=
+  @OddPerfect.special_pow_lt_of_mod_three_eq_two_of_large
+
+theorem StatementGate.special_pow_lt_of_mod_three_eq_two_of_dvd_succ :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → q % 3 = 2 → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → b ∣ a +
+      1 → q ^ a < m :=
+  @OddPerfect.special_pow_lt_of_mod_three_eq_two_of_dvd_succ
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -9501,6 +9579,31 @@ def expected : List (Name × Name) :=
       ``OddPerfect.four_le_cardFactors_add_of_half_sigma_eq),
     (`StatementGate.special_pow_lt_of_half_sigma_eq_of_small,
       ``OddPerfect.special_pow_lt_of_half_sigma_eq_of_small),
+    (`StatementGate.special_pow_lt_of_not_three_dvd_of_half_sigma_eq,
+      ``OddPerfect.special_pow_lt_of_not_three_dvd_of_half_sigma_eq),
+    (`StatementGate.special_pow_lt_of_not_three_dvd_of_le_special_pow,
+      ``OddPerfect.special_pow_lt_of_not_three_dvd_of_le_special_pow),
+    (`StatementGate.special_pow_lt_of_not_three_dvd_of_small_square,
+      ``OddPerfect.special_pow_lt_of_not_three_dvd_of_small_square),
+    (`StatementGate.special_mod_twelve_of_not_three_dvd,
+      ``OddPerfect.special_mod_twelve_of_not_three_dvd),
+    (`StatementGate.prime_dvd_mul_of_not_three_dvd_of_dvd_free,
+      ``OddPerfect.prime_dvd_mul_of_not_three_dvd_of_dvd_free),
+    (`StatementGate.prime_dvd_or_lt_of_not_three_dvd_of_le_special_pow,
+      ``OddPerfect.prime_dvd_or_lt_of_not_three_dvd_of_le_special_pow),
+    (`StatementGate.special_pow_lt_of_not_three_dvd_of_dvd_succ,
+      ``OddPerfect.special_pow_lt_of_not_three_dvd_of_dvd_succ),
+    (`StatementGate.half_sigma_le_pow_four_of_rows_coprime,
+      ``OddPerfect.half_sigma_le_pow_four_of_rows_coprime),
+    (`StatementGate.special_pow_lt_of_rows_coprime, ``OddPerfect.special_pow_lt_of_rows_coprime),
+    (`StatementGate.special_pow_lt_of_rows_coprime_of_le_special_pow,
+      ``OddPerfect.special_pow_lt_of_rows_coprime_of_le_special_pow),
+    (`StatementGate.not_dvd_sq_add_add_one_of_mod_three_eq_two,
+      ``OddPerfect.not_dvd_sq_add_add_one_of_mod_three_eq_two),
+    (`StatementGate.special_pow_lt_of_mod_three_eq_two_of_large,
+      ``OddPerfect.special_pow_lt_of_mod_three_eq_two_of_large),
+    (`StatementGate.special_pow_lt_of_mod_three_eq_two_of_dvd_succ,
+      ``OddPerfect.special_pow_lt_of_mod_three_eq_two_of_dvd_succ),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
