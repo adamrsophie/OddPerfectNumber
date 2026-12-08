@@ -33,6 +33,7 @@ import OddPerfect.IntervalSearchAll
 import OddPerfect.IndexCoreScan
 import OddPerfect.SquareRowTable
 import OddPerfect.StrongRowBlocks
+import OddPerfect.RowSupportSevenSixtyNine
 
 /-!
 # Checker controls
@@ -2419,3 +2420,37 @@ example : (List.range 5).all (fun L => blockOK 13 44 34 1 1 L == false) = true �
 example : 4 * 769 - 8 = 3068 ∧ 3 * 769 - 5 = 2302 := by decide
 
 end CheckerControls.RowBlocksControls
+
+namespace CheckerControls.RowSieveControls
+
+open OddPerfect.RowSieve OddPerfect.RowSieve.SevenSixtyNine
+
+/-! ## Boundary values: the staged sieve for rows in the Eisenstein integers -/
+
+-- Residue pairs: ω * ω = -1 - ω is (6, 6) modulo 7; ω ^ 3 = 1 modulo 13; the exponent 0
+-- gives 1; the integer pair (-1, -8) reduces to (6, 6) modulo 7.
+example : emul 7 (0, 1) (0, 1) = (6, 6) ∧ epow 13 (0, 1) 3 = (1, 0) ∧
+    epow 5 (2, 3) 0 = (1, 0) ∧ red 7 (-1, -8) = (6, 6) := by decide
+-- The test accepts 2 - ω = (2, -1), whose coefficient of ω is -1, and refuses 3 + ω modulo 7.
+example : test 7 (1, 0) [(2, -1)] [1] = true ∧ test 7 (1, 0) [(3, 1)] [1] = false := by
+  decide
+-- Start classes: an axis that admits the exponent zero has the classes 0 and its least
+-- exponent; an axis that does not has only its least exponent.
+example : initClasses [true, false] [1, 2] = [[0, 2], [1, 2]] := by decide
+-- Periods: the powers of 3 + ω modulo 7 repeat with period 6 from the exponent 1, not with
+-- period 5.
+example : validStages [(3, 1)] [1] 1 [(6, 7, [])] = true ∧
+    validStages [(3, 1)] [1] 1 [(5, 7, [])] = false := by decide
+-- The nine stages for 769 end at the period 2304.
+example : stagePeriod 1 stages769 = 2304 := by decide
+-- A real solution is kept: 360 ^ 2 + 360 + 1 = 13 ^ 2 * 769, and modulo 1000 the product
+-- (4 + ω) ^ 2 * (17 - 15 ω) has the residues (360, 999) of 360 - ω. With the least exponent 1
+-- at 769 (instead of 2) the frame with head 1 and the conjugate at 769 keeps the class
+-- [0, 2, 0, 1].
+example : 360 ^ 2 + 360 + 1 = 13 ^ 2 * 769 ∧
+    emul 1000 (epow 1000 (4, 1) 2) (red 1000 (17, -15)) = (360, 999) ∧
+    [0, 2, 0, 1] ∈ finalClasses (1, 0) (frameEls769 [false, false, false, true]) 1 stages769
+      (initClasses [true, true, true, false] [1, 1, 1, 1]) := by
+  decide +kernel
+
+end CheckerControls.RowSieveControls
