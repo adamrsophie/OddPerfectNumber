@@ -7930,6 +7930,47 @@ theorem StatementGate.exists_wieferich_of_not_three_dvd_cofactor_of_le_special_p
       / 2 ∧ p ^ 2 ∣ q ^ (p - 1) - 1 :=
   @OddPerfect.exists_wieferich_of_not_three_dvd_cofactor_of_le_special_pow
 
+theorem StatementGate.padicValNat_phi3_le_half_pred :
+    ∀ {q a p : ℕ}, _root_.Nat.Prime q → q % 4 = 1 → a % 2 = 1 → 1 < a → _root_.Nat.Prime p → p ∣
+      ArithmeticFunction.sigma 1 (q ^ a) → padicValNat q (p ^ 2 + p + 1) ≤ (a - 1) / 2 :=
+  @OddPerfect.padicValNat_phi3_le_half_pred
+
+theorem StatementGate.sender_weight_le_card_mul :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → 1 < a → (∑ p ∈
+      u.primeFactors.filter (fun p => ¬ p ∣ b * (m / (u * b))), padicValNat q (p ^ 2 + p + 1)) ≤
+      (u.primeFactors.filter (fun p => ¬ p ∣ b * (m / (u * b)) ∧ q ∣ p ^ 2 + p + 1)).card * ((a
+      - 1) / 2) :=
+  @OddPerfect.sender_weight_le_card_mul
+
+theorem StatementGate.special_pow_lt_of_card_senders_le :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → 1 < a → ∀ {k : ℕ},
+      ((u.primeFactors.filter (fun p => ¬ p ∣ b * (m / (u * b)) ∧ q ∣ p ^ 2 + p + 1)).card ≤ k)
+      → q ^ (a - k * ((a - 1) / 2)) < 2 * (b * (m / (u * b))) ^ 4 :=
+  @OddPerfect.special_pow_lt_of_card_senders_le
+
+theorem StatementGate.special_lt_of_card_senders_le_two :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → 1 < a →
+      ((u.primeFactors.filter (fun p => ¬ p ∣ b * (m / (u * b)) ∧ q ∣ p ^ 2 + p + 1)).card ≤ 2)
+      → q < 2 * (b * (m / (u * b))) ^ 4 :=
+  @OddPerfect.special_lt_of_card_senders_le_two
+
+theorem StatementGate.special_lt_of_card_senders_le_two_of_le_special_pow :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u →
+      ((u.primeFactors.filter (fun p => ¬ p ∣ b * (m / (u * b)) ∧ q ∣ p ^ 2 + p + 1)).card ≤ 2)
+      → m ≤ q ^ a → q < 32 * b ^ 8 :=
+  @OddPerfect.special_lt_of_card_senders_le_two_of_le_special_pow
+
+theorem StatementGate.special_pow_half_lt_of_card_senders_le_one_of_le_special_pow :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u →
+      ((u.primeFactors.filter (fun p => ¬ p ∣ b * (m / (u * b)) ∧ q ∣ p ^ 2 + p + 1)).card ≤ 1)
+      → m ≤ q ^ a → q ^ ((a + 1) / 2) < 32 * b ^ 8 :=
+  @OddPerfect.special_pow_half_lt_of_card_senders_le_one_of_le_special_pow
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -10021,6 +10062,16 @@ def expected : List (Name × Name) :=
       ``OddPerfect.special_pow_lt_of_not_three_dvd_cofactor_of_dvd_succ),
     (`StatementGate.exists_wieferich_of_not_three_dvd_cofactor_of_le_special_pow,
       ``OddPerfect.exists_wieferich_of_not_three_dvd_cofactor_of_le_special_pow),
+    (`StatementGate.padicValNat_phi3_le_half_pred, ``OddPerfect.padicValNat_phi3_le_half_pred),
+    (`StatementGate.sender_weight_le_card_mul, ``OddPerfect.sender_weight_le_card_mul),
+    (`StatementGate.special_pow_lt_of_card_senders_le,
+      ``OddPerfect.special_pow_lt_of_card_senders_le),
+    (`StatementGate.special_lt_of_card_senders_le_two,
+      ``OddPerfect.special_lt_of_card_senders_le_two),
+    (`StatementGate.special_lt_of_card_senders_le_two_of_le_special_pow,
+      ``OddPerfect.special_lt_of_card_senders_le_two_of_le_special_pow),
+    (`StatementGate.special_pow_half_lt_of_card_senders_le_one_of_le_special_pow,
+      ``OddPerfect.special_pow_half_lt_of_card_senders_le_one_of_le_special_pow),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
