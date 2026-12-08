@@ -7829,6 +7829,94 @@ theorem StatementGate.three_pow_card_primeFactors_le :
       1) / 2).primeFactors.card * (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) :=
   @OddPerfect.three_pow_card_primeFactors_le
 
+theorem StatementGate.sender_weight_le :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → (∑ p ∈
+      u.primeFactors.filter (fun p => ¬ p ∣ b * (m / (u * b))), padicValNat q (p ^ 2 + p + 1)) ≤
+      a :=
+  @OddPerfect.sender_weight_le
+
+theorem StatementGate.special_pow_lt_mul_pow_sender_weight :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → q ^ a < 2 * (b * (m
+      / (u * b))) ^ 4 * q ^ (∑ p ∈ u.primeFactors.filter (fun p => ¬ p ∣ b * (m / (u * b))),
+      padicValNat q (p ^ 2 + p + 1)) :=
+  @OddPerfect.special_pow_lt_mul_pow_sender_weight
+
+theorem StatementGate.special_pow_lt_of_sender_weight_add_le :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → ∀ {c : ℕ}, ((∑ p ∈
+      u.primeFactors.filter (fun p => ¬ p ∣ b * (m / (u * b))), padicValNat q (p ^ 2 + p + 1)) +
+      c ≤ a) → q ^ c < 2 * (b * (m / (u * b))) ^ 4 :=
+  @OddPerfect.special_pow_lt_of_sender_weight_add_le
+
+theorem StatementGate.special_pow_lt_mul_pow_sender_weight_of_le_special_pow :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → m ≤ q ^ a → q ^ a <
+      32 * b ^ 8 * q ^ (∑ p ∈ u.primeFactors.filter (fun p => ¬ p ∣ b * (m / (u * b))),
+      padicValNat q (p ^ 2 + p + 1)) :=
+  @OddPerfect.special_pow_lt_mul_pow_sender_weight_of_le_special_pow
+
+theorem StatementGate.padicValNat_phi3_le_half_succ :
+    ∀ {q a p : ℕ}, _root_.Nat.Prime q → q % 4 = 1 → a % 2 = 1 → _root_.Nat.Prime p → p ∣
+      ArithmeticFunction.sigma 1 (q ^ a) → padicValNat q (p ^ 2 + p + 1) ≤ (a + 1) / 2 :=
+  @OddPerfect.padicValNat_phi3_le_half_succ
+
+theorem StatementGate.phi3_eq_of_padicValNat_eq_half_succ :
+    ∀ {q a p : ℕ}, _root_.Nat.Prime q → q % 4 = 1 → a % 2 = 1 → _root_.Nat.Prime p → p ∣
+      ArithmeticFunction.sigma 1 (q ^ a) → padicValNat q (p ^ 2 + p + 1) = (a + 1) / 2 → p ^ 2 +
+      p + 1 = q ^ ((a + 1) / 2) :=
+  @OddPerfect.phi3_eq_of_padicValNat_eq_half_succ
+
+theorem StatementGate.card_senders_le :
+    ∀ {q a : ℕ}, _root_.Nat.Prime q → q % 4 = 1 → a % 2 = 1 → ∀ {S : Finset ℕ}, (∀ p ∈ S,
+      _root_.Nat.Prime p ∧ p ∣ ArithmeticFunction.sigma 1 (q ^ a) ∧ q ∣ p ^ 2 + p + 1) → S.card
+      ≤ a - 1 :=
+  @OddPerfect.card_senders_le
+
+theorem StatementGate.exists_small_heavy_sender :
+    ∀ {q a : ℕ}, _root_.Nat.Prime q → q % 4 = 1 → a % 2 = 1 → ∀ {S : Finset ℕ}, (∀ p ∈ S,
+      _root_.Nat.Prime p ∧ p ∣ ArithmeticFunction.sigma 1 (q ^ a)) → (a ≤ ∑ p ∈ S, padicValNat q
+      (p ^ 2 + p + 1)) → ∃ p ∈ S, q ^ 2 ∣ p ^ 2 + p + 1 ∧ p < q ^ padicValNat q (p ^ 2 + p + 1) :=
+  @OddPerfect.exists_small_heavy_sender
+
+theorem StatementGate.special_lt_of_no_small_heavy_sender :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → (∀ p ∈
+      u.primeFactors, ¬ p ∣ b * (m / (u * b)) → q ^ 2 ∣ p ^ 2 + p + 1 → q ^ padicValNat q (p ^ 2
+      + p + 1) ≤ p) → q < 2 * (b * (m / (u * b))) ^ 4 :=
+  @OddPerfect.special_lt_of_no_small_heavy_sender
+
+theorem StatementGate.special_lt_of_no_small_heavy_sender_of_le_special_pow :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → (∀ p ∈
+      u.primeFactors, ¬ p ∣ b * (m / (u * b)) → q ^ 2 ∣ p ^ 2 + p + 1 → q ^ padicValNat q (p ^ 2
+      + p + 1) ≤ p) → m ≤ q ^ a → q < 32 * b ^ 8 :=
+  @OddPerfect.special_lt_of_no_small_heavy_sender_of_le_special_pow
+
+theorem StatementGate.pow_dvd_half_succ_of_not_sq_dvd_row :
+    ∀ {N q a m b u p w c : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬
+      q ∣ m → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → _root_.Nat.Prime p → p ∣ b →
+      ArithmeticFunction.sigma 1 (p ^ N.factorization p) = q ^ w * c → ¬ p ^ 2 ∣ ((p - 1) *
+      c) ^ (p - 1) - 1 → p ^ (2 * b.factorization p - 1) ∣ (a + 1) / 2 :=
+  @OddPerfect.pow_dvd_half_succ_of_not_sq_dvd_row
+
+theorem StatementGate.sq_dvd_of_not_pow_dvd_half_succ :
+    ∀ {N q a m b u p w c : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬
+      q ∣ m → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → _root_.Nat.Prime p → p ∣ b →
+      ArithmeticFunction.sigma 1 (p ^ N.factorization p) = q ^ w * c → ¬ p ^ (2 *
+      b.factorization p - 1) ∣ (a + 1) / 2 → p ^ 2 ∣ q ^ (p - 1) - 1 ∧ p ^ 2 ∣ ((p - 1) *
+      c) ^ (p - 1) - 1 :=
+  @OddPerfect.sq_dvd_of_not_pow_dvd_half_succ
+
+theorem StatementGate.prod_fermat_rows_dvd_half_succ :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → (∏ p ∈ b.primeFactors.filter (fun p
+      => ¬ p ^ 2 ∣ ((p - 1) * (ArithmeticFunction.sigma 1 (p ^ N.factorization p) /
+      q ^ padicValNat q (ArithmeticFunction.sigma 1 (p ^ N.factorization p)))) ^ (p - 1) - 1),
+      p ^ b.factorization p) ∣ (a + 1) / 2 :=
+  @OddPerfect.prod_fermat_rows_dvd_half_succ
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -9896,6 +9984,26 @@ def expected : List (Name × Name) :=
     (`StatementGate.three_pow_card_impure_le_eulerIndex,
       ``OddPerfect.three_pow_card_impure_le_eulerIndex),
     (`StatementGate.three_pow_card_primeFactors_le, ``OddPerfect.three_pow_card_primeFactors_le),
+    (`StatementGate.sender_weight_le, ``OddPerfect.sender_weight_le),
+    (`StatementGate.special_pow_lt_mul_pow_sender_weight,
+      ``OddPerfect.special_pow_lt_mul_pow_sender_weight),
+    (`StatementGate.special_pow_lt_of_sender_weight_add_le,
+      ``OddPerfect.special_pow_lt_of_sender_weight_add_le),
+    (`StatementGate.special_pow_lt_mul_pow_sender_weight_of_le_special_pow,
+      ``OddPerfect.special_pow_lt_mul_pow_sender_weight_of_le_special_pow),
+    (`StatementGate.padicValNat_phi3_le_half_succ, ``OddPerfect.padicValNat_phi3_le_half_succ),
+    (`StatementGate.phi3_eq_of_padicValNat_eq_half_succ,
+      ``OddPerfect.phi3_eq_of_padicValNat_eq_half_succ),
+    (`StatementGate.card_senders_le, ``OddPerfect.card_senders_le),
+    (`StatementGate.exists_small_heavy_sender, ``OddPerfect.exists_small_heavy_sender),
+    (`StatementGate.special_lt_of_no_small_heavy_sender,
+      ``OddPerfect.special_lt_of_no_small_heavy_sender),
+    (`StatementGate.special_lt_of_no_small_heavy_sender_of_le_special_pow,
+      ``OddPerfect.special_lt_of_no_small_heavy_sender_of_le_special_pow),
+    (`StatementGate.pow_dvd_half_succ_of_not_sq_dvd_row,
+      ``OddPerfect.pow_dvd_half_succ_of_not_sq_dvd_row),
+    (`StatementGate.sq_dvd_of_not_pow_dvd_half_succ, ``OddPerfect.sq_dvd_of_not_pow_dvd_half_succ),
+    (`StatementGate.prod_fermat_rows_dvd_half_succ, ``OddPerfect.prod_fermat_rows_dvd_half_succ),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
