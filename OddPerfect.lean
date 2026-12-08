@@ -939,3 +939,4 @@ import OddPerfect.SpecialHalfSquareIndex
 import OddPerfect.SpecialHalfSquareRows
 import OddPerfect.SpecialHalfSquareWieferich
 import OddPerfect.SpecialHalfSquareReceivers
+import OddPerfect.SpecialHalfSquareReceiverPairs
