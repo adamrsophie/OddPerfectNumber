@@ -7917,6 +7917,19 @@ theorem StatementGate.prod_fermat_rows_dvd_half_succ :
       p ^ b.factorization p) ∣ (a + 1) / 2 :=
   @OddPerfect.prod_fermat_rows_dvd_half_succ
 
+theorem StatementGate.special_pow_lt_of_not_three_dvd_cofactor_of_dvd_succ :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → ¬ 3 ∣ m / (u * b) →
+      b ∣ a + 1 → q ^ a < m :=
+  @OddPerfect.special_pow_lt_of_not_three_dvd_cofactor_of_dvd_succ
+
+theorem StatementGate.exists_wieferich_of_not_three_dvd_cofactor_of_le_special_pow :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → ¬ 3 ∣ m / (u * b) →
+      m ≤ q ^ a → ∃ p, _root_.Nat.Prime p ∧ p ∣ b ∧ ¬ p ^ (2 * b.factorization p - 1) ∣ (a + 1)
+      / 2 ∧ p ^ 2 ∣ q ^ (p - 1) - 1 :=
+  @OddPerfect.exists_wieferich_of_not_three_dvd_cofactor_of_le_special_pow
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -10004,6 +10017,10 @@ def expected : List (Name × Name) :=
       ``OddPerfect.pow_dvd_half_succ_of_not_sq_dvd_row),
     (`StatementGate.sq_dvd_of_not_pow_dvd_half_succ, ``OddPerfect.sq_dvd_of_not_pow_dvd_half_succ),
     (`StatementGate.prod_fermat_rows_dvd_half_succ, ``OddPerfect.prod_fermat_rows_dvd_half_succ),
+    (`StatementGate.special_pow_lt_of_not_three_dvd_cofactor_of_dvd_succ,
+      ``OddPerfect.special_pow_lt_of_not_three_dvd_cofactor_of_dvd_succ),
+    (`StatementGate.exists_wieferich_of_not_three_dvd_cofactor_of_le_special_pow,
+      ``OddPerfect.exists_wieferich_of_not_three_dvd_cofactor_of_le_special_pow),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
