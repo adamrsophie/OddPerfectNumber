@@ -937,3 +937,4 @@ import OddPerfect.SpecialHalfSquareExcess
 import OddPerfect.SpecialHalfSquareCofactor
 import OddPerfect.SpecialHalfSquareIndex
 import OddPerfect.SpecialHalfSquareRows
+import OddPerfect.SpecialHalfSquareWieferich
