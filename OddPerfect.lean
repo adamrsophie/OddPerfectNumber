@@ -946,3 +946,4 @@ import OddPerfect.SpecialHalfSquareReceiverGap
 import OddPerfect.SpecialHalfSquareFive
 import OddPerfect.SpecialHalfSquarePureRows
 import OddPerfect.SpecialHalfSquareSenderWeight
+import OddPerfect.SpecialHalfSquareSenderRows
