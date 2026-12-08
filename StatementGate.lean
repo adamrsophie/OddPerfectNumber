@@ -7767,6 +7767,68 @@ theorem StatementGate.special_pow_lt_of_three_factorization_of_le_special_pow :
       4) :=
   @OddPerfect.special_pow_lt_of_three_factorization_of_le_special_pow
 
+theorem StatementGate.mixed_pair_invariant :
+    ∀ {x y : ℕ}, 1 ≤ x → 1 ≤ y → x ∣ y ^ 2 - y + 1 → y ∣ x ^ 2 + x + 1 → x ^ 2 + y ^ 2 + x + 1 =
+      3 * x * y + y :=
+  @OddPerfect.mixed_pair_invariant
+
+theorem StatementGate.not_dvd_phi3_of_sq_dvd_sigma_five :
+    ∀ {q p : ℕ}, _root_.Nat.Prime q → q % 4 = 1 → _root_.Nat.Prime p → p ^ 2 ∣
+      ArithmeticFunction.sigma 1 (q ^ 5) → ¬ q ∣ p ^ 2 + p + 1 :=
+  @OddPerfect.not_dvd_phi3_of_sq_dvd_sigma_five
+
+theorem StatementGate.sum_padicValNat_phi3_le_three :
+    ∀ {q : ℕ}, _root_.Nat.Prime q → q % 4 = 1 → ∀ {S : Finset ℕ}, (∀ p ∈ S, _root_.Nat.Prime p ∧
+      p ∣ ArithmeticFunction.sigma 1 (q ^ 5)) → ∑ p ∈ S, padicValNat q (p ^ 2 + p + 1) ≤ 3 :=
+  @OddPerfect.sum_padicValNat_phi3_le_three
+
+theorem StatementGate.special_sq_lt_of_special_five :
+    ∀ {N q m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ 5 * m ^ 2 → ¬ q ∣ m →
+      ArithmeticFunction.sigma 1 (q ^ 5) / 2 = b ^ 2 * u → Squarefree u → q ^ 2 < 2 * (b * (m /
+      (u * b))) ^ 4 :=
+  @OddPerfect.special_sq_lt_of_special_five
+
+theorem StatementGate.special_pow_lt_of_special_five :
+    ∀ {N q m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ 5 * m ^ 2 → ¬ q ∣ m →
+      ArithmeticFunction.sigma 1 (q ^ 5) / 2 = b ^ 2 * u → Squarefree u → q ^ 5 < 6 * (b * (m /
+      (u * b))) ^ 10 :=
+  @OddPerfect.special_pow_lt_of_special_five
+
+theorem StatementGate.special_sq_lt_of_special_five_of_le_special_pow :
+    ∀ {N q m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ 5 * m ^ 2 → ¬ q ∣ m →
+      ArithmeticFunction.sigma 1 (q ^ 5) / 2 = b ^ 2 * u → Squarefree u → m ≤ q ^ 5 → q ^ 2 < 32
+      * b ^ 8 :=
+  @OddPerfect.special_sq_lt_of_special_five_of_le_special_pow
+
+theorem StatementGate.pow_dvd_half_succ_of_sigma_eq_special_pow :
+    ∀ {N q a m b u p w : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q
+      ∣ m → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → _root_.Nat.Prime p → p ∣ b →
+      ArithmeticFunction.sigma 1 (p ^ N.factorization p) = q ^ w → p ^ (2 * b.factorization p -
+      1) ∣ (a + 1) / 2 :=
+  @OddPerfect.pow_dvd_half_succ_of_sigma_eq_special_pow
+
+theorem StatementGate.prod_pure_dvd_half_succ :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → (∏ p ∈ b.primeFactors.filter (fun p
+      => ArithmeticFunction.sigma 1 (p ^ N.factorization p) = q ^ padicValNat q
+      (ArithmeticFunction.sigma 1 (p ^ N.factorization p))), p ^ b.factorization p) ∣ (a + 1) /
+      2 :=
+  @OddPerfect.prod_pure_dvd_half_succ
+
+theorem StatementGate.three_pow_card_impure_le_eulerIndex :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → 3 ^ (b.primeFactors.filter (fun p
+      => ArithmeticFunction.sigma 1 (p ^ N.factorization p) ≠ q ^ padicValNat q
+      (ArithmeticFunction.sigma 1 (p ^ N.factorization p)))).card ≤ (ArithmeticFunction.sigma 1
+      (m ^ 2) / q ^ a) :=
+  @OddPerfect.three_pow_card_impure_le_eulerIndex
+
+theorem StatementGate.three_pow_card_primeFactors_le :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → 3 ^ b.primeFactors.card ≤ 3 ^ ((a +
+      1) / 2).primeFactors.card * (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) :=
+  @OddPerfect.three_pow_card_primeFactors_le
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -9820,6 +9882,20 @@ def expected : List (Name × Name) :=
       ``OddPerfect.special_pow_lt_of_cofactor_three_factorization),
     (`StatementGate.special_pow_lt_of_three_factorization_of_le_special_pow,
       ``OddPerfect.special_pow_lt_of_three_factorization_of_le_special_pow),
+    (`StatementGate.mixed_pair_invariant, ``OddPerfect.mixed_pair_invariant),
+    (`StatementGate.not_dvd_phi3_of_sq_dvd_sigma_five,
+      ``OddPerfect.not_dvd_phi3_of_sq_dvd_sigma_five),
+    (`StatementGate.sum_padicValNat_phi3_le_three, ``OddPerfect.sum_padicValNat_phi3_le_three),
+    (`StatementGate.special_sq_lt_of_special_five, ``OddPerfect.special_sq_lt_of_special_five),
+    (`StatementGate.special_pow_lt_of_special_five, ``OddPerfect.special_pow_lt_of_special_five),
+    (`StatementGate.special_sq_lt_of_special_five_of_le_special_pow,
+      ``OddPerfect.special_sq_lt_of_special_five_of_le_special_pow),
+    (`StatementGate.pow_dvd_half_succ_of_sigma_eq_special_pow,
+      ``OddPerfect.pow_dvd_half_succ_of_sigma_eq_special_pow),
+    (`StatementGate.prod_pure_dvd_half_succ, ``OddPerfect.prod_pure_dvd_half_succ),
+    (`StatementGate.three_pow_card_impure_le_eulerIndex,
+      ``OddPerfect.three_pow_card_impure_le_eulerIndex),
+    (`StatementGate.three_pow_card_primeFactors_le, ``OddPerfect.three_pow_card_primeFactors_le),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
