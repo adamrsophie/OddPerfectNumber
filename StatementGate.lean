@@ -7424,6 +7424,38 @@ theorem StatementGate.le_special_exponent_sevensixtynine_of_le_special_pow :
       ≤ a :=
   @OddPerfect.le_special_exponent_sevensixtynine_of_le_special_pow
 
+theorem StatementGate.row_ne_pow_mul_pow_sevensixtynine :
+    ∀ (x : ℤ), ∀ (c e : ℕ), c % 2304 = 2 → e % 1152 = 1 → 2 ≤ e → (⟨x, -1⟩ : QuadraticAlgebra ℤ
+      (-1) (-1)) ≠ ⟨4, 1⟩ ^ c * ⟨17, -15⟩ ^ e :=
+  @OddPerfect.row_ne_pow_mul_pow_sevensixtynine
+
+theorem StatementGate.row_ne_neg_pow_mul_pow_sevensixtynine :
+    ∀ (x : ℤ), ∀ (c e : ℕ), c % 2304 = 2 → e % 1152 = 1 → 2 ≤ e → (⟨x, -1⟩ : QuadraticAlgebra ℤ
+      (-1) (-1)) ≠ -(⟨3, -1⟩ ^ c * ⟨32, 15⟩ ^ e) :=
+  @OddPerfect.row_ne_neg_pow_mul_pow_sevensixtynine
+
+theorem StatementGate.sq_add_add_one_ne_of_sevensixtynine_sq :
+    ∀ (x a b c d e : ℕ), 2 ≤ e → x ^ 2 + x + 1 ≠ 3 ^ a * 7 ^ b * 13 ^ c * 19 ^ d * 769 ^ e :=
+  @OddPerfect.sq_add_add_one_ne_of_sevensixtynine_sq
+
+theorem StatementGate.exists_prime_dvd_sq_add_add_one_of_sevensixtynine_sq_dvd :
+    ∀ {x : ℕ}, 769 ^ 2 ∣ x ^ 2 + x + 1 → ∃ r, _root_.Nat.Prime r ∧ r ∣ x ^ 2 + x + 1 ∧ 31 ≤ r ∧
+      r % 3 = 1 ∧ r ≠ 769 :=
+  @OddPerfect.exists_prime_dvd_sq_add_add_one_of_sevensixtynine_sq_dvd
+
+theorem StatementGate.exists_prime_dvd_of_square_row_sevensixtynine_sq :
+    ∀ {N p : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime p → N.factorization p = 2 → 769 ^ 2 ∣
+      p ^ 2 + p + 1 → ∃ r, _root_.Nat.Prime r ∧ r ∣ N ∧ r ∣ p ^ 2 + p + 1 ∧ 31 ≤ r ∧ r % 3 = 1 ∧
+      r ≠ 769 :=
+  @OddPerfect.exists_prime_dvd_of_square_row_sevensixtynine_sq
+
+theorem StatementGate.exists_row_and_prime_sevensixtynine_of_le_special_pow :
+    ∀ {N a m : ℕ}, _root_.OddPerfect N → N = 769 ^ a * m ^ 2 → ¬ 769 ∣ m → m ≤ 769 ^ a → ∃ p ∈
+      N.primeFactors, N.factorization p = 2 ∧ p % 3 = 2 ∧ 769 ^ 1174183 ∣ p ^ 2 + p + 1 ∧ ∃ r,
+      _root_.Nat.Prime r ∧ r ∣ N ∧ r ∣ p ^ 2 + p + 1 ∧ 31 ≤ r ∧ r % 3 = 1 ∧ r ≠ 769 ∧ 4 ≤
+      N.factorization r :=
+  @OddPerfect.exists_row_and_prime_sevensixtynine_of_le_special_pow
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -9376,6 +9408,18 @@ def expected : List (Name × Name) :=
       ``OddPerfect.exists_row_sevensixtynine_pow_1174183_dvd_of_le_special_pow),
     (`StatementGate.le_special_exponent_sevensixtynine_of_le_special_pow,
       ``OddPerfect.le_special_exponent_sevensixtynine_of_le_special_pow),
+    (`StatementGate.row_ne_pow_mul_pow_sevensixtynine,
+      ``OddPerfect.row_ne_pow_mul_pow_sevensixtynine),
+    (`StatementGate.row_ne_neg_pow_mul_pow_sevensixtynine,
+      ``OddPerfect.row_ne_neg_pow_mul_pow_sevensixtynine),
+    (`StatementGate.sq_add_add_one_ne_of_sevensixtynine_sq,
+      ``OddPerfect.sq_add_add_one_ne_of_sevensixtynine_sq),
+    (`StatementGate.exists_prime_dvd_sq_add_add_one_of_sevensixtynine_sq_dvd,
+      ``OddPerfect.exists_prime_dvd_sq_add_add_one_of_sevensixtynine_sq_dvd),
+    (`StatementGate.exists_prime_dvd_of_square_row_sevensixtynine_sq,
+      ``OddPerfect.exists_prime_dvd_of_square_row_sevensixtynine_sq),
+    (`StatementGate.exists_row_and_prime_sevensixtynine_of_le_special_pow,
+      ``OddPerfect.exists_row_and_prime_sevensixtynine_of_le_special_pow),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
