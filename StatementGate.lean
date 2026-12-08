@@ -7456,6 +7456,57 @@ theorem StatementGate.exists_row_and_prime_sevensixtynine_of_le_special_pow :
       N.factorization r :=
   @OddPerfect.exists_row_and_prime_sevensixtynine_of_le_special_pow
 
+theorem StatementGate.mul_dvd_and_eulerIndex_eq_of_half_sigma_eq :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → u * b ∣ m ∧
+      (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) = u * (m / (u * b)) ^ 2 :=
+  @OddPerfect.mul_dvd_and_eulerIndex_eq_of_half_sigma_eq
+
+theorem StatementGate.div_mul_lt_two_mul_of_le_special_pow :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → m ≤ q ^ a → m / (u *
+      b) < 2 * b :=
+  @OddPerfect.div_mul_lt_two_mul_of_le_special_pow
+
+theorem StatementGate.special_pow_lt_of_squarefree_half_sigma :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      Squarefree (ArithmeticFunction.sigma 1 (q ^ a) / 2) → q ^ a < m :=
+  @OddPerfect.special_pow_lt_of_squarefree_half_sigma
+
+theorem StatementGate.pow_three_mul_factorization_sigma_prime_pow_le :
+    ∀ {p q e : ℕ}, _root_.Nat.Prime p → _root_.Nat.Prime q → p ≠ 2 → 5 ≤ q → p ≠ q → Even e → 0
+      < e → orderOf (p : ZMod q) ≠ e + 1 → q ^ (3 * (ArithmeticFunction.sigma 1
+      (p ^ e)).factorization q) ≤ p ^ e :=
+  @OddPerfect.pow_three_mul_factorization_sigma_prime_pow_le
+
+theorem StatementGate.prod_sq_rows_le_of_not_three_dvd :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → ¬
+      3 ∣ N → ∏ p ∈ (N.primeFactors.erase q).filter (fun p : ℕ => N.factorization p = 2), p ^ 2
+      ≤ (∏ p ∈ (N.primeFactors.erase q).filter (fun p : ℕ => N.factorization p = 2),
+      q ^ (ArithmeticFunction.sigma 1 (p ^ 2)).factorization q) * ∏ p ∈ (N.primeFactors.erase
+      q).filter (fun p : ℕ => N.factorization p ≠ 2), p ^ N.factorization p :=
+  @OddPerfect.prod_sq_rows_le_of_not_three_dvd
+
+theorem StatementGate.special_pow_mul_prod_order_rows_le_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → m
+      ≤ q ^ a → q ^ a * ∏ p ∈ (N.primeFactors.erase q).filter (fun p : ℕ => orderOf (p : ZMod q)
+      = N.factorization p + 1), p ^ N.factorization p ≤ (∏ p ∈ (N.primeFactors.erase q).filter
+      (fun p : ℕ => orderOf (p : ZMod q) = N.factorization p + 1), q ^ (ArithmeticFunction.sigma
+      1 (p ^ N.factorization p)).factorization q) ^ 3 :=
+  @OddPerfect.special_pow_mul_prod_order_rows_le_of_le_special_pow
+
+theorem StatementGate.prod_order_rows_pow_le_of_le_special_pow :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m → ¬
+      3 ∣ N → m ≤ q ^ a → (∏ p ∈ (N.primeFactors.erase q).filter (fun p : ℕ => N.factorization p
+      = 2 ∧ orderOf (p : ZMod q) = 3), p ^ 2) ^ 4 * (∏ p ∈ (N.primeFactors.erase q).filter (fun
+      p : ℕ => N.factorization p ≠ 2 ∧ orderOf (p : ZMod q) = N.factorization p + 1),
+      p ^ N.factorization p) ^ 2 ≤ (∏ p ∈ (N.primeFactors.erase q).filter (fun p : ℕ =>
+      N.factorization p = 2 ∧ orderOf (p : ZMod q) = 3), q ^ (ArithmeticFunction.sigma 1
+      (p ^ 2)).factorization q) ^ 7 * (∏ p ∈ (N.primeFactors.erase q).filter (fun p : ℕ =>
+      N.factorization p ≠ 2 ∧ orderOf (p : ZMod q) = N.factorization p + 1),
+      q ^ (ArithmeticFunction.sigma 1 (p ^ N.factorization p)).factorization q) ^ 6 :=
+  @OddPerfect.prod_order_rows_pow_le_of_le_special_pow
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -9420,6 +9471,20 @@ def expected : List (Name × Name) :=
       ``OddPerfect.exists_prime_dvd_of_square_row_sevensixtynine_sq),
     (`StatementGate.exists_row_and_prime_sevensixtynine_of_le_special_pow,
       ``OddPerfect.exists_row_and_prime_sevensixtynine_of_le_special_pow),
+    (`StatementGate.mul_dvd_and_eulerIndex_eq_of_half_sigma_eq,
+      ``OddPerfect.mul_dvd_and_eulerIndex_eq_of_half_sigma_eq),
+    (`StatementGate.div_mul_lt_two_mul_of_le_special_pow,
+      ``OddPerfect.div_mul_lt_two_mul_of_le_special_pow),
+    (`StatementGate.special_pow_lt_of_squarefree_half_sigma,
+      ``OddPerfect.special_pow_lt_of_squarefree_half_sigma),
+    (`StatementGate.pow_three_mul_factorization_sigma_prime_pow_le,
+      ``OddPerfect.pow_three_mul_factorization_sigma_prime_pow_le),
+    (`StatementGate.prod_sq_rows_le_of_not_three_dvd,
+      ``OddPerfect.prod_sq_rows_le_of_not_three_dvd),
+    (`StatementGate.special_pow_mul_prod_order_rows_le_of_le_special_pow,
+      ``OddPerfect.special_pow_mul_prod_order_rows_le_of_le_special_pow),
+    (`StatementGate.prod_order_rows_pow_le_of_le_special_pow,
+      ``OddPerfect.prod_order_rows_pow_le_of_le_special_pow),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
