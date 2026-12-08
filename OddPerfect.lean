@@ -933,3 +933,4 @@ import OddPerfect.RowLastSevenSixtyNine
 import OddPerfect.RowSupportSevenSixtyNine
 import OddPerfect.SpecialHalfSquarePart
 import OddPerfect.OrderRowCube
+import OddPerfect.SpecialHalfSquareExcess
