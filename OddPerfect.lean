@@ -942,3 +942,4 @@ import OddPerfect.SpecialHalfSquareReceivers
 import OddPerfect.SpecialHalfSquareReceiverPairs
 import OddPerfect.SpecialHalfSquareLoneReceivers
 import OddPerfect.RowProductGap
+import OddPerfect.SpecialHalfSquareReceiverGap
