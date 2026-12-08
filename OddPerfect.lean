@@ -929,3 +929,5 @@ import OddPerfect.EisensteinRowSupport
 import OddPerfect.StrongSquareRow
 import OddPerfect.StrongRowBlocks
 import OddPerfect.RowSieve
+import OddPerfect.RowLastSevenSixtyNine
+import OddPerfect.RowSupportSevenSixtyNine
