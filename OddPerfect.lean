@@ -948,3 +948,4 @@ import OddPerfect.SpecialHalfSquarePureRows
 import OddPerfect.SpecialHalfSquareSenderWeight
 import OddPerfect.SpecialHalfSquareSenderRows
 import OddPerfect.SpecialHalfSquareFermatRows
+import OddPerfect.SpecialHalfSquareThreeCofactor
