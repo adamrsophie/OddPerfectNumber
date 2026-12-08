@@ -931,3 +931,4 @@ import OddPerfect.StrongRowBlocks
 import OddPerfect.RowSieve
 import OddPerfect.RowLastSevenSixtyNine
 import OddPerfect.RowSupportSevenSixtyNine
+import OddPerfect.SpecialHalfSquarePart
