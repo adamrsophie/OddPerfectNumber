@@ -970,3 +970,4 @@ import OddPerfect.RowCofactorLift
 import OddPerfect.EulerIndexSquarefreeWitnessCount
 import OddPerfect.EulerIndexSquarefreeWitnessGeneral
 import OddPerfect.EulerIndexSquarefreeProtected
+import OddPerfect.EulerIndexSquarefreeAwayThree
