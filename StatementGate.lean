@@ -7971,6 +7971,59 @@ theorem StatementGate.special_pow_half_lt_of_card_senders_le_one_of_le_special_p
       → m ≤ q ^ a → q ^ ((a + 1) / 2) < 32 * b ^ 8 :=
   @OddPerfect.special_pow_half_lt_of_card_senders_le_one_of_le_special_pow
 
+theorem StatementGate.padicValNat_sigma_eq_padicValInt_cyclotomic_add :
+    ∀ {q a p : ℕ}, _root_.Nat.Prime q → _root_.Nat.Prime p → p ≠ 2 → 1 < orderOf (q : ZMod p) →
+      orderOf (q : ZMod p) ∣ a + 1 → padicValNat p (ArithmeticFunction.sigma 1 (q ^ a)) =
+      padicValInt p ((Polynomial.cyclotomic (orderOf (q : ZMod p)) ℤ).eval (q : ℤ)) +
+      padicValNat p ((a + 1) / orderOf (q : ZMod p)) :=
+  @OddPerfect.padicValNat_sigma_eq_padicValInt_cyclotomic_add
+
+theorem StatementGate.sq_dvd_half_succ_mul_prod_cyclotomic :
+    ∀ {q a b u : ℕ}, _root_.Nat.Prime q → q ≠ 2 → _root_.Odd a → ArithmeticFunction.sigma 1
+      (q ^ a) / 2 = b ^ 2 * u → _root_.Odd b → (b : ℤ) ^ 2 ∣ (((a + 1) / 2 : ℕ) : ℤ) * ∏ d ∈
+      (b.primeFactors.image (fun p => orderOf (q : ZMod p))).filter (fun d => 1 < d),
+      (Polynomial.cyclotomic d ℤ).eval (q : ℤ) :=
+  @OddPerfect.sq_dvd_half_succ_mul_prod_cyclotomic
+
+theorem StatementGate.pow_dvd_cyclotomic_of_not_dvd_half_succ :
+    ∀ {q a b u p : ℕ}, _root_.Nat.Prime q → q ≠ 2 → _root_.Odd a → ArithmeticFunction.sigma 1
+      (q ^ a) / 2 = b ^ 2 * u → _root_.Nat.Prime p → p ≠ 2 → p ∣ b → ¬ p ∣ (a + 1) / 2 → 1 <
+      orderOf (q : ZMod p) ∧ orderOf (q : ZMod p) ∣ a + 1 ∧ (p : ℤ) ^ (2 * padicValNat p b) ∣
+      (Polynomial.cyclotomic (orderOf (q : ZMod p)) ℤ).eval (q : ℤ) :=
+  @OddPerfect.pow_dvd_cyclotomic_of_not_dvd_half_succ
+
+theorem StatementGate.special_pow_lt_of_le_special_pow_prod_cyclotomic :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → m ≤ q ^ a → ((q ^ a
+      : ℕ) : ℤ) < 32 * ((((a + 1) / 2 : ℕ) : ℤ) * ∏ d ∈ (b.primeFactors.image (fun p => orderOf
+      (q : ZMod p))).filter (fun d => 1 < d), (Polynomial.cyclotomic d ℤ).eval (q : ℤ)) ^ 4 * (q
+      : ℤ) ^ (∑ p ∈ u.primeFactors.filter (fun p => ¬ p ∣ b * (m / (u * b))), padicValNat q
+      (p ^ 2 + p + 1)) :=
+  @OddPerfect.special_pow_lt_of_le_special_pow_prod_cyclotomic
+
+theorem StatementGate.eq_mul_of_squarefree_eulerIndex :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → Squarefree
+      (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → m = u * b :=
+  @OddPerfect.eq_mul_of_squarefree_eulerIndex
+
+theorem StatementGate.lt_special_pow_of_squarefree_eulerIndex :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      Squarefree (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → m < q ^ a :=
+  @OddPerfect.lt_special_pow_of_squarefree_eulerIndex
+
+theorem StatementGate.not_coprime_of_squarefree_eulerIndex :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → Squarefree
+      (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → ¬ Nat.Coprime b u :=
+  @OddPerfect.not_coprime_of_squarefree_eulerIndex
+
+theorem StatementGate.exists_prime_cube_dvd_sigma_special_of_squarefree_eulerIndex :
+    ∀ {N q a m : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      Squarefree (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → ∃ p, _root_.Nat.Prime p ∧ p ^ 3
+      ∣ ArithmeticFunction.sigma 1 (q ^ a) :=
+  @OddPerfect.exists_prime_cube_dvd_sigma_special_of_squarefree_eulerIndex
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -10072,6 +10125,21 @@ def expected : List (Name × Name) :=
       ``OddPerfect.special_lt_of_card_senders_le_two_of_le_special_pow),
     (`StatementGate.special_pow_half_lt_of_card_senders_le_one_of_le_special_pow,
       ``OddPerfect.special_pow_half_lt_of_card_senders_le_one_of_le_special_pow),
+    (`StatementGate.padicValNat_sigma_eq_padicValInt_cyclotomic_add,
+      ``OddPerfect.padicValNat_sigma_eq_padicValInt_cyclotomic_add),
+    (`StatementGate.sq_dvd_half_succ_mul_prod_cyclotomic,
+      ``OddPerfect.sq_dvd_half_succ_mul_prod_cyclotomic),
+    (`StatementGate.pow_dvd_cyclotomic_of_not_dvd_half_succ,
+      ``OddPerfect.pow_dvd_cyclotomic_of_not_dvd_half_succ),
+    (`StatementGate.special_pow_lt_of_le_special_pow_prod_cyclotomic,
+      ``OddPerfect.special_pow_lt_of_le_special_pow_prod_cyclotomic),
+    (`StatementGate.eq_mul_of_squarefree_eulerIndex, ``OddPerfect.eq_mul_of_squarefree_eulerIndex),
+    (`StatementGate.lt_special_pow_of_squarefree_eulerIndex,
+      ``OddPerfect.lt_special_pow_of_squarefree_eulerIndex),
+    (`StatementGate.not_coprime_of_squarefree_eulerIndex,
+      ``OddPerfect.not_coprime_of_squarefree_eulerIndex),
+    (`StatementGate.exists_prime_cube_dvd_sigma_special_of_squarefree_eulerIndex,
+      ``OddPerfect.exists_prime_cube_dvd_sigma_special_of_squarefree_eulerIndex),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
