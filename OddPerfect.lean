@@ -952,3 +952,4 @@ import OddPerfect.SpecialHalfSquareThreeCofactor
 import OddPerfect.SpecialHalfSquareSenderCap
 import OddPerfect.SpecialHalfSquareOrders
 import OddPerfect.EulerIndexSquarefree
+import OddPerfect.EulerIndexSquarefreeCube
