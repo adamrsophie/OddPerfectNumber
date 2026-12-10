@@ -8493,6 +8493,200 @@ theorem StatementGate.two_mul_le_card_primeFactors_succ_add_card_high_of_squaref
       ∧ p ∣ N.factorization r)).card :=
   @OddPerfect.two_mul_le_card_primeFactors_succ_add_card_high_of_squarefree_eulerIndex
 
+theorem StatementGate.not_pow_dvd_sq_sub_one_of_dvd_sigma_prime_pow :
+    ∀ {r e t Q : ℕ}, _root_.Nat.Prime r → r ≠ 2 → 2 ≤ t → t ≤ e + 1 → e + 2 ≤ 2 * t → Q ∣
+      ArithmeticFunction.sigma 1 (r ^ e) → 1 < Q → ¬ r ^ t ∣ Q ^ 2 - 1 :=
+  @OddPerfect.not_pow_dvd_sq_sub_one_of_dvd_sigma_prime_pow
+
+theorem StatementGate.not_orderOf_dvd_two_mul_of_pow_dvd_sigma :
+    ∀ {N q a m r j : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → _root_.Nat.Prime r → r ∣ m → ¬ r ∣ (a + 1) / 2 → m.factorization r <
+      (ArithmeticFunction.sigma 1 (q ^ a)).factorization r → 0 < j → q ^ j ∣
+      ArithmeticFunction.sigma 1 (r ^ N.factorization r) → ¬ orderOf (q : ZMod r) ∣ 2 * j :=
+  @OddPerfect.not_orderOf_dvd_two_mul_of_pow_dvd_sigma
+
+theorem StatementGate.factorization_sigma_lt_orderOf :
+    ∀ {N q a m r : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      _root_.Nat.Prime r → r ∣ m → ¬ r ∣ (a + 1) / 2 → m.factorization r <
+      (ArithmeticFunction.sigma 1 (q ^ a)).factorization r → (ArithmeticFunction.sigma 1
+      (r ^ N.factorization r)).factorization q < orderOf (q : ZMod r) :=
+  @OddPerfect.factorization_sigma_lt_orderOf
+
+theorem StatementGate.two_mul_factorization_sigma_lt_orderOf :
+    ∀ {N q a m r : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      _root_.Nat.Prime r → r ∣ m → ¬ r ∣ (a + 1) / 2 → m.factorization r <
+      (ArithmeticFunction.sigma 1 (q ^ a)).factorization r → Even (orderOf (q : ZMod r)) → 2 *
+      (ArithmeticFunction.sigma 1 (r ^ N.factorization r)).factorization q < orderOf (q : ZMod
+      r) :=
+  @OddPerfect.two_mul_factorization_sigma_lt_orderOf
+
+theorem StatementGate.factorization_sigma_lt_orderOf_of_squarefree_eulerIndex :
+    ∀ {N q a m b u r : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣
+      m → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → Squarefree
+      (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → _root_.Nat.Prime r → r ∣ b → ¬ r ∣ (a + 1)
+      / 2 → (ArithmeticFunction.sigma 1 (r ^ N.factorization r)).factorization q < orderOf (q :
+      ZMod r) :=
+  @OddPerfect.factorization_sigma_lt_orderOf_of_squarefree_eulerIndex
+
+theorem StatementGate.two_mul_factorization_sigma_lt_orderOf_of_squarefree_eulerIndex :
+    ∀ {N q a m b u r : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣
+      m → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → Squarefree
+      (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → _root_.Nat.Prime r → r ∣ b → ¬ r ∣ (a + 1)
+      / 2 → Even (orderOf (q : ZMod r)) → 2 * (ArithmeticFunction.sigma 1 (r ^ N.factorization
+      r)).factorization q < orderOf (q : ZMod r) :=
+  @OddPerfect.two_mul_factorization_sigma_lt_orderOf_of_squarefree_eulerIndex
+
+theorem StatementGate.prime_succ_and_orderOf_eq_of_ordCompl_sigma_lt :
+    ∀ {r q e : ℕ}, _root_.Nat.Prime r → r ≠ 2 → _root_.Nat.Prime q → 5 ≤ q → r ≠ q → Even e → 0
+      < e → ordCompl[q] (ArithmeticFunction.sigma 1 (r ^ e)) < r ^ 2 + r + 1 → _root_.Nat.Prime
+      (e + 1) ∧ orderOf (r : ZMod q) = e + 1 :=
+  @OddPerfect.prime_succ_and_orderOf_eq_of_ordCompl_sigma_lt
+
+theorem StatementGate.succ_pow_card_divisors_le_of_squarefree_eulerIndex_short_cofactor :
+    ∀ {N q a m b u p : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣
+      m → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → Squarefree
+      (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → q % 3 = 2 → _root_.Nat.Prime p → p ∣ (a +
+      1) / 2 → (∀ s, _root_.Nat.Prime s → s ∣ (a + 1) / 2 → s ≤ p) → (p + 1) ^ ((a +
+      1).divisors.filter (fun D => p ∣ D)).card ≤ (p + 1) ^ ((Nat.gcd b u).primeFactors.filter
+      (fun r => ordCompl[q] (ArithmeticFunction.sigma 1 (r ^ N.factorization r)) = 1)).card * (∏
+      s ∈ ((a + 1) / 2).primeFactors, s) * (∏ r ∈ (Nat.gcd b u).primeFactors.filter (fun r => ¬
+      r ∣ (a + 1) / 2 ∧ ordCompl[q] (ArithmeticFunction.sigma 1 (r ^ N.factorization r)) < r ^ 2
+      + r + 1), r) ^ 2 :=
+  @OddPerfect.succ_pow_card_divisors_le_of_squarefree_eulerIndex_short_cofactor
+
+theorem StatementGate.exists_common_prime_short_cofactor_of_squarefree_eulerIndex :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → Squarefree
+      (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → q % 3 = 2 → ∃ r, _root_.Nat.Prime r ∧ r ∣ b
+      ∧ r ∣ u ∧ ¬ r ∣ (a + 1) / 2 ∧ _root_.Nat.Prime (N.factorization r + 1) ∧ orderOf (r : ZMod
+      q) = N.factorization r + 1 ∧ N.factorization r + 1 ∣ q - 1 ∧ 1 < ordCompl[q]
+      (ArithmeticFunction.sigma 1 (r ^ N.factorization r)) ∧ ordCompl[q]
+      (ArithmeticFunction.sigma 1 (r ^ N.factorization r)) < r ^ 2 + r + 1 ∧ q ∣
+      ArithmeticFunction.sigma 1 (r ^ N.factorization r) :=
+  @OddPerfect.exists_common_prime_short_cofactor_of_squarefree_eulerIndex
+
+theorem StatementGate.sq_add_add_one_ne_pow_of_neg_seven_not_isSquare :
+    ∀ {x q w K : ℕ}, _root_.Nat.Prime K → K ∣ q + 1 → ¬ IsSquare (-7 : ZMod K) → _root_.Odd w →
+      x ^ 2 + x + 1 ≠ q ^ w :=
+  @OddPerfect.sq_add_add_one_ne_pow_of_neg_seven_not_isSquare
+
+theorem StatementGate.pure_common_prime_of_squarefree_eulerIndex_of_witnesses :
+    ∀ {N q a m b u K L : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q
+      ∣ m → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → Squarefree
+      (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → _root_.Nat.Prime K → K ∣ q + 1 → ¬ IsSquare
+      (-7 : ZMod K) → _root_.Nat.Prime L → L ≠ 2 → L ∣ ArithmeticFunction.sigma 1 (q ^ a) → Even
+      (orderOf (q : ZMod L)) → (∀ t, _root_.Nat.Prime t → t ≠ 2 → t ∣ L - 1 → ¬ t ∣ q * (q - 1)
+      ∧ ∀ x, ∑ i ∈ Finset.range t, x ^ i ≠ L) → ∃ p, _root_.Nat.Prime p ∧ p ∣ b ∧ p ∣ u ∧
+      _root_.Nat.Prime (N.factorization p + 1) ∧ q % (N.factorization p + 1) = 1 ∧
+      p ^ (N.factorization p - 2) ∣ (a + 1) / 2 ∧ ∃ w, _root_.Odd w ∧ ArithmeticFunction.sigma 1
+      (p ^ N.factorization p) = q ^ w :=
+  @OddPerfect.pure_common_prime_of_squarefree_eulerIndex_of_witnesses
+
+theorem StatementGate.pure_common_prime_of_squarefree_eulerIndex_of_witnesses_dvd_succ :
+    ∀ {N q a m b u K L : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q
+      ∣ m → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → Squarefree
+      (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → _root_.Nat.Prime K → K ∣ q + 1 → ¬ IsSquare
+      (-7 : ZMod K) → _root_.Nat.Prime L → L ≠ 2 → L ∣ q + 1 → (∀ t, _root_.Nat.Prime t → t ≠ 2
+      → t ∣ L - 1 → ¬ t ∣ q * (q - 1) ∧ ∀ x, ∑ i ∈ Finset.range t, x ^ i ≠ L) → ∃ p,
+      _root_.Nat.Prime p ∧ p ∣ b ∧ p ∣ u ∧ _root_.Nat.Prime (N.factorization p + 1) ∧ q %
+      (N.factorization p + 1) = 1 ∧ p ^ (N.factorization p - 2) ∣ (a + 1) / 2 ∧ ∃ w, _root_.Odd
+      w ∧ ArithmeticFunction.sigma 1 (p ^ N.factorization p) = q ^ w :=
+  @OddPerfect.pure_common_prime_of_squarefree_eulerIndex_of_witnesses_dvd_succ
+
+theorem StatementGate.not_squarefree_half_succ_of_squarefree_eulerIndex_of_witnesses :
+    ∀ {N q a m K L : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → Squarefree (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → _root_.Nat.Prime K → K ∣ q + 1
+      → ¬ IsSquare (-7 : ZMod K) → _root_.Nat.Prime L → L ≠ 2 → L ∣ ArithmeticFunction.sigma 1
+      (q ^ a) → Even (orderOf (q : ZMod L)) → (∀ t, _root_.Nat.Prime t → t ≠ 2 → t ∣ L - 1 → ¬ t
+      ∣ q * (q - 1) ∧ ∀ x, ∑ i ∈ Finset.range t, x ^ i ≠ L) → ¬ Squarefree ((a + 1) / 2) :=
+  @OddPerfect.not_squarefree_half_succ_of_squarefree_eulerIndex_of_witnesses
+
+theorem StatementGate.forty_nine_le_of_squarefree_eulerIndex_of_witnesses :
+    ∀ {N q a m K L : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → Squarefree (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → _root_.Nat.Prime K → K ∣ q + 1
+      → ¬ IsSquare (-7 : ZMod K) → _root_.Nat.Prime L → L ≠ 2 → L ∣ ArithmeticFunction.sigma 1
+      (q ^ a) → Even (orderOf (q : ZMod L)) → (∀ t, _root_.Nat.Prime t → t ≠ 2 → t ∣ L - 1 → ¬ t
+      ∣ q * (q - 1) ∧ ∀ x, ∑ i ∈ Finset.range t, x ^ i ≠ L) → 49 ≤ a :=
+  @OddPerfect.forty_nine_le_of_squarefree_eulerIndex_of_witnesses
+
+theorem StatementGate.pow_dvd_cofactor_pow_sub_one :
+    ∀ {N q a m r J : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → _root_.Nat.Prime r → r ∣ m → ¬ r ∣ (a + 1) / 2 → orderOf (q : ZMod r) ∣
+      (ArithmeticFunction.sigma 1 (r ^ N.factorization r)).factorization q * J → ((r :
+      ℤ) ^ (ArithmeticFunction.sigma 1 (q ^ a)).factorization r) ∣ ((1 - (r : ℤ)) *
+      ((ordCompl[q] (ArithmeticFunction.sigma 1 (r ^ N.factorization r)) : ℕ) : ℤ)) ^ J - 1 :=
+  @OddPerfect.pow_dvd_cofactor_pow_sub_one
+
+theorem StatementGate.factorization_sigma_special_lt_three_mul :
+    ∀ {N q a m r J : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → _root_.Nat.Prime r → r ∣ m → ¬ r ∣ (a + 1) / 2 → ordCompl[q] (ArithmeticFunction.sigma 1
+      (r ^ N.factorization r)) < r ^ 2 + r + 1 → 0 < J → orderOf (q : ZMod r) ∣
+      (ArithmeticFunction.sigma 1 (r ^ N.factorization r)).factorization q * J →
+      (ArithmeticFunction.sigma 1 (q ^ a)).factorization r < 3 * J :=
+  @OddPerfect.factorization_sigma_special_lt_three_mul
+
+theorem StatementGate.factorization_pred_lt_three_mul_of_squarefree_eulerIndex :
+    ∀ {N q a m b u r J : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q
+      ∣ m → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → Squarefree
+      (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → _root_.Nat.Prime r → r ∣ b → r ∣ u → ¬ r ∣
+      (a + 1) / 2 → ordCompl[q] (ArithmeticFunction.sigma 1 (r ^ N.factorization r)) < r ^ 2 + r
+      + 1 → 0 < J → orderOf (q : ZMod r) ∣ (ArithmeticFunction.sigma 1 (r ^ N.factorization
+      r)).factorization q * J → N.factorization r - 1 < 3 * J :=
+  @OddPerfect.factorization_pred_lt_three_mul_of_squarefree_eulerIndex
+
+theorem StatementGate.not_sq_dvd_cofactor_pow_pred_sub_one :
+    ∀ {N q a m r : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      _root_.Nat.Prime r → r ∣ m → r ^ 2 ∣ q ^ (r - 1) - 1 → ¬ r ^ 2 ∣ (ordCompl[q]
+      (ArithmeticFunction.sigma 1 (r ^ N.factorization r))) ^ (r - 1) - 1 :=
+  @OddPerfect.not_sq_dvd_cofactor_pow_pred_sub_one
+
+theorem StatementGate.exists_prime_dvd_row_not_wieferich :
+    ∀ {N q a m r : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m →
+      _root_.Nat.Prime r → r ∣ m → r ^ 2 ∣ q ^ (r - 1) - 1 → ∃ y, _root_.Nat.Prime y ∧ y ≠ q ∧ y
+      ∣ ArithmeticFunction.sigma 1 (r ^ N.factorization r) ∧ y ∣ (ArithmeticFunction.sigma 1
+      (m ^ 2) / q ^ a) ∧ ¬ r ^ 2 ∣ y ^ (r - 1) - 1 :=
+  @OddPerfect.exists_prime_dvd_row_not_wieferich
+
+theorem StatementGate.card_witnesses_le_two_mul_card_pure_common_of_squarefree_eulerIndex :
+    ∀ {N q a m b u K : ℕ}, ∀ {W : Finset ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N =
+      q ^ a * m ^ 2 → ¬ q ∣ m → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree
+      u → Squarefree (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → _root_.Nat.Prime K → K ∣ q +
+      1 → ¬ IsSquare (-7 : ZMod K) → (∀ L ∈ W, _root_.Nat.Prime L ∧ L ≠ 2 ∧ L ∣
+      ArithmeticFunction.sigma 1 (q ^ a) ∧ Even (orderOf (q : ZMod L)) ∧ ∀ t, _root_.Nat.Prime t
+      → t ≠ 2 → t ∣ L - 1 → ¬ t ∣ q * (q - 1) ∧ ∀ x, ∑ i ∈ Finset.range t, x ^ i ≠ L) → W.card ≤
+      2 * ((Nat.gcd b u).primeFactors.filter (fun r => ordCompl[q] (ArithmeticFunction.sigma 1
+      (r ^ N.factorization r)) = 1)).card :=
+  @OddPerfect.card_witnesses_le_two_mul_card_pure_common_of_squarefree_eulerIndex
+
+theorem StatementGate.card_witnesses_le_two_mul_card_sq_dvd_half_succ_of_squarefree_eulerIndex :
+    ∀ {N q a m K : ℕ}, ∀ {W : Finset ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a *
+      m ^ 2 → ¬ q ∣ m → Squarefree (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) →
+      _root_.Nat.Prime K → K ∣ q + 1 → ¬ IsSquare (-7 : ZMod K) → (∀ L ∈ W, _root_.Nat.Prime L ∧
+      L ≠ 2 ∧ L ∣ ArithmeticFunction.sigma 1 (q ^ a) ∧ Even (orderOf (q : ZMod L)) ∧ ∀ t,
+      _root_.Nat.Prime t → t ≠ 2 → t ∣ L - 1 → ¬ t ∣ q * (q - 1) ∧ ∀ x, ∑ i ∈ Finset.range t,
+      x ^ i ≠ L) → W.card ≤ 2 * (((a + 1) / 2).primeFactors.filter (fun p => p ^ 2 ∣ (a + 1) /
+      2)).card :=
+  @OddPerfect.card_witnesses_le_two_mul_card_sq_dvd_half_succ_of_squarefree_eulerIndex
+
+theorem StatementGate.exists_two_sq_dvd_half_succ_of_squarefree_eulerIndex_of_three_witnesses :
+    ∀ {N q a m K : ℕ}, ∀ {W : Finset ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a *
+      m ^ 2 → ¬ q ∣ m → Squarefree (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) →
+      _root_.Nat.Prime K → K ∣ q + 1 → ¬ IsSquare (-7 : ZMod K) → (∀ L ∈ W, _root_.Nat.Prime L ∧
+      L ≠ 2 ∧ L ∣ ArithmeticFunction.sigma 1 (q ^ a) ∧ Even (orderOf (q : ZMod L)) ∧ ∀ t,
+      _root_.Nat.Prime t → t ≠ 2 → t ∣ L - 1 → ¬ t ∣ q * (q - 1) ∧ ∀ x, ∑ i ∈ Finset.range t,
+      x ^ i ≠ L) → 3 ≤ W.card → ∃ p r, _root_.Nat.Prime p ∧ _root_.Nat.Prime r ∧ p ≠ r ∧ p ^ 2 ∣
+      (a + 1) / 2 ∧ r ^ 2 ∣ (a + 1) / 2 :=
+  @OddPerfect.exists_two_sq_dvd_half_succ_of_squarefree_eulerIndex_of_three_witnesses
+
+theorem StatementGate.four_hundred_forty_nine_le_of_squarefree_eulerIndex_of_three_witnesses :
+    ∀ {N q a m K : ℕ}, ∀ {W : Finset ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a *
+      m ^ 2 → ¬ q ∣ m → Squarefree (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) →
+      _root_.Nat.Prime K → K ∣ q + 1 → ¬ IsSquare (-7 : ZMod K) → (∀ L ∈ W, _root_.Nat.Prime L ∧
+      L ≠ 2 ∧ L ∣ ArithmeticFunction.sigma 1 (q ^ a) ∧ Even (orderOf (q : ZMod L)) ∧ ∀ t,
+      _root_.Nat.Prime t → t ≠ 2 → t ∣ L - 1 → ¬ t ∣ q * (q - 1) ∧ ∀ x, ∑ i ∈ Finset.range t,
+      x ^ i ≠ L) → 3 ≤ W.card → 449 ≤ a :=
+  @OddPerfect.four_hundred_forty_nine_le_of_squarefree_eulerIndex_of_three_witnesses
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -10747,6 +10941,50 @@ def expected : List (Name × Name) :=
       ``OddPerfect.card_divisors_filter_le_card_exits_add_card_high_of_squarefree_eulerIndex),
     (`StatementGate.two_mul_le_card_primeFactors_succ_add_card_high_of_squarefree_eulerIndex,
       ``OddPerfect.two_mul_le_card_primeFactors_succ_add_card_high_of_squarefree_eulerIndex),
+    (`StatementGate.not_pow_dvd_sq_sub_one_of_dvd_sigma_prime_pow,
+      ``OddPerfect.not_pow_dvd_sq_sub_one_of_dvd_sigma_prime_pow),
+    (`StatementGate.not_orderOf_dvd_two_mul_of_pow_dvd_sigma,
+      ``OddPerfect.not_orderOf_dvd_two_mul_of_pow_dvd_sigma),
+    (`StatementGate.factorization_sigma_lt_orderOf, ``OddPerfect.factorization_sigma_lt_orderOf),
+    (`StatementGate.two_mul_factorization_sigma_lt_orderOf,
+      ``OddPerfect.two_mul_factorization_sigma_lt_orderOf),
+    (`StatementGate.factorization_sigma_lt_orderOf_of_squarefree_eulerIndex,
+      ``OddPerfect.factorization_sigma_lt_orderOf_of_squarefree_eulerIndex),
+    (`StatementGate.two_mul_factorization_sigma_lt_orderOf_of_squarefree_eulerIndex,
+      ``OddPerfect.two_mul_factorization_sigma_lt_orderOf_of_squarefree_eulerIndex),
+    (`StatementGate.prime_succ_and_orderOf_eq_of_ordCompl_sigma_lt,
+      ``OddPerfect.prime_succ_and_orderOf_eq_of_ordCompl_sigma_lt),
+    (`StatementGate.succ_pow_card_divisors_le_of_squarefree_eulerIndex_short_cofactor,
+      ``OddPerfect.succ_pow_card_divisors_le_of_squarefree_eulerIndex_short_cofactor),
+    (`StatementGate.exists_common_prime_short_cofactor_of_squarefree_eulerIndex,
+      ``OddPerfect.exists_common_prime_short_cofactor_of_squarefree_eulerIndex),
+    (`StatementGate.sq_add_add_one_ne_pow_of_neg_seven_not_isSquare,
+      ``OddPerfect.sq_add_add_one_ne_pow_of_neg_seven_not_isSquare),
+    (`StatementGate.pure_common_prime_of_squarefree_eulerIndex_of_witnesses,
+      ``OddPerfect.pure_common_prime_of_squarefree_eulerIndex_of_witnesses),
+    (`StatementGate.pure_common_prime_of_squarefree_eulerIndex_of_witnesses_dvd_succ,
+      ``OddPerfect.pure_common_prime_of_squarefree_eulerIndex_of_witnesses_dvd_succ),
+    (`StatementGate.not_squarefree_half_succ_of_squarefree_eulerIndex_of_witnesses,
+      ``OddPerfect.not_squarefree_half_succ_of_squarefree_eulerIndex_of_witnesses),
+    (`StatementGate.forty_nine_le_of_squarefree_eulerIndex_of_witnesses,
+      ``OddPerfect.forty_nine_le_of_squarefree_eulerIndex_of_witnesses),
+    (`StatementGate.pow_dvd_cofactor_pow_sub_one, ``OddPerfect.pow_dvd_cofactor_pow_sub_one),
+    (`StatementGate.factorization_sigma_special_lt_three_mul,
+      ``OddPerfect.factorization_sigma_special_lt_three_mul),
+    (`StatementGate.factorization_pred_lt_three_mul_of_squarefree_eulerIndex,
+      ``OddPerfect.factorization_pred_lt_three_mul_of_squarefree_eulerIndex),
+    (`StatementGate.not_sq_dvd_cofactor_pow_pred_sub_one,
+      ``OddPerfect.not_sq_dvd_cofactor_pow_pred_sub_one),
+    (`StatementGate.exists_prime_dvd_row_not_wieferich,
+      ``OddPerfect.exists_prime_dvd_row_not_wieferich),
+    (`StatementGate.card_witnesses_le_two_mul_card_pure_common_of_squarefree_eulerIndex,
+      ``OddPerfect.card_witnesses_le_two_mul_card_pure_common_of_squarefree_eulerIndex),
+    (`StatementGate.card_witnesses_le_two_mul_card_sq_dvd_half_succ_of_squarefree_eulerIndex,
+      ``OddPerfect.card_witnesses_le_two_mul_card_sq_dvd_half_succ_of_squarefree_eulerIndex),
+    (`StatementGate.exists_two_sq_dvd_half_succ_of_squarefree_eulerIndex_of_three_witnesses,
+      ``OddPerfect.exists_two_sq_dvd_half_succ_of_squarefree_eulerIndex_of_three_witnesses),
+    (`StatementGate.four_hundred_forty_nine_le_of_squarefree_eulerIndex_of_three_witnesses,
+      ``OddPerfect.four_hundred_forty_nine_le_of_squarefree_eulerIndex_of_three_witnesses),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
