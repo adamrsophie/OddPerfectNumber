@@ -8284,6 +8284,82 @@ theorem StatementGate.exists_prime_three_mod_four_dvd_of_special_mod_eight :
       (r ^ N.factorization r) :=
   @OddPerfect.exists_prime_three_mod_four_dvd_of_special_mod_eight
 
+theorem StatementGate.exists_prime_one_mod_three_dvd_sigma_of_three_dvd :
+    ∀ {p e : ℕ}, _root_.Nat.Prime p → Even e → 3 ∣ ArithmeticFunction.sigma 1 (p ^ e) → ∃ y,
+      _root_.Nat.Prime y ∧ y % 3 = 1 ∧ y ∣ ArithmeticFunction.sigma 1 (p ^ e) :=
+  @OddPerfect.exists_prime_one_mod_three_dvd_sigma_of_three_dvd
+
+theorem StatementGate.two_mul_padicValNat_mul_card_le_card_divisors_filter :
+    ∀ {n p : ℕ}, _root_.Odd n → _root_.Nat.Prime p → 2 * padicValNat p n * n.primeFactors.card ≤
+      ((2 * n).divisors.filter (fun D => p ∣ D)).card :=
+  @OddPerfect.two_mul_padicValNat_mul_card_le_card_divisors_filter
+
+theorem StatementGate.card_pure_common_le_card_primeFactors_half_succ :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → ((Nat.gcd b u).primeFactors.filter
+      (fun r => ordCompl[q] (ArithmeticFunction.sigma 1 (r ^ N.factorization r)) = 1)).card ≤
+      ((a + 1) / 2).primeFactors.card :=
+  @OddPerfect.card_pure_common_le_card_primeFactors_half_succ
+
+theorem StatementGate.card_impure_add_le_card_pure_common_of_squarefree_eulerIndex_two_mod_three :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → Squarefree
+      (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → q % 3 = 2 → (b.primeFactors.filter (fun r
+      => ¬ r ∣ u ∧ ordCompl[q] (ArithmeticFunction.sigma 1 (r ^ N.factorization r)) ≠ 1)).card +
+      (if 3 ∣ u then 1 else 0) ≤ ((Nat.gcd b u).primeFactors.filter (fun r => ordCompl[q]
+      (ArithmeticFunction.sigma 1 (r ^ N.factorization r)) = 1)).card :=
+  @OddPerfect.card_impure_add_le_card_pure_common_of_squarefree_eulerIndex_two_mod_three
+
+theorem StatementGate.card_divisors_filter_succ_le_of_squarefree_eulerIndex_two_mod_three :
+    ∀ {N q a m b u p : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣
+      m → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → Squarefree
+      (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → q % 3 = 2 → _root_.Nat.Prime p → p ∣ (a +
+      1) / 2 → ((a + 1).divisors.filter (fun D => p ∣ D)).card + 1 ≤ ((Nat.gcd b
+      u).primeFactors.filter (fun r => ¬ r ∣ (a + 1) / 2)).card + ((a + 1) /
+      2).primeFactors.card + ((Nat.gcd b u).primeFactors.filter (fun r => ordCompl[q]
+      (ArithmeticFunction.sigma 1 (r ^ N.factorization r)) = 1)).card :=
+  @OddPerfect.card_divisors_filter_succ_le_of_squarefree_eulerIndex_two_mod_three
+
+theorem StatementGate.two_mul_padicValNat_mul_card_succ_le_of_squarefree_eulerIndex_two_mod_three :
+    ∀ {N q a m b u p : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣
+      m → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → Squarefree
+      (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → q % 3 = 2 → _root_.Nat.Prime p → p ∣ (a +
+      1) / 2 → 2 * padicValNat p ((a + 1) / 2) * ((a + 1) / 2).primeFactors.card + 1 ≤ ((Nat.gcd
+      b u).primeFactors.filter (fun r => ¬ r ∣ (a + 1) / 2)).card + 2 * ((a + 1) /
+      2).primeFactors.card :=
+  @OddPerfect.two_mul_padicValNat_mul_card_succ_le_of_squarefree_eulerIndex_two_mod_three
+
+theorem StatementGate.two_mul_factorization_le_card_common_of_squarefree_eulerIndex_two_mod_three :
+    ∀ {N q a m b u p : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣
+      m → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → Squarefree
+      (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → q % 3 = 2 → _root_.Nat.Prime p → p ∣ b → p
+      ∣ u → ordCompl[q] (ArithmeticFunction.sigma 1 (p ^ N.factorization p)) = 1 → 2 *
+      N.factorization p ≤ ((Nat.gcd b u).primeFactors.filter (fun r => ¬ r ∣ (a + 1) / 2)).card
+      + 5 :=
+  @OddPerfect.two_mul_factorization_le_card_common_of_squarefree_eulerIndex_two_mod_three
+
+theorem StatementGate.five_le_card_common_not_dvd_half_succ_of_squarefree_eulerIndex_two_mod_three :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → Squarefree
+      (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → q % 3 = 2 → 5 ≤ ((Nat.gcd b
+      u).primeFactors.filter (fun r => ¬ r ∣ (a + 1) / 2)).card :=
+  @OddPerfect.five_le_card_common_not_dvd_half_succ_of_squarefree_eulerIndex_two_mod_three
+
+theorem StatementGate.six_le_card_primeFactors_gcd_of_squarefree_eulerIndex_two_mod_three :
+    ∀ {N q a m b u : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q ∣ m
+      → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → Squarefree u → Squarefree
+      (ArithmeticFunction.sigma 1 (m ^ 2) / q ^ a) → q % 3 = 2 → 6 ≤ (Nat.gcd b
+      u).primeFactors.card :=
+  @OddPerfect.six_le_card_primeFactors_gcd_of_squarefree_eulerIndex_two_mod_three
+
+theorem StatementGate.padicValNat_half_succ_add_of_sigma_eq_special_pow :
+    ∀ {N q a m b u p w : ℕ}, _root_.OddPerfect N → _root_.Nat.Prime q → N = q ^ a * m ^ 2 → ¬ q
+      ∣ m → ArithmeticFunction.sigma 1 (q ^ a) / 2 = b ^ 2 * u → _root_.Nat.Prime p → p ≠ 2 → p
+      ∣ ArithmeticFunction.sigma 1 (q ^ a) → ArithmeticFunction.sigma 1 (p ^ N.factorization p)
+      = q ^ w → padicValNat p ((a + 1) / 2) + (if q % p = 1 then 0 else 1) = 2 * padicValNat p b
+      + padicValNat p u :=
+  @OddPerfect.padicValNat_half_succ_add_of_sigma_eq_special_pow
+
 /-! ## The Turing machine -/
 
 example : OddPerfect.TuringOPN.Halts ↔
@@ -10482,6 +10558,26 @@ def expected : List (Name × Name) :=
       ``OddPerfect.prod_sigma_dvd_eulerIndex_of_dvd_special_half_pow_succ),
     (`StatementGate.exists_prime_three_mod_four_dvd_of_special_mod_eight,
       ``OddPerfect.exists_prime_three_mod_four_dvd_of_special_mod_eight),
+    (`StatementGate.exists_prime_one_mod_three_dvd_sigma_of_three_dvd,
+      ``OddPerfect.exists_prime_one_mod_three_dvd_sigma_of_three_dvd),
+    (`StatementGate.two_mul_padicValNat_mul_card_le_card_divisors_filter,
+      ``OddPerfect.two_mul_padicValNat_mul_card_le_card_divisors_filter),
+    (`StatementGate.card_pure_common_le_card_primeFactors_half_succ,
+      ``OddPerfect.card_pure_common_le_card_primeFactors_half_succ),
+    (`StatementGate.card_impure_add_le_card_pure_common_of_squarefree_eulerIndex_two_mod_three,
+      ``OddPerfect.card_impure_add_le_card_pure_common_of_squarefree_eulerIndex_two_mod_three),
+    (`StatementGate.card_divisors_filter_succ_le_of_squarefree_eulerIndex_two_mod_three,
+      ``OddPerfect.card_divisors_filter_succ_le_of_squarefree_eulerIndex_two_mod_three),
+    (`StatementGate.two_mul_padicValNat_mul_card_succ_le_of_squarefree_eulerIndex_two_mod_three,
+      ``OddPerfect.two_mul_padicValNat_mul_card_succ_le_of_squarefree_eulerIndex_two_mod_three),
+    (`StatementGate.two_mul_factorization_le_card_common_of_squarefree_eulerIndex_two_mod_three,
+      ``OddPerfect.two_mul_factorization_le_card_common_of_squarefree_eulerIndex_two_mod_three),
+    (`StatementGate.five_le_card_common_not_dvd_half_succ_of_squarefree_eulerIndex_two_mod_three,
+      ``OddPerfect.five_le_card_common_not_dvd_half_succ_of_squarefree_eulerIndex_two_mod_three),
+    (`StatementGate.six_le_card_primeFactors_gcd_of_squarefree_eulerIndex_two_mod_three,
+      ``OddPerfect.six_le_card_primeFactors_gcd_of_squarefree_eulerIndex_two_mod_three),
+    (`StatementGate.padicValNat_half_succ_add_of_sigma_eq_special_pow,
+      ``OddPerfect.padicValNat_half_succ_add_of_sigma_eq_special_pow),
     (`StatementGate.turing_halts_iff_exists_oddPerfect,
       ``OddPerfect.TuringOPN.halts_iff_exists_oddPerfect)]
 
