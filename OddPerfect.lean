@@ -963,3 +963,4 @@ import OddPerfect.EulerIndexSquarefreeReturn
 import OddPerfect.ThreeModFourRows
 import OddPerfect.EulerIndexSquarefreeFermat
 import OddPerfect.EulerIndexSquarefreeExits
+import OddPerfect.RowWeightOrder
