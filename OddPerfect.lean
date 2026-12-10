@@ -958,3 +958,4 @@ import OddPerfect.SpecialSuccSilent
 import OddPerfect.PureRowsTwoModThree
 import OddPerfect.EulerIndexCofactors
 import OddPerfect.SpecialPowSuccSender
+import OddPerfect.EulerIndexSquarefreeTower
