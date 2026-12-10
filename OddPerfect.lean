@@ -955,3 +955,4 @@ import OddPerfect.EulerIndexSquarefree
 import OddPerfect.EulerIndexSquarefreeCube
 import OddPerfect.EulerIndexSquarefreeModThree
 import OddPerfect.SpecialSuccSilent
+import OddPerfect.PureRowsTwoModThree
