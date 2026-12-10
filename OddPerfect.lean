@@ -968,3 +968,4 @@ import OddPerfect.EulerIndexSquarefreeShortCofactor
 import OddPerfect.EulerIndexSquarefreeWitness
 import OddPerfect.RowCofactorLift
 import OddPerfect.EulerIndexSquarefreeWitnessCount
+import OddPerfect.EulerIndexSquarefreeWitnessGeneral
