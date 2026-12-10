@@ -961,3 +961,4 @@ import OddPerfect.SpecialPowSuccSender
 import OddPerfect.EulerIndexSquarefreeTower
 import OddPerfect.EulerIndexSquarefreeReturn
 import OddPerfect.ThreeModFourRows
+import OddPerfect.EulerIndexSquarefreeFermat
